@@ -147,14 +147,20 @@ Official references (accessed 27 December 2026):
 - Minimum metadata: exam, subject, topic, language, difficulty, question type, source/reference and status.
 - Question statement, answer options, correct answer, explanation, marks and negative marks where relevant.
 - Start with the question types required by the first launch products; single-correct MCQ is the default starting point unless the selected exam requires another type.
-- Excel/CSV import using one canonical template.
-- Import preview, row-level validation, duplicate warning and a clear error report before questions are committed.
-- Draft/review/published status and a minimal editorial check before publishing.
+- P0 Excel/CSV import using a published, versioned canonical template. Include a field-mapping step for recognised header aliases; require explicit mapping for ambiguous or unknown columns.
+- Safe upload intake: verify file signature, extension, size, workbook structure and row count; reject malformed/encrypted/unsupported files and macro-enabled workbooks. Never execute workbook macros, formulas, external links or embedded scripts. Parse in an isolated worker with resource/time limits.
+- Preserve the original uploaded file unchanged as a private, immutable import artefact with a content hash, actor, timestamp, template version and parser version. Create a separate typed working copy for sanitisation, validation and correction.
+- Automatic safe sanitisation before preview: normalise line endings and safe outer whitespace; use Unicode NFC only where verified; preserve Telugu combining marks, ZWJ/ZWNJ, mathematics, LaTeX and meaningful spacing; allow-list supported rich-text formatting; remove executable markup, event-handler attributes and unsafe URL schemes; validate media using actual file type, dimensions and size. Never auto-correct semantic question content, answer keys, option order, marks, negative marks, language or exam rules.
+- Import-time schema and type-specific validation at row and field level: required question/option fields, question type, correct answer mapping, marks, negative marks, difficulty, subject/topic tags, language, groups/references, media and duplicates. Show blocking Errors, reviewable Warnings and informational notices with row/field location and correction guidance. Never silently delete or merge duplicates.
+- A professional correction workspace with a spreadsheet-style batch view and a full manual question editor. Allow authorised staff to edit the stem/instruction, choices, correct answer(s), explanation, question type, marks, negative marks, tags, difficulty, language, answer-time hint and media/alt text; add a missing question; exclude a row from the current batch; and apply safe bulk metadata edits. Preview the learner-facing question, including Telugu/English, equations and formatting.
+- Re-verify all changed rows and cross-row relationships after edits. Errors block commit. Warnings require explicit authorised review/acceptance with a reason. Show imported, valid, corrected, excluded, duplicate, warning and blocked counts.
+- Commit only selected validated rows as Draft/Needs Review through an auditable, idempotent operation; publishing to the reusable question pool or a live test is a separate authorised action. Generate a downloadable row/field error and correction report. Failed jobs can resume without duplicate records.
+- Manual creation/editing uses the same canonical question editor and validation rules as imported questions. A later correction to a published/used question creates a new version; it never rewrites completed attempts or historical answer keys.
 - Version published questions and answer keys so a later correction does not silently change an already completed learner attempt.
 - Manual test assembly and preview before publication.
 - Telugu and English content may be offered where it is actually prepared. The learner explicitly chooses the preferred language; do not silently switch language based on location or device.
 
-**Defer:** complex PDF/OCR/DOCX ingestion, automatic AI question generation, automatic translation, autonomous publishing and elaborate multi-stage content workflows. AI-assisted extraction, if introduced later, must create drafts for human review.
+**Outside MVP 0:** DOCX/Word bulk import is a later P1 capability and must use the same safe staging, validation, sanitisation and correction workflow as Excel/CSV. PDF/OCR extraction, automatic AI question generation, automatic translation, autonomous publishing and elaborate multi-stage content workflows remain later capabilities. AI-assisted extraction, if introduced, must create drafts for human review.
 
 ### 5.4 Test and test-series delivery — P0
 
@@ -272,6 +278,9 @@ Use one shared business model for web and Android. Candidate concepts:
 - **Attempt / Answer / Result:** learner's attempt, saved response and reproducible score.
 - **Bookmark / RevisionItem:** learner's persistent revision references.
 - **SupportEnquiry / AuditEvent:** essential operations and accountability.
+- **ImportJob / ImportRow / ImportIssue:** staged question-import batch, source row and validation/correction issue.
+- **ImportSourceArtifact / SanitisationEvent / ImportCommit:** immutable original file, recorded safe transformations and final commit reference.
+- **QuestionRevision / QuestionApproval:** versioned manual or imported question changes and the editorial approval state.
 
 Core invariants:
 
@@ -283,6 +292,10 @@ Core invariants:
 6. Bookmarking is not the same as marking a question for review during one attempt.
 7. Exam-specific behaviour belongs to an explicit template/configuration; do not encode one examination's rules as universal.
 8. The MVP has one KVR Studies operating scope; no tenant provisioning or tenant-isolation layer is required unless the owner later changes the business model.
+9. An import never overwrites its original source file; the parsed/sanitised/editorial working copy is separate and every transformation/correction is traceable.
+10. Import retries and commits are idempotent; a retry cannot create duplicate questions or silently overwrite existing questions.
+11. No imported row with a blocking validation error can be committed; warnings require explicit authorised acceptance and an audit reason.
+12. Question-level AnswerTimeSeconds is an optional guidance value only. TestDurationSeconds belongs to the test/exam-template configuration and alone controls the authoritative exam timer; it is never inferred by summing question hints.
 
 ## 8. MVP 0 release acceptance gate
 
@@ -297,7 +310,8 @@ MVP 0 is not ready merely because pages render or a test can be opened. The foll
 7. The server returns the expected score from the exact published question/answer-key and marking-rule versions.
 8. The learner can review permitted explanations and use bookmarks/revision.
 9. The owner can trace the order, payment, entitlement and attempt, correct content safely and see basic sales/usage reports.
-10. Backup restore, security checks, privacy/support information and the Android distribution/payment-policy review have evidence before public release.
+10. A representative Excel/CSV import can be uploaded, mapped, safely sanitised, validated, corrected manually, re-verified and committed to Draft/Needs Review without altering the original source or creating duplicates. Invalid answers, malformed data and ambiguous time values are blocked with actionable diagnostics.
+11. Backup restore, security checks, privacy/support information and the Android distribution/payment-policy review have evidence before public release.
 
 A failed payment, lost answer, duplicate attempt, incorrect score, unauthorised content access or untraceable refund is a release blocker.
 
@@ -374,6 +388,7 @@ The following repository skills were read and applied to this product-direction 
 | `.agents/skills/task-planning` | Sequenced offer readiness, shared foundation, web revenue journey, Android client and pilot. |
 | `.agents/skills/accessibility-localization` | Included responsive mobile use, manual language choice and real Telugu/English rendering checks. |
 | `.agents/skills/security-privacy-review` | Included server-side access, payment verification, data minimisation, privacy, backups and Play policy controls. |
+| `.agents/skills/data-migration-safety` | Defined immutable source preservation, staged import, idempotent commit/retry, reconciliation and recovery requirements. |
 | `.agents/skills/simplify-change` | Removed premature SaaS, enterprise, automation and analytics complexity from MVP 0. |
 | `.agents/skills/documentation-adr-maintenance` | Recorded decision rationale, alternatives and the conditions for revisiting choices. |
 | `.agents/skills/source-control-governance` | Preserved the default branch and kept the work on the existing review branch; host-only protections remain unverified. |

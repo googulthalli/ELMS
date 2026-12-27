@@ -14,6 +14,10 @@ This matrix is the review entry point for the 26-domain synthesis. It maps each 
 
 Priority labels: **P0** first-revenue essential; **P1** post-launch expansion; **P2** conditional scale investment; **GATE** decision/evidence required before a downstream activity. These are planning labels, not authorisation to implement.
 
+## Owner-change provenance — PR #2
+
+The product proposal's standalone subject-package and optional flat Mega Bundle rules include an owner-merged change: [PR #2](https://github.com/googulthalli/ELMS/pull/2), merged into this research branch at **2026-12-27T18:29:43Z**, merge commit `2508a8940a1686fd7d12e1f4a818858cac2cd68f`. This is the controlling source for the package/bundle clarification. The requirements in Domain 1 and Domain 13 and conflict C-04 reflect that change; it does not resolve other owner decisions.
+
 ## 1. Twenty-six-domain source traceability
 
 | # | Requirement domain | Existing ELMS sources | Coverage and remaining work | Proposed band / gate |
@@ -52,7 +56,7 @@ Priority labels: **P0** first-revenue essential; **P1** post-launch expansion; *
 | C-01 | Older MVP 01 describes broad LMS scope, while later owner direction sets one first-revenue academy. | Owner Direction §§1–4; Product Proposal §1 and immediate-scope precedence; older MVP 01 | Owner direction controls MVP 0. Keep older document as historical/reference where non-conflicting. |
 | C-02 | Generic enterprise LMS requirements imply multi-tenant provisioning and white-label SaaS. | Owner Direction §4.1; Product Proposal §§2.2, 4.1, 11 | No multi-academy SaaS in MVP 0. Revisit only with a separate business case and decision. |
 | C-03 | Older MVP 01 places SAML/OIDC/SCIM broadly at P0; current KVR proposal defers enterprise federation. | Product Proposal D-01, §§4.1/4.15, §5; older MVP 01 §21 | Consumer login and enterprise SSO are distinct. Keep SAML/SCIM deferred unless an institutional buyer requires them. |
-| C-04 | Subject packages appear as P1 in the broad strategic table, but owner direction brings them into the first-revenue KVR scope. | Owner Direction §5 and companion precedence; Product Proposal §5 and D-18 | Owner direction governs immediate MVP 0; each subject package remains independently purchasable. |
+| C-04 | Subject packages appear as P1 in the broad strategic table, but owner direction brings them into the first-revenue KVR scope. | Owner Direction §5 and companion precedence; Product Proposal §5 and D-18; owner-merged PR #2 (`2508a8940a1686fd7d12e1f4a818858cac2cd68f`, merged 2026-12-27T18:29:43Z) | Owner direction governs immediate MVP 0; each subject package remains independently purchasable; optional flat multi-subject Mega Bundle remains an additional one-level offer. |
 | C-05 | Older language assumptions could auto-select by device/region. | Owner Direction §5.3; Product Proposal §4.13 | Learner explicitly selects language; never infer it from location or browser. |
 | C-06 | NTA-specific navigation may be treated as universal exam behaviour. | Product Proposal D-07; older MVP 01 §3 | Exam template is the rule source; NTA is one template only. |
 | C-07 | Older subscription/autopay requirements conflict with first-revenue simplicity. | Product Proposal D-04 and §5; Owner Direction §2.2 | One-time purchase/free enrolment first; autopay later unless owner confirms a validated need. |
@@ -62,7 +66,7 @@ Priority labels: **P0** first-revenue essential; **P1** post-launch expansion; *
 | C-11 | Redis was treated as a default free/open-source queue/cache. | Redis official licensing page; stack proposal | Conditional only. Redis 8 has AGPLv3/RSALv2/SSPLv1; establish need and selected distribution/licence. |
 | C-12 | A candidate stack is mistaken for an implementation decision. | Issue #5; ELMS tree audit; stack proposal | No final stack or lockfile until canonical application repo/runtime is identified. Prefer a modular monolith and avoid speculative infrastructure. |
 | C-13 | Authored fixtures are sometimes described as executed tests. | T6 issue #4; fixture README and manifest | Preserve Phase A authored status. Only report schema validation/renderer/smoke after actual authorized execution. |
-| C-14 | Protected main and research branch were described as if they had the same KVR content. | Live compare: 59 ahead / 0 behind; PR #1 metadata | Report per-branch state. Owner alone decides PR #1 integration. |
+| C-14 | Protected main and research branch contain different KVR corpus states. This row is a frozen 2026-12-28 historical snapshot, not a live commit counter. | Snapshot: main @ `7bc6daee`; research branch @ parent `24ce7980` (66 ahead / 0 behind at that observation). The live verification procedure and current SHA must be recorded in ADR-0001 with an as-of UTC timestamp. | Report per-branch state; never reuse this historical count as current. Owner alone decides PR #1 integration. |
 | C-15 | Earlier round-4 handoff reported GitHub App 403, but this session can read issues and PR and successfully post comments. | Live issue/PR fetches; comment IDs recorded in handoff | Mark access working in this session; do not repeat stale 403 diagnosis unless it recurs. |
 | C-16 | KaTeX v0.19.4 was questioned by a lagging Releases-page search result. | Exact Git tag v0.19.4 package.json and CHANGELOG; npm listing | Exact source tag and changelog confirm v0.19.4 (2026-12-27). Keep npm archive dist.integrity and bundled font licences as open T5 gaps. |
 
@@ -98,3 +102,6 @@ The owner should review:
 4. The exact MVP 0 acceptance boundary before the synthesis is committed as the consolidated baseline.
 
 **This matrix does not approve the stack, dependencies, design tool, test tools, legal interpretations, Phase B execution or PR #1 merge.** The full synthesis remains uncommitted pending owner review.
+
+
+**Snapshot discipline:** C-14 is a frozen historical snapshot. Do not update its commit counts on every commit. Current branch/PR state must be verified using the procedure and timestamped evidence entries in [ADR-0001](../../docs/adr/ADR-0001-research-branch-and-owner-review-boundary.md).

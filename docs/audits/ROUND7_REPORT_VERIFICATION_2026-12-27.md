@@ -188,3 +188,23 @@ python3 -c "import json; json.load(open(...))"    # 7 P0 fixture JSON files: all
 ---
 
 *Status: T5 remains NOT COMPLETE. This document is evidence and recommendation, not an approval of any dependency, font, service, or runtime.*
+
+## Round-8 follow-up — date provenance scope correction (PR #7)
+
+**Repository:** `googulthalli/ELMS`  
+**Round-7 audit working branch:** `arena/8a269268-elms`  
+**Round-7 audited branch:** `research/learnyst-competitor-product-features-2026-12-27`  
+**PR #7 working branch:** `arena/round8-date-provenance-2026-12-27`  
+**PR #7 base branch:** `research/learnyst-competitor-product-features-2026-12-27`  
+**PR #7 base SHA:** `0dbba5eeb1cf17bda5a773d70a1a245a24192e29`  
+**PR #7 head at addendum authoring:** to be refreshed after final commit.
+
+The original Round-7 report's finding that unsupported `2026-12-28` dates were not limited to the T5 register and ADR is correct. A follow-up scan of the PR #7 tree found unsupported date assertions in the other product/specification documents, `requirements-p0.txt`, the fixture README/manifest, and six fixture JSON `createdDate` fields.
+
+The following additional files are corrected on PR #7's working branch: competitor feature/source register; educational content/visual markup contract; external LLM authoring prompt module; math equation content contract; proposed stack/toolchain requirements; requirements traceability draft; product owner direction/MVP0 scope; zero-budget rendering/hosting strategy; product overall features research proposal; `requirements-p0.txt`; and fixture-p0 README, manifest, and six subject fixtures.
+
+For historical document revision/header dates and source-access dates, the exact original observation timestamps could not be reconstructed; those claims are marked `date unverified`. The requirements comment no longer claims current candidates were observed “as of 2026-12-28”. The fixture metadata `authoredDate` / `createdDate` values now say `date unverified`; synthetic fixture dates inside the History sample (years 1000, 1020–1025 and 1040) are fictional sample data and remain unchanged. No fixture renderer, test, or schema validator was run; no JSON shape beyond the date string value was modified.
+
+**Timestamp reconciliation:** GitHub's PR #6 `merged_at` is `2026-12-27T22:55:14Z`. The merge commit object's committer timestamp is `2026-12-27T22:55:13Z`; the one-second difference is retained as separate event/commit metadata, and the ADR uses the PR event time for the merge event.
+
+The Round-7 audit's own recorded observation date/time `2026-12-27T22:52:35Z` and its working branch remain historical facts; PR #7 uses a separate working branch. No changes were made to `main`, PR #1, CI/workflows, branch rules, CODEOWNERS, skills, app code, packages or cloud infrastructure. T5 remains NOT COMPLETE and PR #7 remains draft pending owner review.

@@ -2,10 +2,11 @@
 
 **Document:** External authoring, import, storage and rendering contract  
 **Version:** 1.0  
+**Revision:** 1.1 — clarified the approved KVR rich-content markup layer  
 **Date:** 28 December 2026  
 **Status:** Proposed P0 content contract; implementation approval and runtime verification are still required  
 **Applies to:** KVR Studies website, Android learner app, question-import pipeline, question bank and future question-derived exports  
-**Authority:** Read with the [KVR Studies Product Owner Direction and MVP 0 Scope](./KVR_STUDIES_PRODUCT_OWNER_DIRECTION_AND_MVP0_SCOPE_v1.0.md) and the [Product Overall Features Research and Final Proposal](./PRODUCT_OVERALL_FEATURES_RESEARCH_AND_FINAL_PROPOSAL_v1.0.md).
+**Authority:** Read with the [KVR Studies Product Owner Direction and MVP 0 Scope](./KVR_STUDIES_PRODUCT_OWNER_DIRECTION_AND_MVP0_SCOPE_v1.0.md), the [Product Overall Features Research and Final Proposal](./PRODUCT_OVERALL_FEATURES_RESEARCH_AND_FINAL_PROPOSAL_v1.0.md), and the [KVR Educational Content and Visual Markup Contract](./KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md).
 
 ---
 
@@ -25,7 +26,7 @@ At the research snapshot date, the official KaTeX version page lists 0.19.3 as t
 ### 1.1 Why not store equations as images, HTML or app-specific markup?
 
 - Images lose selectable/searchable text and useful mathematical semantics, are harder to scale and are difficult to correct.
-- Raw HTML supplied by an LLM creates an unnecessary content-security boundary and varies by client.
+- Arbitrary raw HTML/CSS/JavaScript supplied by an LLM creates an unnecessary content-security boundary and varies by client. KVR does, however, permit the documented, restricted KVR Educational Markup vocabulary; it is parsed into canonical content nodes and is never rendered directly.
 - LaTeX source can be retained once and rendered for web, Android and supported print/PDF outputs.
 - A native-only equation syntax would force external LLMs to learn KVR implementation details and would make future clients harder to support.
 
@@ -131,9 +132,10 @@ The list above is a coverage target, not a guarantee that every command or arbit
 ### 3.4 Authoring rules for external LLMs
 
 - Use standard TeX commands in the published supported subset.
+- Rich text and semantic visual emphasis may use only the documented tags and semantic roles in the [KVR Educational Content and Visual Markup Contract](./KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md). KVR parses that markup into a structured document; it is not an instruction to inject HTML into the learner client.
 - Do not add document classes, package imports, document preambles or document wrappers.
 - Do not define arbitrary macros or redefine built-in commands in a question. If reusable macros are genuinely required, they must be owner-approved, centrally versioned and included in the renderer fixture.
-- Do not use link, URL, image, raw HTML or HTML-affecting TeX commands. Put media in the separate validated media fields.
+- Do not use link, URL, image, raw HTML or HTML-affecting TeX commands inside a math expression. Do not place arbitrary HTML/CSS in content fields; use only the separately documented KVR semantic markup outside TeX. Put media in separate validated asset fields.
 - Use **\%** for a percent sign inside mathematics; use supported text forms for words/units inside an expression.
 - Keep ordinary Telugu/English prose outside the math delimiters. Do not transliterate, translate or change the mathematical expression to make it fit.
 - Do not turn an equation into a screenshot. Preserve the editable source.
@@ -336,7 +338,7 @@ No application code, dependency, client integration, runtime test, screen-reader
 
 The operator can include the following instruction with the published question template:
 
-> Produce a KVR Studies question-import XLSX/CSV file using the exact supplied template and version. You are an external content author only: do not assume website access, app access, API access or database access. Keep every question, option, explanation and source field in its designated column. Write inline mathematics only as **\(...\)** and display equations only as **\[...\]**. Do not use dollar delimiters, raw HTML, equation screenshots, unapproved TeX commands, custom macro definitions, package imports or external links inside an equation. Preserve Telugu/English prose exactly as required. Do not alter signs, units, answer choices or formula meaning to make rendering easier. Include the derivation and an independently checkable answer explanation where the template asks for it. Never invent a source or claim that a formula has been independently verified. Return the completed file for human review; do not claim that any question has been uploaded, approved or published.
+> Produce a KVR Studies question-import XLSX/CSV file using the exact supplied template and version. You are an external content author only: do not assume website access, app access, API access or database access. Keep every question, option, explanation and source field in its designated column. Write inline mathematics only as **\(...\)** and display equations only as **\[...\]**. Do not use dollar delimiters, arbitrary raw HTML/CSS/JavaScript, equation screenshots, unapproved TeX commands, custom macro definitions, package imports or external links inside an equation. Use only the documented KVR Educational Markup tags for rich text and semantic visual emphasis. Preserve Telugu/English prose exactly as required. Do not alter signs, units, answer choices or formula meaning to make rendering easier. Include the derivation and an independently checkable answer explanation where the template asks for it. Never invent a source or claim that a formula has been independently verified. Return the completed file for human review; do not claim that any question has been uploaded, approved or published.
 
 ---
 
@@ -348,7 +350,12 @@ Before implementation begins, the technical owner must confirm the actual web/ba
 
 ---
 
-## 11. Official technical references
+## 11. Related KVR authoring contracts
+
+- [KVR Educational Content and Visual Markup Contract](./KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md) — permitted rich-content tags, semantic design tokens, typed charts/diagrams, visual schemas and trusted renderers.
+- [KVR External LLM Educational Authoring Prompt Module](./KVR_EXTERNAL_LLM_AUTHORING_PROMPT_MODULE_v1.0.md) — reusable prompt section to append to the owner's master content-generation prompt.
+
+## 12. Official technical references
 
 - [KaTeX official versions](https://katex.org/versions)
 - [KaTeX API and server-side rendering](https://katex.org/docs/api)

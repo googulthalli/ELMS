@@ -161,6 +161,7 @@ Use a visual only when it improves understanding, represents information the lea
 5. Keep data, chronology, jurisdiction, map boundaries and sources traceable. A visual is not a source.
 6. Never create a visual whose beauty hides ambiguous, missing or contradictory facts.
 7. If the required schema is not supported by the supplied template, flag it for the operator rather than inventing a new tag or returning executable code.
+
 #### F. Quality, accessibility and language
 
 1. Use Telugu/English exactly as specified by the operator. Do not auto-select a language based on location.

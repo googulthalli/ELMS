@@ -10,15 +10,15 @@
 ELMS has two relevant refs with different content:
 
 - main is at 7bc6daeea484d91a2ad0d8eb0d171aac1a7f08af.
-- research/learnyst-competitor-product-features-2026-12-27 is at ada4bc2fffe3de7c71e3f242ceda2e7fe725c183.
+- research/learnyst-competitor-product-features-2026-12-27 is at 148cc4b74a0d4254a48bcb5e4bd2ae9228a386db.
 
-A live compare reports the research branch **59 commits ahead and 0 behind** main. The merge base is the main tip. The main tree still contains a zero-byte IDEATION/AGENTS PROPSED PRODUCT OVERALL FEATURES/TEMP file and the misspelled directory. The research branch removes the stale TEMP paths and contains the corrected KVR product/contract corpus, T5 register, six P0 fixtures, manifest and README.
+A live compare on 2026-12-28 reports the research branch **65 commits ahead and 0 behind** main. The merge base is the main tip. The main tree still contains a zero-byte IDEATION/AGENTS PROPSED PRODUCT OVERALL FEATURES/TEMP file and the misspelled directory. The research branch removes the stale TEMP paths and contains the corrected KVR product/contract corpus, T5 register, six P0 fixtures, manifest and README. The live compare enumerates 23 changed paths in the PR; the compare API reports 22 changed-file entries because rename/path handling differs from the PR changed-file view.
 
-PR #1 was read-only inspected on 2026-12-28: OPEN, DRAFT, UNMERGED; base main; head the research branch at ada4bc2f; detailed PR data reports mergeable=true. It has 59 commits and 18 changed files. No PR state or branch ref was modified by this ADR work.
+PR #1 was read-only inspected on 2026-12-28: OPEN, DRAFT, UNMERGED; base main; head the research branch at 148cc4b7; detailed PR data reports mergeable=true. The live PR currently contains 65 commits and 23 changed files. No PR state or branch ref was modified by this ADR work.
 
 The prior round-4 note reported GitHub App 403 errors. Those are not reproducible in this session: repository, issue and PR reads work, and comments were successfully posted to the existing issues. The earlier 403 disposition is stale for this session.
 
-The full 26-domain requirements synthesis is available as a local owner-review draft (708 lines) and is intentionally not yet committed. It must be reviewed and consolidated before it becomes a canonical product specification.
+The full 26-domain requirements synthesis is available as a local owner-review draft (708 lines) and is intentionally not yet committed. The committed traceability matrix is the review entry point; the full synthesis must be reviewed before any decision to commit or consolidate it as a canonical product baseline.
 
 ## Decision (proposed)
 
@@ -38,6 +38,7 @@ The full 26-domain requirements synthesis is available as a local owner-review d
 | Merge PR #1 now | Not an agent decision | Integration is owner-controlled; PR remains draft despite current mergeable metadata. |
 | Rebase or force-push the research branch | Rejected | No need; compare reports 0 commits behind and preserves the reviewed ancestry. |
 | Commit the full synthesis immediately | Deferred | Owner has not yet reviewed it; the traceability matrix is the review entry point. |
+| Commit WP-F / full feature finalization and treat WP-S / WP-R as approved implementation contracts | Deferred or draft-only | The v3 completion proposal was held at the owner-review gate: without approval of the consolidated requirements baseline and identification of the canonical application repository, feature finalization cannot become normative and stack/requirements files must remain clearly marked proposals. The v4 instructions permit the supporting traceability/stack/requirements artefacts to be committed only in draft status; they do not authorize implementation or dependency adoption. |
 | Create a new application repository | Not authorized | Issue #5 requires the owner to identify the canonical repo or explicitly authorize creation. |
 
 ## Consequences
@@ -51,8 +52,8 @@ The full 26-domain requirements synthesis is available as a local owner-review d
 
 ## Evidence and references
 
-- Main → research branch compare: 59 ahead / 0 behind; merge base 7bc6daee.
-- Branch tip verification: compare ada4bc2fffe3de7c71e3f242ceda2e7fe725c183 to the named branch: identical.
+- Main → research branch compare (2026-12-28): 65 ahead / 0 behind; merge base 7bc6daee; research head 148cc4b74a0d4254a48bcb5e4bd2ae9228a386db.
+- Branch tip verification: live PR #1 reports head 148cc4b74a0d4254a48bcb5e4bd2ae9228a386db; main → research compare reports 65 ahead / 0 behind.
 - Main TEMP file: IDEATION/AGENTS PROPSED PRODUCT OVERALL FEATURES/TEMP (zero-byte file).
 - PR #1: https://github.com/googulthalli/ELMS/pull/1
 - Issues: https://github.com/googulthalli/ELMS/issues/3 · https://github.com/googulthalli/ELMS/issues/4 · https://github.com/googulthalli/ELMS/issues/5

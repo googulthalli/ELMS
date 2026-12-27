@@ -131,8 +131,8 @@
     },
     {
       "caseId": "BIO-001-N2",
-      "inputMutation": "Reference a leader-line target primitive ID that does not exist.",
-      "expectedDisposition": "Blocking broken-reference validation error."
+      "inputMutation": "Replace the ID of NUCLEUS-TEXT with NUCLEUS, duplicating the existing primitive ID.",
+      "expectedDisposition": "Blocking duplicate primitive-ID validation error."
     },
     {
       "caseId": "BIO-001-N3",

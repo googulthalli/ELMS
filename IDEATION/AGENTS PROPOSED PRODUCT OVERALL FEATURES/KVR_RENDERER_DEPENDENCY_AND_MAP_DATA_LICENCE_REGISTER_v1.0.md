@@ -250,3 +250,111 @@ The official Node.js release table accessed on 2026-12-28 marks Node 26 as Activ
 5. Review the KVR-controlled SVG renderer implementation once its source repository is identified.
 
 **Disposition:** T5 remains NOT COMPLETE. This addendum improves source/release evidence and corrects the Node constraint; it does not select, approve, install or execute dependencies.
+
+
+## 12. Supplemental public-registry evidence — WP-H3 (28 December 2026)
+
+**Evidence window:** 2026-12-28 · public web and package-index pages read during the builder session. This section records what those pages exposed, not a dependency resolution. No package was downloaded, installed, imported or executed. No renderer, build or test was run.
+
+### 12.1 KaTeX npm registry — blocked
+
+| Field requested | Source | Observation | Disposition |
+|---|---|---|---|
+| Exact v0.19.4 registry metadata | https://registry.npmjs.org/katex/0.19.4 | Registry JSON endpoint was inaccessible to the web reader in this session. | NOT VERIFIED in this round; no `dist.integrity` or `dist.tarball` value copied or inferred. |
+| Public npm package page | https://www.npmjs.com/package/katex | Search result displayed package version 0.19.4 and MIT licence, and showed CDN SRI examples. | Package-page result only; CDN SRI values are not npm tarball integrity and are not substituted for `dist.integrity`. |
+| KaTeX v0.19.4 fonts directory | https://github.com/KaTeX/KaTeX/tree/v0.19.4/fonts | Directory page was not retrievable through the browser reader in this round. Earlier repository audit recorded 60 TTF/WOFF/WOFF2 font files. | Filename inventory not independently re-fetched in this round. |
+| KaTeX tag licence | https://github.com/KaTeX/KaTeX/blob/v0.19.4/LICENSE | Direct browser retrieval unavailable in this round. The previous GitHub source audit recorded the root MIT licence blob. | Prior source evidence retained; no new evidence that font files inherit MIT. |
+
+**Disposition:** npm `dist.integrity`, exact `dist.tarball` and independent font-level provenance/licence remain OPEN. The root project licence is not treated as proof of each font's redistribution, embedding or subsetting terms.
+
+### 12.2 Commander package metadata
+
+| Field | Source | Observation | Disposition |
+|---|---|---|---|
+| KaTeX declared dependency range | KaTeX v0.19.4 package metadata, already read from source tag | `commander ^15.0.0` | PASS for the range declared by KaTeX source. |
+| Current npm page | https://www.npmjs.com/package/commander | Current search result displayed Commander 15.1.0, MIT, and minimum Node 22.12.0. | This is current package-page metadata, not proof of the exact 15.0.0 registry tarball. |
+| Exact Commander 15.0.0 npm registry fields | https://registry.npmjs.org/commander | Registry JSON endpoint inaccessible in this session. | Exact `engines`, `dist.integrity`, `dist.tarball` NOT VERIFIED in this round. |
+| Existing exact source lock | KaTeX v0.19.4 `pnpm-lock.yaml`, recorded in §11 | Resolves Commander 15.0.0 with a SHA-512 integrity string. | PASS for upstream source-lock resolution only; not KVR's selected dependency lock. |
+
+The previous upstream Commander v15.0.0 source audit records ESM-only and Node >=22.12.0. Retain that source evidence, but do not select a KVR runtime until issue #5 identifies the application build and package path.
+
+### 12.3 Matplotlib 3.11.2 exact package metadata
+
+| Field | Source | Observation | Disposition |
+|---|---|---|---|
+| Version and date | https://pypi.org/project/matplotlib/3.11.2/ | Version 3.11.2, released 2026-09-11. | PASS for release identity/date. |
+| Licence | Same PyPI page and https://pypi.org/pypi/matplotlib/3.11.2/json | PyPI reports "Python Software Foundation License (License agreement for matplotlib versions 1.3.0 and later)"; classifier repeats that family. | PASS for PyPI-declared metadata; exact licence text remains the Matplotlib License Agreement already recorded in §3.1. |
+| Python requirement | Same PyPI page / JSON | `Python >=3.11`; classifiers list 3.11–3.14. | PASS for package metadata; does not decide KVR worker runtime. |
+| Provenance | Same PyPI page | PyPI says provenance was verified 2026-09-11 and all 53 release files have provenance metadata. | PASS for presence of PyPI provenance metadata; not a code/security audit. |
+| Direct dependency exact resolutions | Matplotlib project metadata/source | Nine direct dependencies remain minimum constraints, not a full resolved lock in this register. | OPEN; no exact compatible version set or target wheel selected. |
+
+### 12.4 Matplotlib direct-dependency PyPI metadata
+
+The following rows intentionally distinguish **current PyPI page metadata** from the exact version resolution used by Matplotlib 3.11.2. The pages do not, by themselves, prove which transitive versions a compatible environment would resolve.
+
+| Direct dependency | Public PyPI page read | Licence metadata observed | Python metadata observed | Evidence disposition |
+|---|---|---|---|---|
+| contourpy | https://pypi.org/project/contourpy/ | BSD-3-Clause | Current page: Python >=3.12 | Current latest metadata only. Exact Matplotlib-compatible release/digest unresolved. |
+| cycler | https://pypi.org/project/cycler/ | BSD License | Current page: Python >=3.8 | Current page metadata read; exact Matplotlib-compatible release/digest unresolved. |
+| fontTools | https://pypi.org/project/fonttools/ | MIT | Current page: Python >=3.11 | Current page metadata read; exact Matplotlib-compatible release/digest unresolved. |
+| kiwisolver | https://pypi.org/project/kiwisolver/ | BSD License | Current page: Python >=3.10 | Current page metadata read; exact Matplotlib-compatible release/digest unresolved. |
+| NumPy | https://pypi.org/project/numpy/ | `BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0` | Current page: Python >=3.12 | Multi-license metadata preserved verbatim; exact Matplotlib-compatible release/digest unresolved. |
+| packaging | https://pypi.org/project/packaging/ | NOT VERIFIED in this round | NOT VERIFIED in this round | No metadata assertion made. |
+| Pillow | https://pypi.org/project/pillow/ | `MIT-CMU` | Current page: Python >=3.11 | Compound licence expression preserved; exact Matplotlib-compatible release/digest unresolved. |
+| pyparsing | https://pypi.org/project/pyparsing/ | MIT | Current page: Python >=3.9 | Current page metadata read; exact Matplotlib-compatible release/digest unresolved. |
+| python-dateutil | https://pypi.org/project/python-dateutil/ | `BSD-3-Clause`; project text explains post-2017 dual Apache-2.0/BSD-3-Clause contributions and earlier BSD-only contributions | Current page: Python >=3.11 | Preserve project-level nuance; exact Matplotlib-compatible release/digest unresolved. |
+
+**Compatibility warning:** current latest metadata for contourpy and NumPy says Python >=3.12, while Matplotlib 3.11.2 itself declares Python >=3.11. This does not prove that Matplotlib 3.11.2 cannot work on Python 3.11: older direct-dependency releases may satisfy its lower bounds. It does prove that selecting each package's current latest release independently would be unsafe without a resolver and exact release compatibility review. Since the target runtime and lock policy are unknown (issue #5), no compatibility claim is made and no version is pinned here.
+
+**Provenance limitation:** PyPI pages surfaced provenance presence for some current releases (for example Matplotlib, NumPy, Pillow, fontTools, kiwisolver and python-dateutil), but no complete set of exact artifacts, SHA-256 digests, provenance attestations and compatible-version resolutions was captured for all nine dependencies. This table is licence/metadata reconnaissance, not supply-chain acceptance.
+
+### 12.5 PostgreSQL 16 vs 19 — support comparison only
+
+Source: https://www.postgresql.org/support/versioning/ (official PostgreSQL versioning policy, accessed 2026-12-28).
+
+| Major | Current minor shown | Supported | First release | Final release / support end |
+|---|---:|---|---|---|
+| 19 | 19.0 | Yes | 2026-11-19 | 2031-11-19 |
+| 16 | 16.16 | Yes | 2023-09-14 | 2028-11-09 |
+
+The policy states that major versions are supported for five years and that major upgrades require dump/reload or `pg_upgrade`; release notes for intervening majors should be reviewed. This is lifecycle evidence, **not a database selection**. Hosting provider availability, extensions, backup/restore, migration and upgrade tooling, operational familiarity and recovery testing remain to be evaluated after issue #5.
+
+### 12.6 Redis / Valkey licence alternatives — evidence only
+
+Sources:
+- https://redis.io/legal/licenses/ (official Redis licensing page, accessed 2026-12-28)
+- https://redis.io/compare/open-source/ (official Redis Open Source comparison, accessed 2026-12-28)
+- https://valkey.io/ (project source pointer; exact release licence not separately fetched in this round)
+
+| Product/version family | Public licence statement observed | Implication / limitation |
+|---|---|---|
+| Redis 8+ | RSALv2 OR SSPLv1 OR AGPLv3 | Redis says RSALv2 and SSPLv1 are not OSI open-source licences; AGPLv3 is OSI-approved and copyleft. The selected licence and hosted/service model must be reviewed. |
+| Redis 7.2 and earlier | BSD-3-Clause | Different historical licence family; do not apply it to Redis 8+. |
+| Redis Community Edition 7.4–7.8 | RSALv2 OR SSPLv1 | Source-available terms; not the BSD licence used by 7.2 and earlier. |
+| Valkey | BSD-3-Clause reported by Redis comparison material | This round did not inspect an exact Valkey release artefact/licence file; treat BSD as a lead pending exact upstream release verification. |
+
+Redis 8 is not automatically the preferred choice. Valkey remains an alternative candidate, not a decision. No cache/queue service is justified by evidence from the actual KVR application repository yet.
+
+### 12.7 WP-H3 disposition
+
+| Track | Status |
+|---|---|
+| KaTeX npm `dist.integrity` / `dist.tarball` | BLOCKED — registry endpoint inaccessible |
+| KaTeX individual bundled-font licence inventory | BLOCKED — no exact font-level licence evidence captured |
+| Commander exact registry metadata for 15.0.0 | NOT VERIFIED — current npm page is not exact-version registry metadata |
+| Matplotlib 3.11.2 PyPI release/licence/Python/provenance metadata | PASS for displayed fields |
+| Nine Matplotlib direct dependency licences/metadata | PARTIAL — eight observed at current PyPI pages, packaging not verified; none resolved/pinned to a Matplotlib-compatible release set |
+| PostgreSQL 16/19 support lifecycle | PASS for versioning table comparison; no database choice |
+| Redis 8 licences and historical version distinctions | PASS for official Redis statements; no distribution selection |
+| Valkey exact release/licence | NOT VERIFIED — lead only |
+
+**T5 remains NOT COMPLETE.** No package has been approved or installed, no lockfile has been generated, and no renderer or test has been executed. Issue #5 remains a hard blocker for platform-specific resolution and for a final dependency recommendation.
+
+
+
+## 13. Revision history
+
+
+| Revision | Date | Summary |
+|---|---|---|
+| 1.4 | 2026-12-28 | Added WP-H3 public-registry evidence for Matplotlib/PyPI direct dependencies, PostgreSQL 16/19 lifecycle and Redis licensing distinctions; recorded npm registry/font/Valkey gaps explicitly. No dependency selected, installed or executed. |

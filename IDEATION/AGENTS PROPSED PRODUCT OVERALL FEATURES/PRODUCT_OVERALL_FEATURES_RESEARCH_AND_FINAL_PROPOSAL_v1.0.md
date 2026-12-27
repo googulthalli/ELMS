@@ -7,6 +7,8 @@
 **Authority input:** [IDEATION/MVP 01 Full Scope Definition.md](../MVP%2001%20Full%20Scope%20Definition.md) — LMS Grade App, MVP 01 Final Scope Definition v3.0  
 **Companion:** [Competitor Feature Matrix and Source Register](./COMPETITOR_FEATURE_MATRIX_AND_SOURCE_REGISTER_v1.0.md)
 
+**Customer-facing brand and immediate release authority:** KVR Studies is the customer-facing brand; ELMS remains the engineering repository codename. The [KVR Studies Product Owner Direction and MVP 0 Scope](./KVR_STUDIES_PRODUCT_OWNER_DIRECTION_AND_MVP0_SCOPE_v1.0.md) resolves the operating model as one owner-operated academy and defines the immediate first-revenue release. Where this v1.0 research proposal conflicts with that MVP 0 addendum, the addendum governs immediate scope.
+
 ---
 
 ## 1. Executive decision
@@ -51,20 +53,23 @@ The MVP v3.0 correctly positions ELMS as a test-preparation commerce and retenti
 
 Course lessons, live teaching, community discussions, certificates and branded native apps are supporting capabilities only where the first launch buyer needs them. They must not displace the exam engine, question bank, scoring, commerce or learner analytics.
 
-### 2.2 Critical business-model decision: one academy or multi-academy SaaS?
+### 2.2 Owner-confirmed business model: one KVR Studies academy
 
-MVP v3.0 describes an owner/admin hierarchy, but it does not make the commercial tenancy model unambiguous.
+The owner has clarified that the intended business is one KVR Studies website application and one KVR Studies Android application, operated by the owner to serve direct-to-learner exam-preparation demand in Andhra Pradesh and Telangana.
 
-| Option | What it means | Implication |
-|---|---|---|
-| **A. ELMS-operated academy first** | One primary academy/brand sells its own exam products. Staff roles work within that academy. | Smaller initial scope; simpler support, billing and operations. |
-| **B. Multi-academy SaaS** | Independent coaching institutes/creators each receive their own academy, users, content, pricing, domain/branding, staff and billing. | Requires tenant isolation, tenant-level RBAC, provisioning, billing, support, domain/app configuration, quotas, migration and stronger operational controls. |
+This is an **owner-operated single academy**, not multi-academy SaaS. The owner sells KVR Studies' own mock tests, test series, current-affairs assessments and digital study materials directly to learners. The website and Android app are two clients of one shared backend, catalogue, identity, payment/entitlement service and result system.
 
-**Recommendation:** Do not build self-service multi-tenant SaaS provisioning in the first release unless selling ELMS subscriptions to other academies is already the approved business model. However, the owner must decide this before the database and authorization contracts are frozen. If SaaS is the intended product, tenant isolation is a P0 security boundary—not a future cosmetic feature.
+**MVP 0 exclusions:** no tenant provisioning, customer-created academies, white-label domains, academy-level billing, per-customer app builds or enterprise tenant administration. Do not introduce tenant-specific abstractions merely to preserve a hypothetical SaaS future. Revisit only after a separate business case and explicit owner decision.
 
-### 2.3 Initial learner segment
+The full MVP 0 scope, including the web/Android split and the first-revenue boundary, is in the [KVR Studies Product Owner Direction and MVP 0 Scope](./KVR_STUDIES_PRODUCT_OWNER_DIRECTION_AND_MVP0_SCOPE_v1.0.md).
+ 
+### 2.3 Initial learner segment and exam catalogue
 
-The initial exam catalogue, geography, languages, exam authorities, question formats and marking rules must be selected from the first real customers and product catalogue. Do not assume that all exams share NTA CBT behavior. Each exam template must declare its own rules.
+The initial market is competitive-exam aspirants in Andhra Pradesh and Telangana. The intended catalogue includes AP TET, TG TET, AP DSC, Telangana DSC, APPSC, Police Constable, Police Sub-Inspector and other relevant competitive examinations as content readiness and demand justify.
+
+One shared application and exam taxonomy should support these exam families. However, **catalogue extensibility is not a promise that complete content for every exam ships in MVP 0**. The owner should launch the first one to three saleable exam streams for which question quality, explanations, pricing and support can be maintained.
+
+Exam-specific question formats, marks, negative marks, time limits and navigation must be explicit. The NTA-style CBT interface is a template where appropriate, not a universal interaction contract for every exam.
 
 ### 2.4 Product governance rule
 
@@ -423,6 +428,8 @@ Dashboards should answer a decision question. Avoid meaningless activity charts 
 - SCIM, LMS standards/SCORM/LTI, broad marketplace integrations and multi-provider integration hub unless the business model requires them.
 
 ---
+
+**Immediate-scope precedence:** The P0/P1/P2 catalogue in this research proposal is the broad strategic recommendation, not a commitment to ship every P0 item before revenue. The owner-directed [MVP 0 scope](./KVR_STUDIES_PRODUCT_OWNER_DIRECTION_AND_MVP0_SCOPE_v1.0.md) is the controlling first-revenue scope. For MVP 0, Android learner access is included; enterprise SSO, multi-academy SaaS, complex subscriptions, mega-bundles, affiliate operations and print fulfilment are deferred unless the owner explicitly changes the plan.
 
 ## 5. Recommended release priority
 

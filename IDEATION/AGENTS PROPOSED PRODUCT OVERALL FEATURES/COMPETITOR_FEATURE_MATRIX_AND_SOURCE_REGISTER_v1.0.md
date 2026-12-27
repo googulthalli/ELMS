@@ -1,7 +1,7 @@
 # ELMS — Competitor Feature Matrix and Research Source Register
 
 **Version:** 1.1  
-**Research snapshot:** 28 December 2026  
+**Research snapshot:** date unverified  
 **Scope:** Learnyst plus three relevant competitors: Graphy, Classplus and Teachmint.  
 **Purpose:** Evidence for the companion [ELMS Product Overall Features Proposal](./PRODUCT_OVERALL_FEATURES_RESEARCH_AND_FINAL_PROPOSAL_v1.0.md).
 
@@ -12,7 +12,7 @@
 | Revision | Date | Summary |
 |---|---|---|
 | 1.0 | 2026-12-27 | Initial competitor comparison and research source register. |
-| 1.1 | 2026-12-28 | Updated the Learnyst import benchmark with current official evidence for validation, manual editing and re-verification. |
+| 1.1 | date unverified | Updated the Learnyst import benchmark with current official evidence for validation, manual editing and re-verification. |
 
 ## 1. Research scope and method
 
@@ -303,7 +303,7 @@ These community items are hypotheses for product discovery, not sufficient evide
 - Vendor pricing may depend on annual commitment, GST, transaction share, minimum fee, gateway charges, onboarding, app store or add-ons.
 - Public claims about number of learners, institutions, questions, uptime, security or AI quality were not independently audited.
 - The shortlist is selected for product relevance, not market-share ranking.
-- Learnyst import/editor observations are based on the linked public Help Center documentation accessed 28 December 2026. Documentation describes workflows and stated limits; it does not prove every tier/account has identical entitlements.
+- Learnyst import/editor observations are based on the linked public Help Center documentation access date unverified. Documentation describes workflows and stated limits; it does not prove every tier/account has identical entitlements.
 - The Learnyst Word-import page and maximum-limits page present different Question Pool Word batch limits (under 550 versus 1,000). The proposal records this discrepancy instead of choosing one value without a live tenant check.
 - No public Learnyst source located in this review explicitly describes automatic security sanitisation of imported content; sanitisation in the KVR proposal is an independent requirement, not a claimed competitor feature.
 - The ELMS owner should conduct a scripted demo/POC of the exact high-risk flows: answer autosave/resume, duplicate submit, server timeout, test versioning, question import preview, question report, entitlement at bookmark/PDF open, refund/chargeback, role scope, CSV export and account/attempt deletion.

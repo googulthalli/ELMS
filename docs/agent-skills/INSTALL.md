@@ -1,22 +1,22 @@
 # Installation Record
 
 ## Target
-- Repository: `googulthalli/ELMS`
-- Default branch: `main`
-- Profile: core
-- Version: 1.0.0
-- Installed: 2026-12-27
+- Repository: googulthalli/ELMS
+- Default branch: main
+- Operating model: 2.0.0
+- Profile: universal core
+- Date: 2026-12-27
 
-## Layout
-- Skills: `.agents/skills/<skill-name>/SKILL.md`
-- Project guide: `AGENT_SKILLS_GUIDE.md`
-- Documentation: `docs/agent-skills/`
+## Canonical layout
+- Core skills: .agents/skills/<skill-name>/SKILL.md
+- Project entry guide: AGENT_SKILLS_GUIDE.md
+- Operating docs and templates: docs/agent-skills/
 
-## Installed set
-15 core skills are listed in `README.md` in this directory.
+## Universal core
+18 provider-neutral skills. See SKILL_CATALOG.md. The core includes runtime discovery, model/tool routing, and provider-switch handoff. Source-control governance and change-request workflow use generic platform operations rather than one forge's API.
 
-## Validation
-Confirm all 15 skill directories exist and each `SKILL.md` contains valid frontmatter with matching `name` and a non-empty `description`. Confirm host recognition in the coding agent's skill interface. The GitHub installation process commits text files, but does not execute the skills inside a host agent.
+## Runtime requirement
+Files in this repository are skill instructions, not a runtime or guaranteed plugin. Each environment must either discover the directory, be configured to load it, or receive selected skill content manually. Run agent-runtime-discovery at the beginning of each new environment.
 
 ## Existing repository safeguards
-The target repository was observed empty before installation, so there were no pre-existing files or skills to overwrite. The installation created a starter README, a usage guide, and the 15 core skills. No GitHub settings, Actions workflows, branch protections, secrets, or production configuration were changed.
+The repository was empty before the first installation. Version 2.0.0 supersedes the initial provider/host assumptions in v1.0.0. The core does not configure external providers, model IDs, IDEs, API keys, branch protection, workflows, secrets, or production settings.

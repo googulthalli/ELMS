@@ -200,6 +200,7 @@ A source URL alone is not sufficient evidence that an exact release has been aud
 | 1.0 | 2026-12-28 | Created initial candidate register from the KVR visual-markup and zero-budget rendering contracts. Exact versions and licences remain unverified until release-specific evidence is recorded; no candidate is approved. |
 | 1.1 | 2026-12-28 | Added upstream P0 release/tag evidence, source artefact hashes, KaTeX/Commander and Matplotlib dependency constraints, Matplotlib licence/font findings, and the missing-application-source boundary. No package was selected, installed or approved. |
 | 1.2 | 2026-12-28 | Linked the application-repository/runtime blocker (Issue #5) into the repository-boundary evidence and owner-decision register. |
+| 1.3 | 2026-12-28 | Re-verified the exact KaTeX v0.19.4 source tag/package/changelog; recorded Commander 15 Node/ESM compatibility and the remaining npm tarball-integrity/font-licence gaps; recorded current Node LTS/EOL posture. No dependency approved or installed. |
 
 ## 10. Primary source pointers from the KVR contracts
 
@@ -216,3 +217,36 @@ These are upstream leads referenced by the KVR documents; the exact release/lice
 ---
 
 **T5 completion status: NOT COMPLETE.** This is an initial register artifact, not proof of upstream release verification or owner approvals. The remaining acceptance work is evidence collection and approval recording; no dependencies have been installed or executed.
+
+
+## 11. Supplemental evidence audit — 28 December 2026
+
+This section extends the earlier P0 snapshot. It does not close T5 or approve a package.
+
+### KaTeX v0.19.4 source identity and toolchain
+
+| Evidence item | Exact observation | Disposition |
+|---|---|---|
+| Exact upstream package metadata | GitHub source file package.json at tag v0.19.4; blob SHA c96e4d5d6b89311dd8c9891f3a2f9fb545b2134d; name katex, version 0.19.4, package licence MIT, direct dependency commander ^15.0.0 | PASS for package/source identity and source-declared code licence |
+| Exact changelog | CHANGELOG.md at tag v0.19.4; blob SHA a21eb8265be5deda307ab3da6d07443d702b00fc; top entry identifies 0.19.4 dated 2026-12-27 and the MathML fix | PASS for release date/change identity |
+| Font build documentation | dockers/fonts/README.md at v0.19.4; blob SHA 076bea0c9aaf169f51f3e817e3bbbe04137a5719; documents generated fonts and metrics but does not identify source font licences or grants | BLOCKED: per-font provenance, licence, embedding, subsetting and redistribution still require asset-level evidence |
+| Root source licence | LICENSE at v0.19.4; blob SHA 37c6433e3bedca7a97e08fe35d98582a5f7bac0c; MIT licence text | PASS for source-code licence only; not proof that all font assets are MIT |
+| Project dependency lock | pnpm-lock.yaml at v0.19.4; blob SHA deff34b1437d20d037f2f8f6ba8acb8def00b674; importer resolves commander 15.0.0 | PASS for source lock resolution; this is not the KVR application lockfile |
+| npm registry tarball integrity | npm package page identifies v0.19.4, but registry dist.integrity for the exact katex-0.19.4.tgz was not retrieved in this audit | OPEN: preserve the exact registry integrity gap; do not substitute CDN SRI values or GitHub release archive SHA-256 |
+| Runtime compatibility | Commander 15.0.0 is ESM-only and requires Node.js >=22.12.0 per upstream release notes | PASS for minimum runtime constraint; KVR runtime selection remains blocked by issue #5 |
+
+**Important distinction:** exact Git tag/source evidence establishes that the v0.19.4 source exists and identifies its package metadata. A search-engine rendering of the GitHub Releases page showed a stale v0.19.3 “Latest” label; the exact v0.19.4 tag package.json and changelog were read directly and take precedence for source identity. npm registry package metadata also displayed 0.19.4. The registry tarball dist.integrity remains an independent, unresolved evidence item.
+
+### Node runtime posture at the audit date
+
+The official Node.js release table accessed on 2026-12-28 marks Node 26 as Active LTS; Node 24 and 22 as LTS (Maintenance phase); and Node 20 as EOL (last updated 2026-03-24). Commander 15's >=22.12.0 floor is compatible with the LTS candidates in principle, but actual package-manager, CLI, bundler and deployment compatibility must be checked against the app repository. Node 20 is withdrawn from the proposed baseline. No KVR Node runtime is selected or installed.
+
+### Remaining T5 queue
+
+1. Obtain npm registry dist.integrity for the exact KaTeX 0.19.4 package tarball and reconcile it to the intended installation artefact.
+2. Identify and evidence the source licence/provenance for every distributed KaTeX font file; MIT source licensing must not be assumed to cover those assets.
+3. Resolve exact releases, registry digests and licence evidence for Matplotlib's nine direct dependencies: contourpy, cycler, fontTools, kiwisolver, NumPy, packaging, Pillow, pyparsing and python-dateutil. A source minimum constraint is not an exact resolution.
+4. Identify the canonical KVR application repository/runtime (issue #5) before selecting target wheels, transitive native chains, Node/Android package locks or distribution notices.
+5. Review the KVR-controlled SVG renderer implementation once its source repository is identified.
+
+**Disposition:** T5 remains NOT COMPLETE. This addendum improves source/release evidence and corrects the Node constraint; it does not select, approve, install or execute dependencies.

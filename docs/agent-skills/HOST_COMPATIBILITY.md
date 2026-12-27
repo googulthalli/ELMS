@@ -1,27 +1,30 @@
-# Host Compatibility
+# Optional Host Adapters
 
-## Portable layout
-This repository stores skills under `.agents/skills/<skill-name>/SKILL.md`. Each skill has YAML frontmatter with a `name` and `description` and a Markdown instruction body.
+## Core portability rule
+Core skills are provider-neutral Markdown instructions. They do not call a vendor API, require a specific IDE, assume a proprietary agent loop, or depend on a particular tool protocol. A host adapter is only a discovery/invocation shim that makes the same skill content visible to a given environment.
 
-## Important compatibility boundary
-The Agent Skills file convention describes skill metadata and content; it does not guarantee that every host discovers the same directory or exposes the same invocation syntax. Check the installed host version and its official documentation. Do not treat a skill as active merely because files exist.
+## Distribution is not execution
+The directory .agents/skills/ is the chosen canonical repository layout for this project. It is not a universal runtime. An environment may discover it natively, require a configured search path, use another directory, or not support skills at all. Validate actual discovery in the running environment.
 
-## Known directory conventions
-- Codex: commonly discovers project skills in `.agents/skills/`.
-- Gemini CLI: supports `.agents/skills/` as a workspace-level skills location in current documented releases; verify version behavior.
-- GitHub Copilot: supports repository skill locations including `.agents/skills/` in supported clients.
-- OpenCode: supports `.agents/skills/` compatibility alongside its native skill path in current releases.
-- Claude Code: its native project skills location is `.claude/skills/`; copy or install there when targeting Claude Code specifically.
-- Cursor: supports Agent Skills, but discovery behavior and supported paths can vary by release; use the installed version's documentation/settings to confirm.
+## Adapter contract
+An adapter may only translate:
+- where skill files are discovered;
+- how a skill is invoked or injected into a context;
+- how abstract operations map to available filesystem, terminal, repository, browser, or external-service tools;
+- how session state and handoff artifacts are persisted.
+It must not alter the skill's acceptance criteria, safety rules, or task logic. If a runtime cannot implement an operation, it must report the capability gap rather than silently omit the requirement.
 
-## Invocation
-A host may auto-select skills by description, expose a slash command, or provide a skill picker. Use the exact kebab-case skill name. Examples:
-- `agentic-engineering-orchestrator`
-- `repository-discovery`
-- `security-privacy-review`
-- `verification-loop`
+## Optional examples
+Different coding environments and model services expose different skill formats, tool integrations, and invocation methods. Keep product-specific folder mappings, slash-command syntax, API configuration, model catalogue, cost data, and authentication instructions in a separate adapter profile maintained against current official documentation. These details are intentionally not part of the universal core and must not be treated as permanent.
 
-Never assume an invocation token is universal across hosts.
+## Adding an adapter
+1. Name the target runtime/interface and supported version range.
+2. Link to its current official skill/tool documentation.
+3. Define the minimal discovery path and invocation translation.
+4. Map only operations actually available in that environment.
+5. State unavailable capabilities and manual fallbacks.
+6. Test that the unchanged core skill content is discoverable and produces the same acceptance evidence.
+7. Keep adapter release/versioning separate from the core operating model.
 
-## Manual host-specific installation
-If the agent requires a different folder, copy the relevant skill directory intact to the host's documented project skill directory. Keep the skill's own folder and `SKILL.md`; do not flatten the skill body into a single generic instructions file. Preserve one canonical project guide to avoid conflicting directions.
+## No-adapter fallback
+If no skill loader exists, the coordinator can read the selected SKILL.md and apply it as ordinary instructions. If filesystem or repository access is absent, provide the relevant task contract and files through a user-controlled secure mechanism. Do not claim automatic skill loading where it does not exist.

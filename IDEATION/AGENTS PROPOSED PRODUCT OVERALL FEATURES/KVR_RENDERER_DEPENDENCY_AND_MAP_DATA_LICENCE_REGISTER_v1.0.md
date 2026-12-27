@@ -87,7 +87,7 @@ Every candidate needs: exact component/source; selected version and pin state; c
 | Python runtime and packaging toolchain | Actual repo/runtime TBD | Runtime/tool-specific | Runtime and build dependencies | Per phase | Build/import worker only | Version, distribution licence, security updates, lockfile and reproducibility | No; technical owner decision |
 | Local GeoJSON fixtures / other subject datasets | Exact file provenance TBD | Per dataset | Synthetic/third-party data | P0 fixture pack | Bundled offline fixture inputs | Per-file origin, licence, attribution, modification and data correctness | No; evidence needed |
 
-### 3.1 Verified P0 upstream evidence snapshot — 28 December 2026
+### 3.1 P0 upstream evidence snapshot — original observation date unverified
 
 This section records source evidence discovered for P0 candidates. It does **not** select a runtime, approve a dependency, authorise installation, or close T5. Release artefact checksums identify the published artefact only; they do not replace a platform-specific lockfile or verify the local installed bytes.
 
@@ -222,7 +222,7 @@ These are upstream leads referenced by the KVR documents; the exact release/lice
 **T5 completion status: NOT COMPLETE.** This is an initial register artifact, not proof of upstream release verification or owner approvals. The remaining acceptance work is evidence collection and approval recording; no dependencies have been installed or executed.
 
 
-## 11. Supplemental evidence audit — 28 December 2026
+## 11. Supplemental evidence audit — original observation date unverified
 
 This section extends the earlier P0 snapshot. It does not close T5 or approve a package.
 

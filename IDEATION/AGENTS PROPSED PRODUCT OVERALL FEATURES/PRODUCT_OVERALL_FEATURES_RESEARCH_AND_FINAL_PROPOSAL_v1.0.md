@@ -1,7 +1,7 @@
 # KVR Studies (ELMS Project) — Product Overall Features: Research-Backed Product Proposal
 
 **Document:** Proposed product-level feature baseline  
-**Revision:** 1.4 — external LLM math equation content and rendering contract  
+**Revision:** 1.5 — semantic visual markup, advanced visual capability and zero-budget rendering strategy  
 **Version:** 1.0  
 **Research snapshot:** 27 December 2026  
 **Requirement revision:** 28 December 2026  
@@ -150,13 +150,13 @@ Priorities are relative to the first production-ready release, not promises that
 **P0**
 - Canonical Question Bank / Question Pool independent of individual tests.
 - Taxonomy: exam, subject, topic, optional subtopic, language, difficulty, question type, source, syllabus/version and tags.
-- Question body, instructions, options/answer, explanation/solution, marks, negative marks, media and accessible mathematical content using one versioned TeX source and structured content representation.
+- Question body, instructions, options/answer, explanation/solution, marks, negative marks, media and accessible mathematical content using versioned TeX source plus a common structured content representation. Support controlled semantic visual markup and typed visual objects for charts, plots, geometry, reasoning diagrams and syllabus-driven STEM figures.
 - Reuse references: tests reference question versions; they do not silently copy mutable content.
 - Immutable question-version snapshots for published attempts and historic reports.
 - Content states: Draft → Needs Review → Approved → Published/Reusable → Retired. A question must not enter a live test without required validation/review.
 - Duplicate detection with human choices: skip, merge, replace by new version or allow duplicate with reason.
-- P0 Excel/CSV import using a published, versioned canonical template for human- or external-LLM-produced files; field mapping; isolated parsing; file, row and equation validation; safe automatic sanitisation; row-level diagnostics; duplicate review; in-app manual correction; re-verification; preview; and explicit, auditable commit. Preserve the original upload unchanged. External LLMs do not contact the website/app, call APIs or write directly to the database.
-- Manual question authoring and editing in the same canonical question editor used by the import review workspace. Support the question types needed for the first exams, answer choices/correct-answer controls, explanations, marks, negative marks, tags, difficulty, language, supported rich text and the same validated math-content model used by imports.
+- P0 Excel/CSV import using a published, versioned canonical template for human- or external-LLM-produced files; field mapping; isolated parsing; file, row, markup, equation and enabled-visual validation; safe automatic sanitisation; row-level diagnostics; duplicate review; in-app manual correction; re-verification; preview; and explicit, auditable commit. Preserve the original upload unchanged. External LLMs do not contact the website/app, call APIs or write directly to the database.
+- Manual question authoring and editing in the same canonical question editor used by the import review workspace. Support the question types needed for the first exams, answer choices/correct-answer controls, explanations, marks, negative marks, tags, difficulty, language, the same KVR semantic-markup and typed-visual model used by imports, and the same validated math-content model.
 - Import jobs must be resumable and idempotent: retrying an upload or commit must not create duplicate questions. A new import defaults to creating draft questions; updating an existing question requires an explicit match/update choice and creates a new question version.
 - Bulk export of questions with answer, explanation, marks, difficulty, tags, question type and source metadata.
 - Usage list and basic question health: tests using the question, attempts, correct/wrong/skip rate and last use.
@@ -194,6 +194,10 @@ The import experience is a controlled editorial workflow, not a direct spreadshe
 **Time and duration validation:** use explicit canonical fields and units. Store optional question-level guidance as integer AnswerTimeSeconds; accept a legacy time string only when the template declares its format (for example, seconds or MM:SS). Reject ambiguous numeric/time serial values rather than guessing. Validate positive values and configured bounds for the question type. Keep TestDurationSeconds in the test/exam-template configuration, separate from per-question Answer Time; never derive the actual exam timer by summing question hints. Any imported scheduled timestamps must include an explicit offset or a declared academy timezone and must pass chronological checks. The server's test timer remains authoritative.
 
 **Mathematical notation and external LLM authoring:** use TeX/LaTeX as the portable source language, not raw HTML, formula images or renderer-specific markup. The canonical authoring delimiters in XLSX/CSV text cells are **\(...\)** for inline mathematics and **\[...\]** for display equations; dollar delimiters are not canonical because dollar signs are also used for currency. The import parser converts these strings to a versioned structured content representation and validates every expression before commit. The recommended first renderer is one pinned KaTeX package using visual HTML plus MathML output, safe untrusted-input settings and locally bundled assets. The website and Android app share the same content and rendering contract; they must not implement separate equation grammars. External LLMs only produce the versioned XLSX/CSV hand-off file and have no direct app/API/database access. Syntax validation does not prove mathematical correctness: a human reviewer must check derivations, units and answer keys. See the normative [KVR Math Equation Content Contract v1.0](./KVR_MATH_EQUATION_CONTENT_CONTRACT_v1.0.md) for the full authoring, storage, validation, rendering, accessibility and acceptance requirements.
+
+**Educational visual authoring and rendering:** allow external LLMs to use a versioned, app-independent KVR Educational Markup subset for semantic formatting (key concepts, definitions, worked examples, exam tips, common mistakes and warnings). KVR maps semantic roles to its accessible themes; the LLM does not set CSS, arbitrary colours or app components. Enable typed visual payloads for charts, coordinate plots, number lines, basic geometry, Venn diagrams, trees/flowcharts and non-verbal reasoning grids/patterns where the initial exam catalogue requires them. Use trusted local renderers to generate static SVG/PNG assets during import/review/publication preparation, not per learner view. Do not execute LLM-generated HTML, CSS, JavaScript or Python. See [KVR Educational Content and Visual Markup Contract](./KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md) and the reusable [External LLM Authoring Prompt Module](./KVR_EXTERNAL_LLM_AUTHORING_PROMPT_MODULE_v1.0.md).
+
+**Advanced math and STEM renderer strategy:** keep a small renderer registry rather than adopting every Python package at once. Matplotlib is the first static chart/plot candidate; SymPy is a trusted, restricted-grammar symbolic-math utility for later advanced requirements; NetworkX with Graphviz can support graph/tree workloads after layout and licence review; Schemdraw and RDKit are specialist P1 options for circuit and chemistry diagrams. Interactive Plotly is later only if learner tasks require it. No arbitrary code execution, remote render API or per-question runtime Python is allowed. See [KVR Zero-Budget Rendering and Hosting Strategy](./KVR_ZERO_BUDGET_RENDERING_AND_HOSTING_STRATEGY_v1.0.md).
 
 **Benchmark and differentiation:** Learnyst's official help documents Excel template import followed by error/missing-field review, Re-Verify and Publish; its Word import documents per-question Error/Warning counters, issue markers, question exclusion and re-verification; and its Question Pool supports manual creation/editing of question text, choices, correct answers, explanations, marks, difficulty and tags. Its public documentation does not establish automatic content sanitisation. KVR should match the visible review/edit/re-verify workflow and add a documented, source-preserving sanitisation and integrity boundary rather than claiming Learnyst provides that function. See the companion [Competitor Feature Matrix and Source Register](./COMPETITOR_FEATURE_MATRIX_AND_SOURCE_REGISTER_v1.0.md).
 
@@ -576,7 +580,7 @@ Keep the existing entity inventory but ensure the canonical schema includes at l
 |---|---|
 | Academy / tenancy | Academy, domain/brand, settings, tenant scope (only if SaaS decision requires it) |
 | Identity | User, LearnerProfile, StaffRole, Permission, RoleAssignment, Scope |
-| Content | Subject, Topic, Exam, SyllabusVersion, Question, QuestionVersion, QuestionTranslation, QuestionAsset, QuestionReview, QuestionContentBlock, MathExpressionSource, MathRenderCache |
+| Content | Subject, Topic, Exam, SyllabusVersion, Question, QuestionVersion, QuestionTranslation, QuestionAsset, QuestionReview, EducationalContentDocument, QuestionContentBlock, MathExpressionSource, VisualSpec, VisualAsset, RenderJob, MathRenderCache |
 | Assessment | ExamTemplate, TestBlueprint, Test, TestVersion, Section, TestQuestion, Attempt, AttemptAnswer, AttemptEvent, Evaluation, ResultSnapshot |
 | Commerce | Product, ProductVariant/Plan, Price, Bundle, BundleCompositionSnapshot, Coupon, CouponRule, CouponRedemption, Offer/Recommendation, Order, OrderLineSnapshot, Payment, Refund, PaymentEvent |
 | Content release | ContentReleaseSchedule, ReleaseGroup, AvailabilityWindow, ReleaseEvent |
@@ -611,6 +615,9 @@ Keep the existing entity inventory but ensure the canonical schema includes at l
 - External LLMs are untrusted file authors only; all content enters through the same operator-authorised import, validation, review and commit pipeline.
 - Mathematical source is preserved exactly in the immutable question version; renderer output is derived/cacheable data and cannot replace the authored expression.
 - An equation parse pass proves syntax acceptance only, never semantic correctness or the correctness of the question's answer key.
+- External LLM markup is converted to a KVR content tree; it is never directly injected as HTML or app markup.
+- Every visual object is a versioned typed payload rendered only by an approved adapter; arbitrary Python/JavaScript/HTML/CSS and external-resource loads are prohibited.
+- A generated visual asset is derived from a preserved source specification and is cached against its renderer/configuration/font identity.
 - Sanitised working content never overwrites the original upload; deterministic transformations and manual edits are traceable.
 - No question is committed from an import while a blocking validation error remains; warnings require explicit authorised acceptance.
 - Import retries and commit retries are idempotent; partial failures can resume without duplicate records.
@@ -627,7 +634,7 @@ These are release gates, not optional polish.
 - Verify safe sanitisation with script/event-handler markup, unsafe links, formula cells, embedded media, unsupported formatting and malicious or malformed files. Confirm that Telugu combining marks, ZWJ/ZWNJ, equations and supported formatting remain correct in the preview.
 - Verify time parsing with valid seconds and MM:SS values, zero/negative/out-of-range values, ambiguous strings and Excel serial values. Prove question AnswerTimeSeconds never silently changes TestDurationSeconds.
 - Verify the manual editor, row exclusion, safe bulk metadata edits, error/warning counters, warning acceptance audit, re-verification, preview and idempotent commit/retry.
-- Verify the external LLM file hand-off with no direct app/API/database access; parse and render representative inline/block TeX in stems, options, shared stimuli and explanations; block malformed/unsupported/unsafe expressions; verify web/Android visual parity, mobile reflow, MathML/screen-reader behavior, Telugu text around formulas and source/version integrity. A human independently checks mathematical correctness and answer keys.
+- Verify external LLM file hand-off with no direct app/API/database access; parse supported KVR markup and typed visuals; reject forbidden HTML/CSS/JS/Python; render charts, coordinate plots, geometry, Venn/tree diagrams and reasoning pattern fixtures; test bounded visual workers, source/output hashes, mobile reflow, web/Android parity and accessible captions. Also validate inline/block TeX, MathML/screen-reader behavior, Telugu text around formulas and question-version integrity. A human independently checks mathematical correctness, diagrams, data scales and answer keys.
 - Verify that correcting a published/used question creates a new version and preserves historical test/attempt snapshots.
 
 ### Reliability and performance
@@ -765,12 +772,12 @@ The following repository skills were read from this checkout and applied to the 
 | `.agents/skills/repository-discovery` | Inspected repository instructions, PR refs, source file, MVP 0 authority document, companion research and skills. |
 | `.agents/skills/product-discovery` | Converted the owner's four marked ideas into user/operational outcomes, staged value and non-goals. |
 | `.agents/skills/research-source-verification` | Checked current official Google Play, DPDP Rules Gazette and TRAI sender guidance for volatile compliance claims. |
-| `.agents/skills/specification-contracts` | Defined testable release schedules, attempt controls, bundle snapshots, external-LLM file hand-off, TeX content/rendering contract and acceptance conditions. |
-| `.agents/skills/domain-modeling` | Added explicit concepts for release schedules, attempt policy, role assignments, affiliate attribution/commission, marketing preferences, source TeX, structured math-content nodes and derived render-cache ownership. |
+| `.agents/skills/specification-contracts` | Defined release/attempt contracts, external-LLM file hand-off, KVR semantic markup, typed visuals, renderer outputs and acceptance conditions. |
+| `.agents/skills/domain-modeling` | Added release/attempt concepts, source TeX, structured content nodes, visual specifications/assets, render jobs and derived render-cache ownership. |
 | `.agents/skills/architecture-decisions` | Kept one shared single-academy model and separate server-authoritative boundaries; avoided imposing a new technology stack. |
-| `.agents/skills/security-privacy-review` | Applied least privilege, staff/affiliate separation, data minimisation, untrusted external-LLM/TeX boundaries, safe rendering and WebView guidance, channel-specific marketing preferences, audit and suppression controls. |
+| `.agents/skills/security-privacy-review` | Applied least privilege, external-LLM/TeX/visual-payload trust boundaries, bounded render workers, no arbitrary code execution, safe output and dependency/license review. |
 | `.agents/skills/data-migration-safety` | Defined source-preserving import jobs, typed staging, idempotent commit/retry, reconciliation and recovery evidence. |
-| `.agents/skills/accessibility-localization` | Preserved release/lock/availability states and added Telugu-around-equations, MathML, screen-reader, TalkBack, zoom/reflow and web/Android parity evidence requirements. |
+| `.agents/skills/accessibility-localization` | Added semantic colour roles, text alternatives, contrast, Telugu/MathML/screen-reader/TalkBack, zoom/reflow and web/Android parity evidence requirements. |
 | `.agents/skills/simplify-change` | Staged complex Mega Bundles, predictive campaigns and affiliate automation after the basic revenue/entitlement system is reliable. |
 | `.agents/skills/documentation-maintenance` | Updated the authoritative proposal in place and aligned its internal priorities, non-goals, domain model and gates. |
 | `.agents/skills/change-request-workflow` | Updated the file on the existing PR head branch only; left the PR target and main untouched. |
@@ -780,7 +787,7 @@ The following repository skills were read from this checkout and applied to the 
 
 **External verification sources:** [Google Play Payments policy](https://support.google.com/googleplay/android-developer/answer/9858738?hl=en-IN), [Google Play India alternative billing programme](https://support.google.com/googleplay/android-developer/answer/13306652?hl=en), [Digital Personal Data Protection Rules, 2025 — Gazette](https://egazette.gov.in/WriteReadData/2025/267650.pdf), and [TRAI advice to commercial senders](https://www.trai.gov.in/advice-to-senders/). These are product-planning controls, not legal advice or a certification of compliance. Google Play requirements and channel rules must be rechecked at Android release time.
 
-**Verification limitation:** This was a documentation-only change made through the GitHub contents API. No application build, KaTeX integration, equation-rendering parity test, screen-reader/TalkBack test, automated legal compliance test or end-to-end campaign/payment test was run or claimed.
+**Verification limitation:** These are documentation-only changes made through the GitHub contents API. No application build, KaTeX/Matplotlib/SymPy/Graphviz integration, visual-rendering parity test, screen-reader/TalkBack test, Oracle service provisioning, cost benchmark, automated legal compliance test or end-to-end campaign/payment test was run or claimed.
 
 ---
 

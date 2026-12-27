@@ -100,12 +100,16 @@
         {
           "label": "Lower",
           "minimum": 0,
-          "maximum": 15
+          "maximum": 15,
+          "includeMinimum": true,
+          "includeMaximum": true
         },
         {
           "label": "Higher",
-          "minimum": 15.000001,
-          "maximum": 25
+          "minimum": 15,
+          "maximum": 25,
+          "includeMinimum": false,
+          "includeMaximum": true
         }
       ]
     },
@@ -160,6 +164,7 @@
   ],
   "notes": [
     "The fixture is local-only and must not retrieve OSM tiles, basemap images or remote GeoJSON.",
-    "Artificial coordinates are not geographic claims, and no attribution to OSM or Natural Earth is required for this original fixture."
+    "Artificial coordinates are not geographic claims, and no attribution to OSM or Natural Earth is required for this original fixture.",
+    "Choropleth intervals are contiguous and non-overlapping; the boundary value 15 belongs to the Lower class."
   ]
 }

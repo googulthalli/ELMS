@@ -1,0 +1,41 @@
+schema_version: "1.0"
+observed_at: "YYYY-MM-DDTHH:MM:SSZ"
+repository:
+  location: ""
+  branch: ""
+  commit: ""
+  worktree_state: "unknown"
+runtime:
+  interface_type: "unknown"  # IDE | CLI | desktop | web | API | other
+  interface_name: "unknown"  # descriptive only; no credentials
+  agent_harness: "unknown"
+  execution_environment: "unknown"  # local | remote | container | sandbox | hosted runner
+model:
+  model_identifier: "unknown"
+  inference_provider_or_gateway: "unknown"
+  context_capacity: "unknown"
+  tool_calling: "unverified"
+  structured_output: "unverified"
+  multimodal_input: "unverified"
+tools:
+  repository_read: {status: "unverified", scope: "", evidence: "", fallback: ""}
+  repository_write: {status: "unverified", scope: "", evidence: "", fallback: ""}
+  shell_execution: {status: "unverified", scope: "", evidence: "", fallback: ""}
+  code_execution: {status: "unverified", scope: "", evidence: "", fallback: ""}
+  tests_and_build: {status: "unverified", scope: "", evidence: "", fallback: ""}
+  network_access: {status: "unverified", scope: "", evidence: "", fallback: ""}
+  browser_access: {status: "unverified", scope: "", evidence: "", fallback: ""}
+  source_control_host: {status: "unverified", scope: "", evidence: "", fallback: ""}
+  artifact_transfer: {status: "unverified", scope: "", evidence: "", fallback: ""}
+  subagents_or_parallelism: {status: "unverified", scope: "", evidence: "", fallback: ""}
+limits:
+  budget_or_cost_ceiling: "unknown"
+  rate_or_usage_limits: "unknown"
+  context_or_runtime_limits: "unknown"
+  data_handling_policy: "unknown"
+  prohibited_operations: []
+routing_decision:
+  selected_role: "coordinator | implementer | reviewer | verifier"
+  reason: ""
+  alternatives_rejected: []
+  known_gaps: []

@@ -11,12 +11,11 @@
 
 ## Revision history
 
-| 1.2 | 2026-12-28 | Linked the T5 licence register and clarified it is not a lockfile or approval to install or execute dependencies. |
 | Revision | Date | Summary |
 |---|---|---|
 | 1.0 | 2026-12-28 | Established the staged open-source rendering strategy, offline/batch workflow and OCI Always Free assessment. |
 | 1.1 | 2026-12-28 | Expanded the ecosystem by subject and documented renderer/data-library roles, licence considerations and map-data constraints. |
-| 1.2 | 2026-12-28 | Added the initial T5 renderer/dependency/map-data licence register link; candidate versions and licences are explicitly unapproved pending exact-release evidence. |
+| 1.2 | 2026-12-28 | Added the T5 renderer/dependency/map-data licence register link and clarified that the register is not a lockfile or approval to install or execute dependencies; candidate versions and licences remain unapproved pending exact-release evidence. |
 
 ## Related dependency and map-data licence register
 

@@ -295,7 +295,7 @@ Priorities are relative to the first production-ready release, not promises that
 
 **P0**
 - Sellable products: single mock test, test series, PDF/eBook, free product, and **standalone subject-wise packages**. Each subject package is its own catalogue product and can be discovered, priced, purchased, entitled, renewed/expired and reported independently; it is not available only as a component of a Mega Bundle.
-- A simple flat multi-subject Mega Bundle may be offered as an additional discounted product when ready. It combines selected independently sellable subject packages in one non-nested offer; buying the Mega Bundle is optional and does not remove or hide the individual subject purchase options.
+- Optionally offer a simple flat multi-subject Mega Bundle as a separate discounted product when the included packages and pricing are ready. It combines selected independently sellable subject packages in one non-nested offer; buying the Mega Bundle is optional and does not remove or hide the individual subject purchase options.
 - One-time purchase and free enrolment.
 - Product preview and locked-content description.
 - Pricing plan lifecycle: Draft → Publish → Lock; clone to change a published price.
@@ -313,8 +313,7 @@ Priorities are relative to the first production-ready release, not promises that
 
 **P1**
 - Autopay subscriptions after payment-gateway mandates, retries, cancellation, grace periods and reconciliation are proven.
-- Each subject-wise package is independently purchasable as a first-class product with its own included tests/materials, price, validity, eligibility, refund terms and entitlement grant. A learner may buy only the subject needed.
-- An optional flat multi-subject Mega Bundle can group selected subject packages at a combined discounted price. It is a separate product offer, not the only way to obtain the subject content. Keep it one level deep; show included subjects and the compared individual/package prices accurately. Treat bundle composition and price as an order-time snapshot.
+- Additional bundle merchandising and campaign-specific flat package combinations beyond the simple optional Mega Bundle. Keep every package's contents, price, eligibility, refund terms and entitlement grant explicit; treat composition and price as an order-time snapshot.
 - Approved coupons and referral codes with scope, usage limits, attribution rules and a redemption ledger.
 - Basic affiliate/referral programme after direct sales, refund handling and margin reporting are stable: application/approval, unique link/code, referral attribution, eligible-net-sales commission, refund/chargeback reversal, hold/approval, payout ledger and a least-privilege affiliate dashboard.
 - Honest product recommendations, cross-sells and post-purchase upsells with clear terms and an explicit learner purchase action. No preselected add-ons, deceptive scarcity, hidden recurring charges or misleading discount reference prices.
@@ -470,7 +469,7 @@ Dashboards should answer a decision question. Avoid meaningless activity charts 
 
 ---
 
-**Immediate-scope precedence:** The P0/P1/P2 catalogue in this research proposal is the broad strategic recommendation, not a commitment to ship every P0 item before revenue. The owner-directed [MVP 0 scope](./KVR_STUDIES_PRODUCT_OWNER_DIRECTION_AND_MVP0_SCOPE_v1.0.md) is the controlling first-revenue scope. For MVP 0, Android learner access is included; enterprise SSO, multi-academy SaaS, complex subscriptions, Mega Bundles, affiliate operations, advanced marketing automation and print fulfilment are deferred unless the owner explicitly changes the plan. Basic scheduled test publication and the simple attempt limits already stated in the MVP 0 test scope remain distinct from advanced bundle and affiliate expansion.
+**Immediate-scope precedence:** The P0/P1/P2 catalogue in this research proposal is the broad strategic recommendation, not a commitment to ship every P0 item before revenue. The owner-directed [MVP 0 scope](./KVR_STUDIES_PRODUCT_OWNER_DIRECTION_AND_MVP0_SCOPE_v1.0.md) is the controlling first-revenue scope. For MVP 0, Android learner access and independently sellable subject-wise packages are included. A simple one-level flat multi-subject Mega Bundle is an optional additional offer when its package composition, price and entitlements are ready; it never replaces individual subject purchases. Enterprise SSO, multi-academy SaaS, complex subscriptions, nested bundles, affiliate operations, advanced marketing automation and print fulfilment remain deferred unless the owner explicitly changes the plan. Basic scheduled test publication and simple attempt limits remain distinct from these commerce expansions.
 
 ## 5. Recommended release priority
 
@@ -521,7 +520,7 @@ The following corrections are incorporated in this research proposal. They must 
 | ID | Current scope issue | Recommendation |
 |---|---|---|
 | D-01 | Section 16 says SSO is out of scope while Sections 21 and 24 call SAML/OIDC SSO P0. | Split consumer login (OIDC/social login) from institutional SAML SSO. Keep enterprise SAML/SCIM P1/P2 unless a signed buyer requirement makes it P0. |
-| D-02 | Nested Mega Bundle and complex flattened entitlement logic are P0. | Launch with flat bundles; move nested bundles to P1/P2 after basic entitlement and expiry rules are proven. |
+| D-02 | Nested Mega Bundles and complex flattened entitlement logic are proposed too early. | Keep subject packages independently sellable. A simple one-level optional flat Mega Bundle is permitted where ready; defer nested bundles and complex entitlement/discount rules until basic grant and expiry rules are proven. |
 | D-03 | Print fulfilment integration is P0 but warehouse/logistics is out of scope. | Make print product/order capture P1 only after demand and a reliable fulfilment partner are verified. No inventory/warehouse in MVP. |
 | D-04 | Subscription autopay is P0. | Launch one-time payment/free enrolment first unless UPI Autopay is a validated commercial requirement. Preserve plan/grant abstractions for later. |
 | D-05 | Consent is shown as required for every data category. | Replace with purpose/data inventory, appropriate lawful basis, specific notices/choices and counsel-reviewed handling. A single blanket consent cannot solve every legal purpose. |

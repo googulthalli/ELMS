@@ -54,7 +54,9 @@ Assign roles by responsibility: coordinator, implementer, reviewer, verifier. Pa
 - Runtime architecture and adapter contract: docs/agent-skills/UNIVERSAL_RUNTIME_ARCHITECTURE.md
 - Optional environment-specific integration notes: docs/agent-skills/HOST_ADAPTERS.md
 - Capability profile template: docs/agent-skills/templates/CAPABILITY_PROFILE.template.yaml
+- Adapter profile template: docs/agent-skills/templates/ADAPTER_PROFILE.template.yaml
 - Provider-switch handoff: docs/agent-skills/templates/SESSION_HANDOFF.template.md
+- Portability acceptance tests: docs/agent-skills/PORTABILITY_ACCEPTANCE.md
 - Workflow patterns: docs/agent-skills/WORKFLOW_PLAYBOOK.md
 
 ## Safety

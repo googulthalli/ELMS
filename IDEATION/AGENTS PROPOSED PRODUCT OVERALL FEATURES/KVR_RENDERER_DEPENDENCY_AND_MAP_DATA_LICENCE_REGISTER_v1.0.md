@@ -201,6 +201,7 @@ A source URL alone is not sufficient evidence that an exact release has been aud
 | 1.1 | 2026-12-28 | Added upstream P0 release/tag evidence, source artefact hashes, KaTeX/Commander and Matplotlib dependency constraints, Matplotlib licence/font findings, and the missing-application-source boundary. No package was selected, installed or approved. |
 | 1.2 | 2026-12-28 | Linked the application-repository/runtime blocker (Issue #5) into the repository-boundary evidence and owner-decision register. |
 | 1.3 | 2026-12-28 | Re-verified the exact KaTeX v0.19.4 source tag/package/changelog; recorded Commander 15 Node/ESM compatibility and the remaining npm tarball-integrity/font-licence gaps; recorded current Node LTS/EOL posture. No dependency approved or installed. |
+| 1.4 | 2026-12-28 | Added WP-H3 public-registry evidence for Matplotlib/PyPI direct dependencies, PostgreSQL 16/19 lifecycle and Redis licensing distinctions; recorded npm registry/font/Valkey gaps explicitly. No dependency selected, installed or executed. |
 
 ## 10. Primary source pointers from the KVR contracts
 
@@ -350,11 +351,3 @@ Redis 8 is not automatically the preferred choice. Valkey remains an alternative
 
 **T5 remains NOT COMPLETE.** No package has been approved or installed, no lockfile has been generated, and no renderer or test has been executed. Issue #5 remains a hard blocker for platform-specific resolution and for a final dependency recommendation.
 
-
-
-## 13. Revision history
-
-
-| Revision | Date | Summary |
-|---|---|---|
-| 1.4 | 2026-12-28 | Added WP-H3 public-registry evidence for Matplotlib/PyPI direct dependencies, PostgreSQL 16/19 lifecycle and Redis licensing distinctions; recorded npm registry/font/Valkey gaps explicitly. No dependency selected, installed or executed. |

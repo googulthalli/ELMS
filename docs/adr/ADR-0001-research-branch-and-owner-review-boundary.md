@@ -76,12 +76,16 @@ The following are **frozen evidence snapshots**, not claims about the current li
 
 Revisit this ADR when the owner decides on PR #1 integration, identifies the application source repository, changes MVP scope, or authorizes application implementation / Phase B execution.
 
+## Session branch provenance — PR #7
+
+PR #7 was prepared on working branch `arena/round8-date-provenance-2026-12-27`, based on `research/learnyst-competitor-product-features-2026-12-27` at parent `0dbba5eeb1cf17bda5a773d70a1a245a24192e29`. The prior Round-7 independent audit was performed on `arena/8a269268-elms` and inspected the research branch at `39daede249e1faa77e6c00b0f148622db81b1098`. These are different session branches and observations. Do not attribute commits or writes from one branch/session to the other. PR #7 is an owner-review proposal; neither this ADR nor its branch name grants merge authority.
+
 ## Round-8 provenance correction — 2026-12-27T23:04:03Z (UTC)
 
 This addendum records a correction to date provenance, not a change to the proposed source-control decision.
 
 - The `2026-12-28T00:00:00Z` timestamps in the earlier frozen rows were placeholders and cannot be substantiated from the retained records. They are now marked `date unverified`; their associated historical branch/commit facts remain tied to their exact recorded SHAs and are not discarded.
-- The Round-7 independent audit's observation timestamp `2026-12-27T22:52:35Z` is retained because it is present in that audit record and is now tied to the verified parent commit and the actual merge commit `0dbba5eeb1cf17bda5a773d70a1a245a24192e29`, created `2026-12-27T22:55:13Z`.
+- The Round-7 independent audit's observation timestamp `2026-12-27T22:52:35Z` is retained because it is present in that audit record and is now tied to the verified parent commit and the actual merge commit `0dbba5eeb1cf17bda5a773d70a1a245a24192e29`, GitHub reports PR #6 `merged_at` as `2026-12-27T22:55:14Z`; the merge commit object's committer timestamp is `2026-12-27T22:55:13Z` (commit-object clock). The PR event timestamp is authoritative for the merge event.
 - Register history and source-access dates that cannot be linked to retained command timestamps have been marked `date unverified`. Do not infer them from the date a revision row was later written.
 - Current builder observation timestamp: `2026-12-27T23:04:03Z` (UTC). This timestamp applies only to the Round-8 correction observation, not to the older package/registry fetches.
 

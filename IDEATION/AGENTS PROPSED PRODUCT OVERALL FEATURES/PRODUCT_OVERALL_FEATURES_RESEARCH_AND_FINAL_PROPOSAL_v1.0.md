@@ -759,6 +759,7 @@ The following repository skills were read from this checkout and applied to the 
 | `.agents/skills/domain-modeling` | Added explicit concepts for release schedules, attempt policy, role assignments, affiliate attribution/commission and marketing preferences. |
 | `.agents/skills/architecture-decisions` | Kept one shared single-academy model and separate server-authoritative boundaries; avoided imposing a new technology stack. |
 | `.agents/skills/security-privacy-review` | Applied least privilege, staff/affiliate separation, data minimisation, channel-specific marketing preferences, audit and suppression controls. |
+| `.agents/skills/data-migration-safety` | Defined source-preserving import jobs, typed staging, idempotent commit/retry, reconciliation and recovery evidence. |
 | `.agents/skills/accessibility-localization` | Preserved visible release/lock/availability states, clear product/attempt terms and accessible offer/consent controls. |
 | `.agents/skills/simplify-change` | Staged complex Mega Bundles, predictive campaigns and affiliate automation after the basic revenue/entitlement system is reliable. |
 | `.agents/skills/documentation-maintenance` | Updated the authoritative proposal in place and aligned its internal priorities, non-goals, domain model and gates. |

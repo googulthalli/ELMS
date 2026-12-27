@@ -1,4 +1,4 @@
-# ELMS — Product Overall Features: Research-Backed Product Proposal
+# KVR Studies (ELMS Project) — Product Overall Features: Research-Backed Product Proposal
 
 **Document:** Proposed product-level feature baseline  
 **Version:** 1.0  
@@ -13,7 +13,7 @@
 
 ## 1. Executive decision
 
-ELMS should be built as an **exam-first assessment, test-series commerce and learner-improvement platform**. It should not attempt to become a generic video-course LMS in its first release.
+KVR Studies should be built as an **exam-first assessment, test-series commerce and learner-improvement platform**. It should not attempt to become a generic video-course LMS in its first release.
 
 The competitor review confirms that Learnyst already sells a combined academy platform with timed mock tests, question pools, test series, question imports, analytics, sub-admin roles, payments, digital products, DRM and marketing. Graphy combines creator commerce with a central question bank and both practice quizzes and scheduled live tests. Classplus targets Indian coaching businesses with branded apps, course sales, live teaching and online assessments. Teachmint is a strong assessment and institution-workflow reference, with a question bank, scheduled examinations, mixed question formats and student/topic analysis. These capabilities are not all unique to ELMS; the product must meet the expected baseline while differentiating in the depth and reliability of exam preparation. [Learnyst mock tests](https://support.learnyst.com/overview-of-the-mock-test) · [Learnyst question pool](https://support.learnyst.com/overview-of-the-question-pool) · [Graphy question bank](https://help.graphy.com/support/solutions/articles/1060000132631-how-to-use-question-bank-in-your-course-platform-) · [Classplus features](https://classplusapp.com/app-features) · [Teachmint assessments](https://www.teachmint.com/en-us/online-assessment)
 
@@ -21,7 +21,7 @@ The competitor review confirms that Learnyst already sells a combined academy pl
 
 > Create, publish, sell and operate high-quality exam practice products; deliver reliable exam-like attempts; and turn every attempt into actionable learner improvement and content-quality insight.
 
-### ELMS differentiation
+### KVR Studies differentiation
 
 1. **Exam-session correctness:** accurate exam navigation, server-authoritative timing, reliable save/resume/submit, reproducible scoring and auditable answer-key versions.
 2. **Question/content governance:** reusable, versioned question bank; exam blueprints; validation and approval workflow; import diagnostics; source and translation traceability.

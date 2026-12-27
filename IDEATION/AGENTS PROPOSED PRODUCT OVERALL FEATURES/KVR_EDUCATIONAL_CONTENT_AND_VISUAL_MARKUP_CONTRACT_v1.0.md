@@ -12,6 +12,7 @@
 
 ## Revision history
 
+| 1.2 | 2026-12-28 | Linked the T5 renderer/dependency/map-data licence register as the authoritative candidate-evidence and owner-decision record. |
 | Revision | Date | Summary |
 |---|---|---|
 | 1.0 | 2026-12-28 | Established the semantic educational markup, canonical content representation and typed visual-renderer contract. |

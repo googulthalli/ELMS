@@ -1,8 +1,10 @@
 # KVR Studies (ELMS Project) — Product Overall Features: Research-Backed Product Proposal
 
 **Document:** Proposed product-level feature baseline  
+**Revision:** 1.1 — owner annotations integrated; internal priority and authority corrections  
 **Version:** 1.0  
 **Research snapshot:** 27 December 2026  
+**Requirement revision:** 27 December 2026  
 **Status:** Proposed — requires product-owner approval before it becomes the implementation contract  
 **Authority input:** [IDEATION/MVP 01 Full Scope Definition.md](../MVP%2001%20Full%20Scope%20Definition.md) — LMS Grade App, MVP 01 Final Scope Definition v3.0  
 **Companion:** [Competitor Feature Matrix and Source Register](./COMPETITOR_FEATURE_MATRIX_AND_SOURCE_REGISTER_v1.0.md)
@@ -80,25 +82,45 @@ The existing MVP v3.0 remains the approved scope document until the owner accept
 ## 3. Product experience and main users
 
 ### Learner
-Discovers a free or paid exam product; registers; selects preferred language; starts a practice or scheduled attempt; saves and resumes safely; submits; receives a transparent result; studies explanations; reviews weak topics; bookmarks questions; and purchases relevant next practice.
+Discovers free or paid exam products; registers; chooses a language; starts a practice or scheduled attempt; saves and resumes reliably; submits; receives a transparent result; studies permitted explanations; revises weak topics; bookmarks questions; and purchases relevant next practice.
 
-### Content Admin / Question Editor ((CONTENT DRIPPING - IT MEANS WITHOUT UPLOADING REAL EXAMS IN ONE DAY JUST CREATING EXAMS AND PUT INTO BUNDLES LOCKING FOR WHILE TO DO TIME MANAGEMENT - HOPE YOU GOT MY POINT..)) ((ADDING INDIVUDUAL SUBJECT WISE PACKS/BUNDLES INTO ONE MEGA BUNDLE AND SET DISCOUNT PRICE)) ((TEST TAKING LIMITING CONTROLS))
-Imports, creates, tags, validates, translates, reviews and versions questions; assembles tests; previews candidate experience; schedules and publishes content; examines defective items and question usage.
+### Content Admin / Question Editor
+Owns question-bank quality, test construction and the controlled release calendar. Responsibilities include importing, creating, tagging, validating, translating, reviewing and versioning questions; assembling exams; previewing learner experience; scheduling publication; managing content availability windows; and monitoring question usage and defects.
 
-### Commerce Admin ((IMPLIMENT ALL ADVANCED SELLING METHODS I HAVE ONE EXAMPLE UPSELLING)) ((LEARNER DATA COLLECTION WHATSAPP MOBILE NO, EMAIL FOR LATER MARKETING TARGETS....)) ((IN APP MARKETINGS...))
-Creates products and pricing plans; configures payment methods, coupons and bundles; reviews orders, refunds and payment reconciliation; inspects entitlement failures and sales reports.
+The role also configures **content-drip releases**: create and validate tests ahead of time, place them in a series/set or release group, and assign a future publication/availability date or sequence. Learners may see an announced, locked or “available on” state where the product page permits it, but cannot start an unreleased test. A release schedule is distinct from an attempt timer and from learner entitlement validity. Editing a release schedule must not rewrite a submitted attempt.
+
+Content Admin may also assemble single-subject packs and subject-wise products into a **flat subject bundle**. A future Mega Bundle may combine several independently sellable subject packs, but it must have an explicit product composition, price, discount, effective date, eligibility, refund and entitlement rule. Bundle contents and price must be snapshotted for orders so later catalogue edits do not silently change a completed purchase. Nested bundles and complex rule stacking remain a later capability.
+
+Test-taking controls are part of the test/product configuration, not arbitrary per-admin actions. They include maximum attempts, one-time or repeat eligibility, opening/closing windows, per-learner availability, cooldown or retake delay where justified, time limit, late-entry policy, result/solution release, and any daily/series quota. All limits are enforced server-side and displayed clearly before purchase/enrolment and before the attempt.
+
+### Commerce Admin
+Owns product merchandising and transaction operations: creates products, price/validity plans, bundles and coupons; configures eligible payment methods; reviews orders, refunds, reconciliations and entitlement exceptions; and monitors product-level sales and conversion.
+
+The commerce capability should support a staged **offer and conversion toolkit**, not an uncontrolled “all advanced methods” engine:
+- Relevant next-product recommendations and post-purchase upsells, with clear price, included items, discount, validity and a fresh affirmative purchase action. No preselected add-ons, hidden recurring charges, false urgency or misleading savings.
+- Cross-sell and subject-pack recommendations based on catalogue relationship and learner-selected exam interests. Behaviour-based targeting is a later, consent-governed capability.
+- Flat bundle pricing, time-bounded campaign offers, coupon codes, limited-use campaigns and referral attribution, all with auditable rule evaluation.
+- Checkout recovery only through permitted channels and only where a valid contact purpose and communication basis exist.
+- In-app banners/announcements for product updates, release notices and relevant offers. Distinguish service notices from promotional messages; respect learner preferences, frequency caps, quiet hours and app-store payment rules.
+
+Learner contact collection is **purpose-limited**. Collect only the minimum fields required for account, service, payment, support or a clearly disclosed optional marketing purpose. Verify the mobile number/email where necessary. Store separate, timestamped, revocable choices for promotional email, SMS/voice and WhatsApp or other channels; do not treat registration, a required phone number, purchase, or acceptance of service terms as blanket marketing permission. Provide preference review and unsubscribe/opt-out. Avoid collecting a WhatsApp number merely because it may be useful later.
 
 ### Support Agent
-Finds a learner and their order/attempt history within a limited scope; views the support issue; performs specifically permitted support actions; and records what was changed.
+Finds a learner and the minimum order/attempt history needed for the assigned case; views the issue; performs specifically permitted support actions; and records what changed. Support access is not an implied finance, marketing-export or content-publishing permission.
 
-### Owner / Super Admin ((SUB ADMIN CREATION WITH ASSIGNING ROLES))
-Sees operational decisions: sales, learner activation, test health, content quality, cohort outcomes, support backlog, privacy/export events, staff activity and platform reliability.
+### Owner / Super Admin
+Owns commercial policy, staff accounts, role templates, approvals, risk exceptions and business reporting. Can create, invite, suspend and revoke sub-admin accounts; assign a predefined role or carefully scoped permission set; restrict access by product, learner group or operational area; and review activity. The owner retains the highest authority. A staff member must not grant themselves a higher role, approve their own privileged escalation, or erase the audit trail.
 
-### Affiliate ((MOSTLY YOUTUBERS, WHATSAPP GROUP ADMINS, TELEGRAM GROUP ADMINS, SOCIAL MEDIA INFUENCERS, COUPON CODE GENERATION AND ASKING FOR APROVALS, MAY BE ITS BETTER TO IMPLIMENTING ANY PROOVEN METHOD TO ENCOURAGE THEM TO STANDOUT WITH US IN LONGTERM BY SHOWING OTHER AFFLIATE EARNINGS, SETTING DAILY ACTIVITES, GOALS, IN SOCIAL MEDIA BRAND PROMOTION TO INCREASE THEIR REVENUE PERCENTILE BY REWARD SYSTEMS DESIGN INDEPTH STRATAGIES, TRACKING SYSTEM WITH IN OWN ADMIN, SUBADMIN, OWNER DASHBOARDS))
-Sees only their assigned referral link/code, attributed sales, approved commission, reversal/hold state and payout history.
+### Affiliate / Referral Partner
+The programme may recruit relevant audience owners such as exam-preparation YouTubers, educators, WhatsApp/Telegram community administrators and social-media creators. Affiliates are independent distribution partners, not KVR staff and not data administrators.
+
+Each affiliate receives an approved referral link and/or coupon. A requested custom coupon or campaign is submitted for owner/authorised commerce approval before activation. Attribution rules, commission basis, eligible products, attribution window, refund/chargeback treatment, payout threshold, holding period, disclosure obligations and prohibited promotion practices are written and accepted before the campaign starts.
+
+The affiliate workspace is a tightly scoped dashboard showing only that affiliate's own links/codes, eligible clicks or attributed visits where lawfully measured, attributed orders, provisional/approved/reversed commissions, goals and payout history. It must never expose learner phone numbers, email addresses, individual test results, other affiliates' customer lists or unrestricted order records.
+
+To support long-term performance, the programme may provide optional campaign goals, scheduled activity prompts, approved creative assets, product education, promotion calendars, training and transparent performance feedback. Benchmarks or leaderboards must use aggregate, appropriately anonymised figures and avoid exposing another affiliate's private earnings or personal data. Reward tiers should be based on verified eligible net sales and quality/compliance conditions—not spam volume, misleading claims, forced contacts or fabricated engagement. Owner and authorised affiliate managers receive programme-wide reports; affiliates see only their own account.
 
 ---
-
 ## 4. Final product feature catalogue
 
 Priorities are relative to the first production-ready release, not promises that every item must ship in one sprint.
@@ -276,6 +298,8 @@ Priorities are relative to the first production-ready release, not promises that
 - One-time purchase and free enrolment.
 - Product preview and locked-content description.
 - Pricing plan lifecycle: Draft → Publish → Lock; clone to change a published price.
+- Scheduled content release/drip for pre-created, reviewed tests or test groups: publish date/time, sequence, visibility state and learner-facing availability. Keep content-release time independent from test start/end windows and entitlement expiry.
+- Server-authoritative test-access controls: maximum attempts, retake eligibility, per-learner limits, cooldowns where configured, start/close windows, late-entry policy, result-release timing and any series/daily quota. Disclose material limits before purchase and enforce them atomically on the server.
 - Basic coupon codes: fixed amount or percentage; start/end; product/plan scope; total/per-user redemption limit; usage ledger.
 - One straightforward coupon application policy. Do not ship an exhaustive stacking optimiser at launch.
 - Payment gateway adapter for a selected India-capable provider, with order creation, payment status, refunds and payment webhooks.
@@ -288,13 +312,17 @@ Priorities are relative to the first production-ready release, not promises that
 
 **P1**
 - Autopay subscriptions after payment-gateway mandates, retries, cancellation, grace periods and reconciliation are proven.
-- Flat bundles plus selected coupon stacking; private campaign codes; bulk code generation.
-- Affiliate link/code tracking with refund-aware commission calculation and payout ledger.
-- Auto-applied offers, abandoned checkout recovery and behavioural upgrade paths.
+- Subject-wise flat packs and flat multi-product/series bundles, with explicit contents, price, discount, eligibility, sale window, refund policy and entitlement grant. Treat bundle composition and price as an order-time snapshot.
+- Approved coupons and referral codes with scope, usage limits, attribution rules and a redemption ledger.
+- Basic affiliate/referral programme after direct sales, refund handling and margin reporting are stable: application/approval, unique link/code, referral attribution, eligible-net-sales commission, refund/chargeback reversal, hold/approval, payout ledger and a least-privilege affiliate dashboard.
+- Honest product recommendations, cross-sells and post-purchase upsells with clear terms and an explicit learner purchase action. No preselected add-ons, deceptive scarcity, hidden recurring charges or misleading discount reference prices.
+- Basic in-app promotional placements and campaign measurement, with learner-controlled preferences, purpose/consent records, frequency caps and channel policy checks.
+- Abandoned-checkout recovery only where the contact purpose, lawful basis, channel preference and applicable communication rules permit it.
 - Print add-on order capture and a third-party fulfilment adapter if demand is validated.
 
 **P2**
-- Nested Mega Bundles, sophisticated promo optimiser, global pricing/multi-currency and full marketplace commissions.
+- Nested Mega Bundles and complex bundle-of-bundle rules, sophisticated promo optimisation, global pricing/multi-currency and multi-level marketplace commissions.
+- Advanced behavioural/predictive targeting, automated multi-channel journeys and complex loyalty/reward engines.
 - Warehouse, stock management and complex returns are out of scope unless physical products become a core business.
 
 **Entitlement rule clarification:** grants from different independent sources should be OR-composed: any valid active grant can provide access. Within a single bundle grant, the child product's access is capped by the bundle validity and the product's own restrictions (the effective expiry is the earlier applicable expiry). A later direct purchase must not be accidentally shortened by an unrelated bundle's expiry.
@@ -307,13 +335,16 @@ Priorities are relative to the first production-ready release, not promises that
 - CSV export with role-based permission, filters reflected in export, export history, actor, timestamp, record count and expiring download link.
 - Bulk learner import with duplicate handling and import report.
 - Group creation from filtered lists.
-- RBAC with named role templates and permission-level overrides.
+- Owner-controlled staff lifecycle: invite/create, verify, suspend and revoke sub-admin accounts; assign named role templates and narrowly scoped permission overrides.
+- Explicit role/permission matrix for Owner, Content Admin, Commerce Admin, Support Agent and any approved affiliate manager; deny by default and scope access by function/resource where applicable.
+- Affiliate identity and own-account reporting are separate from staff administration. Affiliates do not receive staff privileges.
 - Scope restrictions by assigned products/cohorts/groups where those concepts exist.
 - Before/after audit log for privileged actions; actor, timestamp, source, entity, reason and immutable event reference.
 
 **P1**
-- Custom learner fields with field-level privacy settings.
+- Custom learner fields with field-level privacy settings and a documented purpose/retention rule.
 - Scheduled reports and carefully scoped data export API.
+- Channel-specific, timestamped, revocable marketing preferences for optional email/SMS/voice/WhatsApp and in-app promotional messages; channel/consent status is checked before each campaign.
 - CSV enrolment import with group/product assignment.
 - More granular approval workflows.
 
@@ -332,7 +363,12 @@ Priorities are relative to the first production-ready release, not promises that
 - Import queue, draft/review/published questions, duplicate/invalid counts, question usage and content quality.
 
 **P0 — Commerce Admin**
-- Orders, payment exceptions, refunds, coupon redemption, pricing plans and affiliate commissions only if affiliate function is enabled.
+- Orders, payment exceptions, refunds, coupon redemption, pricing plans and product-level sales/conversion. Affiliate commissions appear only after the P1 affiliate programme is enabled.
+
+**P1 — Affiliate programme dashboards**
+- Affiliate: own link/code, attributed visits/orders, provisional/approved/reversed commissions, goals and payout status only.
+- Owner/authorised affiliate manager: applications, approval queue, campaign/link/code status, aggregate performance, commission liability, holds/reversals, payout review, compliance flags and audit history.
+- No affiliate can view another affiliate's private performance or any learner's personal contact details or assessment records.
 
 **P0 — Support Agent**
 - Assigned tickets and minimum necessary learner/order/attempt view; no financial/configuration/content-edit access unless explicitly granted.
@@ -348,17 +384,20 @@ Dashboards should answer a decision question. Avoid meaningless activity charts 
 - In-app notification centre and essential transactional email: account/security, payment receipt, access grant, test schedule/change and result readiness.
 - Notification preferences, unsubscribe/opt-out where applicable and delivery status.
 - Quiet hours and frequency caps for engagement/promotional notifications.
+- Separate transactional/service notices from promotional content in templates, event types and reporting; promotional messages require the applicable purpose/consent/preference checks. A promotional message must not be disguised as a service notification.
 - In-app support request with ticket ID, category, status, assignee, history and secure attachment handling.
 - Shared email support workflow and visible response expectations.
 
 **P1**
-- Browser push/FCM integration, learner segments and campaign scheduler.
+- Browser push/FCM integration, privacy-reviewed learner segments and campaign scheduler.
 - Manual WhatsApp Business contact support; do not assume WhatsApp API delivery is free.
 - Telegram opt-in bot for daily practice or reminders.
 - WhatsApp Business Platform automation only after message pricing, consent, template categories, 24-hour service window and operating policy are verified.
 
 **P2**
 - Full external helpdesk synchronisation and AI support agent. Human escalation remains available.
+
+**Marketing and messaging guardrails:** The platform stores the source, wording/version, timestamp, channel and status for each applicable marketing preference or consent; supports withdrawal/opt-out; suppresses ineligible recipients before dispatch; and records campaign/template/provider outcomes. Before bulk SMS or voice campaigns, complete applicable TRAI/TCCCPR sender, header, template and consent requirements with the telecom provider. WhatsApp and other providers have separate terms, templates, opt-in and pricing rules that must be checked before activation.
 
 ### 4.12 PDF and content protection
 
@@ -429,7 +468,7 @@ Dashboards should answer a decision question. Avoid meaningless activity charts 
 
 ---
 
-**Immediate-scope precedence:** The P0/P1/P2 catalogue in this research proposal is the broad strategic recommendation, not a commitment to ship every P0 item before revenue. The owner-directed [MVP 0 scope](./KVR_STUDIES_PRODUCT_OWNER_DIRECTION_AND_MVP0_SCOPE_v1.0.md) is the controlling first-revenue scope. For MVP 0, Android learner access is included; enterprise SSO, multi-academy SaaS, complex subscriptions, mega-bundles, affiliate operations and print fulfilment are deferred unless the owner explicitly changes the plan.
+**Immediate-scope precedence:** The P0/P1/P2 catalogue in this research proposal is the broad strategic recommendation, not a commitment to ship every P0 item before revenue. The owner-directed [MVP 0 scope](./KVR_STUDIES_PRODUCT_OWNER_DIRECTION_AND_MVP0_SCOPE_v1.0.md) is the controlling first-revenue scope. For MVP 0, Android learner access is included; enterprise SSO, multi-academy SaaS, complex subscriptions, Mega Bundles, affiliate operations, advanced marketing automation and print fulfilment are deferred unless the owner explicitly changes the plan. Basic scheduled test publication and the simple attempt limits already stated in the MVP 0 test scope remain distinct from advanced bundle and affiliate expansion.
 
 ## 5. Recommended release priority
 
@@ -454,7 +493,10 @@ The first release must be coherent end-to-end. It should include:
 ### P1 — Competitive expansion after reliable launch
 - DOCX/AI-assisted import (human approval required).
 - Richer exam types and multi-language review controls.
-- Subscription/autopay, improved coupon stacking, affiliates and advanced offers.
+- Subject-wise flat packs and flat multi-product bundles with order-time composition snapshots.
+- Commerce toolkit: honest upsell/cross-sell recommendations, campaign coupons, consent-governed in-app promotion and channel-aware campaign reporting.
+- Affiliate programme: application/approval, unique code/link, transparent commission policy, refund-aware ledger, own-account dashboard and owner/manager reporting.
+- Subscription/autopay only after mandates, retries, cancellation and reconciliation are proven.
 - Cohort/percentile insights with sample-size/privacy controls.
 - Learner groups, custom fields, scheduled reports and APIs.
 - Push campaign segmentation, WhatsApp/Telegram support.
@@ -470,9 +512,9 @@ The first release must be coherent end-to-end. It should include:
 
 ---
 
-## 6. Required corrections and decisions against MVP v3.0
+## 6. Resolved corrections and decisions against the earlier MVP v3.0 inventory
 
-These issues must be resolved before converting this proposal into a final implementation specification.
+The following corrections are incorporated in this research proposal. They must be reflected in the canonical implementation contract before implementation begins.
 
 | ID | Current scope issue | Recommendation |
 |---|---|---|
@@ -487,7 +529,13 @@ These issues must be resolved before converting this proposal into a final imple
 | D-09 | DRM/screenshot controls can be read as absolute prevention. | Describe as deterrence, access restriction and evidence; do not promise impossible total anti-capture protection. |
 | D-10 | Import scope is broad (XLSX/CSV/DOCX/TXT and AI) for first launch. | P0 Excel/CSV with excellent preview/validation; DOCX and AI parsing later. |
 | D-11 | Data model table is only a delta from v1.0 and may be read as a full canonical schema. | Maintain one consolidated canonical entity/data dictionary before schema freeze. |
-| D-12 | Tenant/business model not explicit. | Decide academy-first vs SaaS tenancy before authorization and data contracts freeze. |
+| D-12 | Tenant/business model not explicit. | Resolved by the owner direction: one KVR Studies academy; no customer-facing multi-tenant SaaS in MVP 0. |
+| D-15 | Role labels do not define delegation boundaries. | Owner-created sub-admins use deny-by-default named roles and scoped permissions; every role grant/revocation and privileged action is audited. Affiliates remain external, isolated referral accounts—not staff sub-admins. |
+| D-16 | Content creation time, release time, test window and learner entitlement can be conflated. | Use separate draft/review/publish workflow, scheduled release time, test start/close window, and entitlement validity. The server decides availability. A later schedule edit cannot mutate historical attempts. |
+| D-17 | Test-taking limits can be unclear or bypassed if enforced only in the UI. | Declare attempt count, eligibility, cooldown, start/close, retake, result release and quota semantics before sale; enforce atomically on the server and test retry/concurrency cases. |
+| D-18 | Subject bundles and a future Mega Bundle can mutate already purchased contents or access. | Begin with flat subject packs/bundles in P1; snapshot price/composition at order time; preserve grant provenance and explicit per-child validity. Nested bundles remain P2. |
+| D-19 | Upsell, learner contact capture and in-app marketing may become deceptive or privacy-invasive. | Use clear optional offers and affirmative purchase action; collect minimum contact data for stated purposes; separate channel-specific marketing preferences, opt-out, frequency controls and audit. Check Play policy for Android placements. |
+| D-20 | Affiliate incentives and cross-affiliate dashboards can expose personal/commercial data or reward spam. | Approval-based programme, own-account visibility, refund-aware verified commission, limited anonymised benchmarks, quality/compliance eligibility and manager/owner reporting. |
 | D-13 | Daily free-test “one per day” lacks timezone/reset semantics. | Store academy timezone; enforce server-side atomic quota using a declared calendar-day boundary. |
 | D-14 | Attempt/content mutation and historical scoring are not fully aligned. | Freeze question/scoring/template versions at attempt start; corrections create an auditable amended result process rather than mutating history. |
 
@@ -503,7 +551,12 @@ Keep the existing entity inventory but ensure the canonical schema includes at l
 | Identity | User, LearnerProfile, StaffRole, Permission, RoleAssignment, Scope |
 | Content | Subject, Topic, Exam, SyllabusVersion, Question, QuestionVersion, QuestionTranslation, QuestionAsset, QuestionReview |
 | Assessment | ExamTemplate, TestBlueprint, Test, TestVersion, Section, TestQuestion, Attempt, AttemptAnswer, AttemptEvent, Evaluation, ResultSnapshot |
-| Commerce | Product, ProductVariant/Plan, Price, Bundle, Coupon, CouponRule, CouponRedemption, Order, Payment, Refund, PaymentEvent |
+| Commerce | Product, ProductVariant/Plan, Price, Bundle, BundleCompositionSnapshot, Coupon, CouponRule, CouponRedemption, Offer/Recommendation, Order, OrderLineSnapshot, Payment, Refund, PaymentEvent |
+| Content release | ContentReleaseSchedule, ReleaseGroup, AvailabilityWindow, ReleaseEvent |
+| Attempt policy | AttemptPolicy, AttemptQuota/Counter, Cooldown, AttemptEligibilityDecision |
+| Identity/governance | StaffInvitation, RoleTemplate, Permission, RoleAssignment, ResourceScope, AffiliateAccount, AffiliateApplication, ReferralCode/Link |
+| Marketing | ContactPoint, PurposeNotice, ChannelPreference/ConsentRecord, SuppressionEntry, Campaign, CampaignDelivery, UnsubscribeEvent |
+| Affiliate finance | AttributionEvent, CommissionRuleVersion, CommissionLedgerEntry, CommissionHold/Reversal, PayoutBatch, PayoutRecord |
 | Access | EntitlementGrant, GrantSource, ResourceAccessDecision, Revocation |
 | Revision | Bookmark, BookmarkNote, MasteryState, RevisionSession |
 | Operations | ImportJob, ImportRowError, AuditEvent, SecurityEvent, Notification, SupportTicket, ExportJob |
@@ -516,6 +569,12 @@ Keep the existing entity inventory but ensure the canonical schema includes at l
 - Payment webhooks are idempotent and reconcile to one order/payment state.
 - Every content read returns a server-computed entitlement decision.
 - Each privileged action is authorized for actor + resource + scope.
+- Staff cannot self-assign elevated permissions; owner-controlled grants/revocations and approvals are audited.
+- Affiliates can access only their own referral and payout records; learner PII and assessment data are not exposed to them.
+- Scheduled release, test window, attempt limit and entitlement are separate server-side decisions.
+- Bundle composition and price are snapshotted against the order; later catalogue changes do not rewrite existing grants or orders.
+- A commission is provisional until policy-defined eligibility/return windows expire; refunds, chargebacks and cancellations create traceable reversals rather than destructive edits.
+- Promotional contact permission is channel- and purpose-specific where required, revocable, checked before dispatch and separate from service-message eligibility.
 - Historical results never silently change when content is edited.
 - Each source file import has a traceable job, source, row outcomes and actor.
 
@@ -579,7 +638,7 @@ Use cohort definitions that do not change retroactively. Segment metrics by exam
 ## 10. Delivery sequence and approval gates
 
 ### Gate 0 — Product and commercial decision
-- Confirm target buyer and business model: one ELMS academy or multi-academy SaaS.
+- Confirm target buyer and first exam streams; the operating model is already one owner-operated KVR Studies academy, not SaaS.
 - Confirm first 1–3 target exams, their question types, languages, marking rules and candidate UX.
 - Validate payment gateway, product catalogue, refund policy and commercial packaging.
 - Approve P0/P1/P2 priority and non-goals.
@@ -587,7 +646,8 @@ Use cohort definitions that do not change retroactively. Segment metrics by exam
 ### Gate 1 — Canonical contracts and domain
 - Freeze question, question-version, exam-template, test-version, attempt, result, product, order, payment and entitlement contracts.
 - Decide tenancy before auth/data schema freeze.
-- Publish role/permission matrix and privacy data inventory.
+- Publish role/permission matrix, sub-admin lifecycle and approval boundaries, affiliate data boundary, and privacy/contact-purpose inventory.
+- Define release schedule, attempt/retake limits, bundle validity and the order-time product snapshot semantics.
 
 ### Gate 2 — Content and exam engine
 - Import and validate representative question sets.
@@ -597,6 +657,8 @@ Use cohort definitions that do not change retroactively. Segment metrics by exam
 ### Gate 3 — Commerce and learner retention
 - End-to-end free enrolment and paid purchase.
 - Idempotent payment callback and reconciliation.
+- For any enabled promotion: test clear offer terms, explicit add-on consent, channel preference/opt-out, audience suppression and Android payment-policy restrictions.
+- For any enabled affiliate flow: test approval, referral attribution, refund reversal, own-account-only visibility and payout audit.
 - Entitlement checks on test, solution, PDF and bookmark surfaces.
 - Result insights and revision loop.
 
@@ -617,7 +679,7 @@ Use cohort definitions that do not change retroactively. Segment metrics by exam
 Unless the owner changes the business model or buyer evidence, do not include:
 - Full video-course LMS and content community.
 - Live-class delivery, webinar platform or attendance system.
-- Native Android/iOS branded apps.
+- Native iOS app. The Android learner application remains part of the owner-directed KVR Studies product, subject to the distribution and payments release gate.
 - SCORM/LTI and enterprise learning interoperability.
 - AI tutor, auto-generated study plans or automatically published AI questions.
 - Full adaptive testing and psychometrics.
@@ -635,11 +697,43 @@ Unless the owner changes the business model or buyer evidence, do not include:
 
 Competitor research says the market baseline includes academy websites, course sales, apps, content protection, question banks, quizzes/tests, reporting and marketing. ELMS should match the relevant exam-preparation baseline and then differentiate with stronger exam-session reliability, versioned content, explainable analytics, revision and operational governance. Do not spend the first release building broad course features that are not essential to the target exam journey.
 
-The two owner decisions that block a truly final implementation scope are:
-1. Is ELMS initially a single academy platform, or a multi-academy SaaS product to compete directly with Learnyst?
-2. Which first exams, question formats, languages and test regulations are the initial release contract?
+The single-academy operating model is resolved. The remaining bounded owner decisions before implementation-contract freeze are:
+1. Which one to three exam streams, question formats, language versions and exam-specific regulations form the first saleable catalogue?
+2. Which product prices, validity periods, attempt/retake limits and refund terms will apply to each launch offer?
+3. Which payment gateway and authentication approach will be selected after repository/operational evaluation?
+4. Will Android launch as consumption-only, or will the owner elect to meet all requirements of an available Google Play billing/alternative-billing programme?
+5. When the affiliate programme is introduced, what commission basis, attribution window, hold period, payout threshold and eligible products will the owner approve?
 
-Until those are answered, treat the P0 baseline as the recommended product direction and keep vendor integrations, subscription details and enterprise features behind explicit decision gates.
+These decisions are intentionally bounded. The document is now a coherent product recommendation, but remains a proposed baseline until the owner approves it; this PR does not itself authorise implementation, spend, production release or merge.
+
+---
+
+## Repository skills used
+
+The following repository skills were read from this checkout and applied to the documentation review and product-contract changes:
+
+| Skill | Application |
+|---|---|
+| `.agents/skills/agent-runtime-discovery` | Confirmed the available GitHub connector and repository access; distinguished repository skill files from actual host runtime loading. |
+| `.agents/skills/agentic-engineering-orchestrator` | Selected a bounded, documentation-only product/specification workflow and human approval gates. |
+| `.agents/skills/repository-discovery` | Inspected repository instructions, PR refs, source file, MVP 0 authority document, companion research and skills. |
+| `.agents/skills/product-discovery` | Converted the owner's four marked ideas into user/operational outcomes, staged value and non-goals. |
+| `.agents/skills/research-source-verification` | Checked current official Google Play, DPDP Rules Gazette and TRAI sender guidance for volatile compliance claims. |
+| `.agents/skills/specification-contracts` | Defined testable release schedules, attempt controls, bundle snapshots, marketing permissions, affiliate payout and acceptance conditions. |
+| `.agents/skills/domain-modeling` | Added explicit concepts for release schedules, attempt policy, role assignments, affiliate attribution/commission and marketing preferences. |
+| `.agents/skills/architecture-decisions` | Kept one shared single-academy model and separate server-authoritative boundaries; avoided imposing a new technology stack. |
+| `.agents/skills/security-privacy-review` | Applied least privilege, staff/affiliate separation, data minimisation, channel-specific marketing preferences, audit and suppression controls. |
+| `.agents/skills/accessibility-localization` | Preserved visible release/lock/availability states, clear product/attempt terms and accessible offer/consent controls. |
+| `.agents/skills/simplify-change` | Staged complex Mega Bundles, predictive campaigns and affiliate automation after the basic revenue/entitlement system is reliable. |
+| `.agents/skills/documentation-maintenance` | Updated the authoritative proposal in place and aligned its internal priorities, non-goals, domain model and gates. |
+| `.agents/skills/change-request-workflow` | Updated the file on the existing PR head branch only; left the PR target and main untouched. |
+| `.agents/skills/source-control-governance` | Preserved the branch/PR boundary; no branch protection or administrative policy changes were attempted. |
+| `.agents/skills/code-review` | Reviewed the complete before/after requirements context, authority conflicts, permissions, privacy and payment edge cases. |
+| `.agents/skills/verification-loop` | Checked document anchors, removed owner annotation markers, checked internal contradictions and re-read the updated content and PR state. |
+
+**External verification sources:** [Google Play Payments policy](https://support.google.com/googleplay/android-developer/answer/9858738?hl=en-IN), [Google Play India alternative billing programme](https://support.google.com/googleplay/android-developer/answer/13306652?hl=en), [Digital Personal Data Protection Rules, 2025 — Gazette](https://egazette.gov.in/WriteReadData/2025/267650.pdf), and [TRAI advice to commercial senders](https://www.trai.gov.in/advice-to-senders/). These are product-planning controls, not legal advice or a certification of compliance. Google Play requirements and channel rules must be rechecked at Android release time.
+
+**Verification limitation:** This was a documentation-only change made through the GitHub contents API. No application build, runtime test, automated legal compliance test or end-to-end campaign/payment test was run or claimed.
 
 ---
 

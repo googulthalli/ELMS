@@ -2,6 +2,7 @@
 
 **Document:** Low-cost rendering architecture, open-source library shortlist and OCI Always Free assessment  
 **Version:** 1.0  
+**Revision:** 1.1 — subject-wise renderer and data-library coverage for Biology, Physics, Geography, History and Polity  
 **Research date:** 28 December 2026  
 **Status:** Proposed architecture guidance; no cloud account, service, dependency or production topology is selected or provisioned  
 **Scope:** Educational content authoring and render pipeline for one KVR Studies website, one Android app and their shared backend
@@ -67,30 +68,80 @@ The external LLM does not connect to the website, app, APIs, database or rendere
 
 These are candidate libraries, not a requirement to install all of them. Pin versions, check transitive licences and run small corpus-based tests before adoption.
 
-| Learning/visual need | Candidate tool | Recommended responsibility | Stage |
-|---|---|---|---|
-| Formula typesetting | KaTeX | TeX source to HTML+MathML visual/semantic formula | P0 |
-| Complex math accessibility alternative | MathJax 4 | Prototype if the real TeX corpus or assistive-technology tests expose KaTeX limitations | Evaluation only |
-| Scientific charts and plots | Matplotlib | Static line/bar/scatter/histogram/plot output to SVG/PNG/PDF | P0 |
-| Symbolic mathematics | SymPy | Trusted symbolic algebra/calculus/exact arithmetic and plot preparation using a restricted expression grammar | P1, selective P0 utility only after security tests |
-| Graph theory and structured networks | NetworkX | Represent/analyse graph relationships and compute layouts; not the final renderer by itself | P1 |
-| Graph/tree layout and rendering | Graphviz | Render approved graphs/trees with a dedicated adapter; review EPL 2.0 distribution obligations | P1 |
-| Basic geometry and non-verbal reasoning | KVR-controlled SVG primitive renderer | Number lines, shapes, coordinate figures, pattern grids, Venn diagrams, geometry and transformations from validated data | P0 |
-| Circuit and logic figures | Schemdraw | Specialist electrical/electronic circuit and timing/state diagram renderer | P1 when syllabus requires |
-| Chemistry molecule depiction | RDKit | Validated molecular structures and 2D/selected 3D chemistry visuals | P1 when syllabus requires |
-| Interactive plots | Plotly | Browser interaction when a learning task truly needs zoom/pan/exploration | P1; static export has extra runtime requirements |
+| Subject / need | Candidate project | Actual responsibility | Licence / operational note | Suggested stage |
+|---|---|---|---|---|
+| TeX mathematics | KaTeX | TeX to HTML+MathML equation rendering | MIT; pin exact tested package/assets | P0 |
+| General 2D plots/charts for every subject | Matplotlib | Static charts, time series, vectors, histograms, axes, annotations and SVG/PNG/PDF export | Matplotlib project uses a BSD-compatible licence; verify transitive wheels | P0 |
+| Basic educational figures | KVR-controlled SVG primitive renderer | Shapes, arrows, labels, callouts, simple cells, geometry, number lines, timelines and flowcharts from typed payloads | First-party code; no new third-party library required | P0 |
+| Symbolic mathematics | SymPy | Trusted exact arithmetic, algebra/calculus transformation and expression/plot preparation | BSD; data parser must be restricted; not a correctness oracle | P1 |
+| Scientific numerical calculations | SciPy | Approved numerical solvers, integration, interpolation and scientific computation behind fixed schemas | BSD; do not accept executable LLM code | P1 |
+| Biology — sequence/data handling | Biopython | Parse/process supported biological sequence and structure records; optional supporting data layer | Biopython License Agreement; inspect file-level notices because some files are dual licensed | P1 / selective |
+| Biology — DNA feature maps | DNA Features Viewer | Linear/circular annotated DNA/GFF/GenBank feature maps; exports PNG/JPEG/SVG/PDF through Matplotlib | MIT; specialist DNA visual, not anatomy/cell illustration | P1 |
+| Biology — phylogenetic trees | ETE Toolkit | Build, annotate and render phylogenetic/hierarchical trees | GPL-3.0; legal review before shipping/bundling in a proprietary product | P1, conditional |
+| Biology/Chemistry — molecular diagrams | RDKit | Chemical structure depiction and selected molecular operations | BSD; molecular chemistry only, not general biological illustration | P1 |
+| Biology/Physics — 3D scientific models | PyVista / VTK | Meshes, surfaces, 3D geometry and volume/scientific visualisation | PyVista MIT; VTK and native binary/runtime footprint must be checked | P1, optional worker |
+| Physics — circuit diagrams | Schemdraw | Electrical/electronic circuits, logic and timing figures | Project states MIT; inspect optional extras and output | P1 |
+| Physics/Math — educational animations | Manim Community | Programmatically generated explanatory animations and PNG/MP4/WebM/GIF output | MIT; high render cost and video/LaTeX/FFmpeg-related runtime dependencies; batch only | P1/P2 |
+| Physics — interactive 3D | VPython / Web VPython | Browser-based interactive 3D models and simulations | Published project licence is CC BY 4.0; attribution and client runtime need review | P2 / selective |
+| Geography — vector GIS | GeoPandas | Load, filter, join, analyse and plot geospatial vector data | BSD-3-Clause; depends on other geospatial libraries | P1; selective P0 static maps |
+| Geography — map projections and plotting | Cartopy | Geographic projections and transformation/plotting on Matplotlib | BSD-3-Clause; data source and CRS still need validation | P1; selective P0 static maps |
+| Geography — geometry operations | Shapely + GEOS | Validate and transform planar geometric objects and boundaries | Shapely BSD-3-Clause; GEOS dependency separately LGPL-2.1 | P1 |
+| Geography — coordinate transforms | pyproj / PROJ | Convert coordinate reference systems and projections | Review pyproj and PROJ licences/version compatibility separately | P1 |
+| Geography — raster maps | Rasterio / GDAL | Read, write, inspect and process geospatial raster datasets | Rasterio licence and GDAL/native dependency obligations require exact version review | P1 |
+| Geography — interactive map shell | Folium / Leaflet | Produce interactive browser maps with markers, vector overlays and popups | Folium MIT; tile service and geographic data have separate terms | P1; network-dependent |
+| History — timeline/chronology | Matplotlib + KVR timeline schema | Dated/approximate chronology, comparative timelines and annotated periods | No dedicated History renderer needed; source precision and uncertainty are essential | P0 |
+| History — event/lineage diagrams | Graphviz + NetworkX + KVR tree schema | Cause/effect networks, succession/dynasty trees and relationships | NetworkX BSD-3-Clause; Graphviz EPL-2.0; review packaging | P0 simple / P1 complex |
+| Polity — institutions/processes | Graphviz + NetworkX + KVR flow/tree schema | Constitutional hierarchy, government process, legislative workflow and institutional relations | Shared diagram grammars; accurate legal source and effective date required | P0 simple / P1 complex |
+| Polity — data/election maps | Matplotlib, GeoPandas, Cartopy, Plotly | Sourced representation charts, geographic/constituency visuals and data summaries | Boundary/election datasets and map service terms are separate from code licences | P1 |
+| Interactive statistical charts | Plotly | Browser-based interactive charts, maps, 3D and statistics | Plotly.py MIT; static export currently introduces Kaleido + Chrome/Chromium | P1; use only if learning task needs interaction |
+| Vector/raster conversion | CairoSVG / Pillow | SVG-to-PNG/PDF conversion and raster asset processing | CairoSVG LGPL-3.0; Pillow licence/dependency must be audited | P1 / output adapter |
+
+**Important category distinction:** Biopython, SymPy, SciPy, GeoPandas, Shapely and NetworkX are primarily data/computation/analysis tools; they do not each supply a ready-made finished educational illustration. Pair them with a suitable renderer such as Matplotlib, Graphviz, ETE, DNA Features Viewer, RDKit, PyVista or the KVR-controlled SVG renderer.
+
+### Subject-wise application notes
+
+**Biology**
+- P0 can cover cell/organelle/life-cycle/anatomy/classification illustrations using a small KVR primitive schema and Matplotlib, without installing a large bioinformatics stack.
+- DNA Features Viewer is appropriate for annotated gene/sequence tracks. Biopython can parse/process records that feed that renderer.
+- ETE is suitable for phylogenetic/hierarchical trees but carries GPL-3.0; treat it as conditional until legal review.
+- RDKit handles molecular chemistry depictions. PyVista can support optional 3D biological models when a reliable licensed source mesh exists.
+- A library's ability to process a structure does not guarantee it contains authoritative anatomy data or a legally reusable model.
+
+**Physics**
+- Start with Matplotlib for graphs, vector diagrams, motion plots and field/measurement charts; use KVR SVG primitives for ray diagrams, force arrows and labelled apparatus.
+- SciPy/SymPy may support trusted, restricted numerical/symbolic calculations where a renderer needs calculated data. Do not execute LLM-authored Python or treat an approximate simulation as physical proof.
+- Schemdraw is suited to circuit and timing diagrams.
+- Manim is useful for high-quality mathematical/physics animations, but render the video offline/in a batch worker; do not make it a live learner-request dependency.
+- PyVista/VPython are optional for 3D; test actual browser/Android delivery and device performance first.
+
+**Geography**
+- Use GeoPandas, Shapely, Cartopy, pyproj and Rasterio together where necessary for sourced map layers, coordinate systems, projections, vector boundaries and raster imagery.
+- Start with static map figures from permitted local vector data. Interactive Folium/Leaflet is optional, not a prerequisite for question rendering.
+- Never assume that "open map data" means every tile server can be used without limits. The OpenStreetMap public tile service requires visible attribution and caching and prohibits bulk tile downloads/offline prefetched archives. Use a provider whose terms fit the exact use case or self-host/prepare licensed offline data.
+- Record data source, publication/collection date, licence, CRS, projection, extent and current-versus-historical boundary status.
+
+**History**
+- Use the shared timeline, map, lineage-tree and event-network schemas; Matplotlib, Graphviz/NetworkX and GeoPandas/Cartopy are sufficient building blocks.
+- Do not force approximate or disputed dates into exact timeline positions. Record source and date precision.
+- Historical maps require period-appropriate boundaries and data; a modern political map is not a proxy for ancient or medieval borders.
+
+**Polity**
+- Use the shared hierarchy, process-flow, tree, graph, table and chart schemas. Graphviz/NetworkX are useful for complex relationships; Matplotlib/Plotly for representation and data charts; GIS renderers for verified electoral/constituency maps.
+- Record jurisdiction and effective/as-of date for constitutional, statutory, institutional and election claims. Renderer output cannot validate current law or constitutional meaning.
+
 
 ### 3.1 Why this shortlist?
 
-- Matplotlib is a mature scientific plotting system with static and interactive outputs; its licensing documentation describes a BSD-compatible licence basis.
-- SymPy's plotting module covers 2D and 3D, parametric and implicit plots and uses Matplotlib as its current plotting backend.
-- NetworkX's own documentation says its core purpose is graph analysis, not advanced graph visualisation, and recommends dedicated visualisation tools such as Graphviz.
-- Graphviz is currently licensed under Eclipse Public License 2.0; review how it is packaged and distributed before embedding it.
-- Schemdraw is a Python package for circuit schematics, timing diagrams, state machines and flowcharts; its PyPI page currently reports an MIT licence.
-- RDKit is a BSD-licensed cheminformatics toolkit with Python wrappers and molecule drawing output in PNG or SVG.
-- Plotly static export requires Kaleido and a Chrome/Chromium runtime in the current official instructions. That additional dependency is why it is not the first static chart renderer.
+- The subject matrix distinguishes data processing from final rendering, instead of treating every Python package as a diagram generator.
+- GeoPandas provides geospatial operations and Cartopy supplies projections/transformation and Matplotlib plotting; their spatial datasets, projections and CRS must still be validated.
+- DNA Features Viewer specifically renders sequence feature maps and works with Biopython records; ETE specifically renders phylogenetic/hierarchical trees.
+- PyVista provides 3D scientific meshes/visualisation but has a larger native/VTK footprint than simple SVG/Matplotlib figures.
+- Manim supports batch animation output but uses materially more CPU and media tooling than static illustrations.
+- The public OpenStreetMap tile server has a separate tile usage policy: visible attribution, caching and no bulk download/offline tile prefetch. Code library licence does not grant unrestricted map tile use.
+- Graphviz EPL-2.0, ETE GPL-3.0 and CairoSVG LGPL-3.0 need a distribution-specific review. A private server-side render worker, a bundled app dependency and an asset distributed to learners are not identical licence scenarios.
+- Each exact package version, native dependency, data file, font and generated model asset must be recorded in the software/data bill of materials before production adoption.
 
-Official references are collected in Section 9.
+Official references and licence sources are collected in Section 9.
 
 ## 4. What should run where?
 
@@ -224,14 +275,22 @@ This document does not authorise cloud provisioning, billing upgrade, a database
 - [Always Free Autonomous AI Database](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/autonomous-always-free.html) — storage/session/HTTP access restrictions.
 - [Oracle OCI Budgets](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm) — soft limits and alert evaluation.
 
-### Open-source rendering
+### Open-source rendering and subject-specific tools
 
 - [Matplotlib](https://matplotlib.org/) · [Matplotlib license](https://matplotlib.org/stable/users/project/license.html)
-- [SymPy plotting](https://docs.sympy.org/latest/modules/plotting.html)
-- [NetworkX drawing](https://networkx.org/documentation/stable/reference/drawing.html)
-- [Graphviz license](https://graphviz.org/license/)
-- [Schemdraw on PyPI](https://pypi.org/project/schemdraw/)
+- [SymPy plotting](https://docs.sympy.org/latest/modules/plotting.html) · [SciPy](https://scipy.org/faq/)
+- [Biopython](https://biopython.org/) · [Biopython licence text](https://github.com/biopython/biopython/blob/master/LICENSE.rst)
+- [DNA Features Viewer documentation](https://edinburgh-genome-foundry.github.io/DnaFeaturesViewer/) · [DNA Features Viewer licence](https://github.com/Edinburgh-Genome-Foundry/DnaFeaturesViewer/blob/master/pypi-readme.rst)
+- [ETE Toolkit](https://etetoolkit.org/) · [ETE repository and GPL-3.0 declaration](https://github.com/etetoolkit/ete)
 - [RDKit overview](https://www.rdkit.org/docs/Overview.html) · [RDKit molecule drawing](https://www.rdkit.org/docs/source/rdkit.Chem.Draw.html)
+- [PyVista](https://docs.pyvista.org/) · [Manim Community](https://docs.manim.community/en/stable/) · [VPython](https://vpython.org/) · [VPython CC BY 4.0 licence](https://www.glowscript.org/docs/VPythonDocs/license.html)
+- [Schemdraw on PyPI](https://pypi.org/project/schemdraw/)
+- [GeoPandas](https://docs.geopandas.org/en/stable/about.html) · [GeoPandas ecosystem](https://geopandas.org/en/stable/community/ecosystem.html)
+- [Cartopy](https://cartopy.readthedocs.io/stable/) · [Shapely](https://shapely.readthedocs.io/en/stable/) · [Folium documentation](https://python-visualization.github.io/folium/latest/) · [Folium MIT licence](https://github.com/python-visualization/folium/blob/main/LICENSE.txt)
+- [OpenStreetMap tile usage policy](https://operations.osmfoundation.org/policies/tiles/) · [OpenStreetMap copyright and attribution](https://www.openstreetmap.org/copyright)
+- [NetworkX documentation and BSD-3-Clause licence](https://networkx.org/documentation/)
+- [Graphviz licence](https://graphviz.org/license/)
+- [CairoSVG documentation and LGPL-3.0 licence](https://cairosvg.org/documentation/)
 - [Plotly static image export](https://plotly.com/python/static-image-export/)
 - [KaTeX security](https://katex.org/docs/security) · [MathJax accessibility](https://docs.mathjax.org/en/latest/basic/accessibility.html)
 

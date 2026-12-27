@@ -1,0 +1,41 @@
+# Project Context Snapshot
+
+## Authority
+- Product specification:
+- Canonical contracts:
+- Accepted ADRs:
+- Repository instructions:
+
+## Product / system
+- Purpose and users:
+- Domain concepts:
+- Critical user journeys:
+
+## Architecture
+- Entry points:
+- Modules/services:
+- Data stores/ownership:
+- External integrations:
+- Security/trust boundaries:
+
+## Engineering
+- Languages/frameworks:
+- Runtime/package managers:
+- Build/test/lint/type commands (verified from repo):
+- CI/release/deployment:
+
+## Current state
+- Baseline commit:
+- Active branch/worktree:
+- Active tasks:
+- Known defects/risks:
+- Unverified areas:
+
+## Constraints
+- Privacy/data:
+- Budget/usage:
+- Supported environments:
+- Human approval boundaries:
+
+## Refresh rules
+This is an index, not sole authority. Check current source, git status, contracts and evidence before relying on it.

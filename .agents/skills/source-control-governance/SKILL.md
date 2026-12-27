@@ -1,35 +1,43 @@
 ---
 name: source-control-governance
-description: Apply safe, least-privilege governance across Git repositories and hosting platforms, including branches, permissions, review rules, automation, secrets, and release controls.
+description: Audit and govern version-control repositories and hosting platforms across branches, permissions, review rules, automation, secrets, environments, checks and release controls.
+license: MIT
 metadata:
-  version: "2.0.0"
+  version: "1.1.0"
+  profile: core
   category: source-control
+  risk: critical
 ---
 
 # Source Control Governance
 
-## Purpose
-Govern repository collaboration without depending on one hosting service. Treat the source-control host as an adapter that provides a subset of common capabilities.
+## When to Use
+- Preparing repository for governed agentic contribution or auditing controls.
+- Reviewing branch rules, permissions, reviews, ownership, CI, secrets, environments or releases.
+- Moving between source-control hosts.
 
-## Inspect before changing
-1. Identify the version-control system, hosting platform, repository identity, default branch, visibility, and effective permissions.
-2. Inspect branches, tags, remotes, required checks, review rules, ownership files, automation, environments, security policy, and release configuration where accessible.
-3. Separate local version-control capabilities from host-specific services such as change requests, branch rules, CI, releases, and secret stores.
-4. Record which controls are observed, unavailable, restricted, or unverified.
-5. Preserve existing policy; never weaken a protection to make a workflow pass.
+## When Not to Use
+- Routine local commits or PR authoring with no policy impact.
 
-## Safe governance
-- Prefer least privilege for contributors, agents, tokens, and automation.
-- Protect important branches with appropriate review and required checks where the platform supports them.
-- Restrict production credentials to approved environments and workflows.
-- Review automation permissions and third-party action/plugin/task provenance.
-- Keep secrets out of logs, build artifacts, prompts, and source history.
-- Use a reviewable change proposal for nontrivial policy changes.
-- Document rationale, impact, owner, recovery, and rollback.
-- Provide a manual fallback when hosting integration is unavailable.
+## Procedure
+1. Identify VCS, host, repository, visibility, default branch, permissions and admin interface.
+2. Inspect refs/remotes and host rules, merge policy, required checks, CODEOWNERS/owners, workflows, environments, security and release controls.
+3. Separate local settings from host-only controls. Mark each verified, absent, restricted or unverified.
+4. Identify supported governance features; do not assume parity across hosts.
+5. Define smallest coherent source of policy and resolve contradictions.
+6. Apply least privilege to people, agents, tokens, automation and runners.
+7. Ensure required checks run on relevant events and fail closed; derive names from actual runs, not guesses.
+8. Protect secrets from untrusted branches/forks/agents.
+9. Establish independent review/ownership for sensitive paths.
+10. Test enforcement with safe non-production change.
+11. If host APIs/admin permissions unavailable, document gaps and prepare owner-operated checklist.
+12. Record rationale, owner, migration, rollback and evidence.
 
-## Adapter contract
-Use abstract operations such as inspect_repository, list_refs, inspect_policy, propose_policy_change, create_review_request, read_check_status, and inspect_release. Map them to the current host only after discovering the available connector/API/CLI. Do not assume operation names or feature parity across hosts.
+## Adapter Boundary
+Use generic inspect_policy/list_refs/check_access/propose_policy/inspect_release operations and map to the active host after discovery.
 
-## Guardrails
-Do not change permissions, branch rules, secrets, CI settings, deployment environments, or release configuration without explicit scope and authorization. Never weaken controls to bypass a blocked gate. Report unavailable platform features honestly.
+## Outputs
+Governance audit, settings matrix, risks, policy proposal, approvals, enforcement evidence, rollback and manual fallback.
+
+## Human Boundary
+Do not change permissions, branch rules, secrets, CI, deployment or release policy without explicit authorization. Never weaken controls to make agent workflows pass.

@@ -6,10 +6,10 @@ repository:
   commit: ""
   worktree_state: "unknown"
 runtime:
-  interface_type: "unknown"  # IDE | CLI | desktop | web | API | other
-  interface_name: "unknown"  # descriptive only; no credentials
+  interface_type: "unknown"
+  interface_name: "unknown"
   agent_harness: "unknown"
-  execution_environment: "unknown"  # local | remote | container | sandbox | hosted runner
+  execution_environment: "unknown"
 model:
   model_identifier: "unknown"
   inference_provider_or_gateway: "unknown"

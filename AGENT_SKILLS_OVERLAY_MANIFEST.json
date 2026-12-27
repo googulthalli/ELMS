@@ -1,0 +1,11 @@
+{
+  "manifest_schema": "1.0",
+  "pack_version": "1.1.0",
+  "profile": "full",
+  "skill_count": 32,
+  "core_count": 18,
+  "specialist_count": 14,
+  "skill_root": ".agents/skills",
+  "support_root": "docs/agent-skills",
+  "preserved_paths": ["IDEATION/"]
+}

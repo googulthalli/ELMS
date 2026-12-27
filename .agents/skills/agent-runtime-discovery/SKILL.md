@@ -1,46 +1,51 @@
 ---
 name: agent-runtime-discovery
-description: Discover the actual AI agent runtime, IDE or interface, execution environment, available tools, permissions, limits, and portability constraints before planning or performing work.
+description: Discover the actual model, inference provider or gateway, agent runtime, IDE, execution environment, available tools, permissions, limits and skill-loading behavior before relying on them.
+license: MIT
 metadata:
-  version: "2.0.0"
+  version: "1.1.0"
+  profile: core
   category: runtime
+  risk: safe
 ---
 
 # Agent Runtime Discovery
 
-## Purpose
-Establish what the current agent session can actually do. Never infer capabilities from a model name, provider, IDE brand, plan, or prior session.
+## When to Use
+- Starting work in a new IDE, agent harness, model provider, session, workspace, or execution environment.
+- A task depends on file access, shell execution, browser/network use, tests, repository writes, MCP, ACP, subagents, or other tool capabilities.
+- A previous agent claims a capability is available but the current session has not verified it.
 
-## Distinguish the layers
-Record these as separate concepts:
-- **Model:** the model currently generating responses.
-- **Inference provider or gateway:** the service/API routing model requests.
-- **Agent runtime or harness:** the application coordinating prompts, tool calls, context, and agent loops.
-- **User interface:** IDE, editor, terminal, desktop app, web app, or other entry point.
-- **Execution environment:** local machine, remote workspace, container, sandbox, or hosted runner.
-- **Tools and connectors:** filesystem, shell, code execution, browser, repository host, APIs, databases, and other integrations.
-- **Protocol/adapter:** the mechanism used to expose a tool or skill to the runtime.
-These layers may be supplied by different vendors and can change independently.
+## When Not to Use
+- Continuing a task in the same verified session when no material capability or permission changed; use the existing capability profile and update only changed facts.
 
-## Discovery procedure
-1. Inspect the repository's own instructions and current task contract first.
-2. Identify the current runtime and interface only from visible session metadata or documented configuration. Mark unknown values as unknown.
-3. Test or inspect available capabilities without making destructive changes: repository/file read and write; shell or terminal execution; language-specific code execution; tests, build, lint, and type-check execution; network and package access; browser interaction; version-control read and write; issue/change-request operations; artifact upload/download; subagents, parallel execution, or delegation; persistent state and context handoff.
-4. For each capability record: available, unavailable, restricted, or unverified; permission scope; interface/tool name; relevant limits; and safe fallback.
-5. Inspect model/tool features only where exposed and relevant: tool calling, structured output, context capacity, multimodal input, reasoning suitability, latency, and cost/usage constraints. Do not invent benchmarks.
-6. Identify provider/runtime-specific assumptions in the task or repository instructions. Isolate them behind a local adapter or mark them as blockers.
-7. Produce a concise capability profile before starting work that relies on these capabilities.
+## Procedure
+1. **Read project policy first.** Inspect repository instructions, task contract, data-handling constraints, and explicit owner restrictions before probing tools.
+2. **Separate the layers.** Record independently: model; inference provider/gateway; agent runtime or harness; IDE/editor/interface; execution environment; tool integrations; and protocols/adapters. One product may combine multiple layers, but do not assume it does.
+3. **Inspect model configuration only where visible.** Record the model identifier, provider/gateway, context window if exposed, supported input modalities, tool/function calling, structured output, reasoning controls, and current usage/budget constraints. Unknown means unknown.
+4. **Probe capabilities safely.** Check repository read/write, filesystem listing, terminal/shell, code execution, test/build/lint/typecheck execution, network/package access, browser, source-control read/write, issue/change-request operations, artifacts, persistent state, subagents/parallelism, and session handoff.
+5. **Record permissions and limits.** For each capability, use available, unavailable, restricted, or unverified. Include scope, evidence, limits, and a safe fallback. Product documentation or marketing claims are not proof that a feature is enabled in this session.
+6. **Identify skill loading.** Determine whether the host natively scans the current skill directory, requires a different path, needs a reload/restart, supports manual invocation, or has no skill loader. Do not claim a skill is active merely because its files exist.
+7. **Create or update the profile.** Use the installed CAPABILITY_PROFILE.template.yaml. Do not store API keys, cookies, private endpoints, tokens, or secret values.
+8. **Set the operating route.** Select a model, runtime, and tools using model-tool-routing. Record any hard blockers before implementation begins.
+9. **Re-run after switching.** Model/provider, IDE, runtime, session, machine, workspace, or permissions change triggers re-discovery for the capabilities the task depends on.
 
-## Capability profile
-Use the field guide in docs/agent-skills/templates/CAPABILITY_PROFILE.template.yaml. Do not store API keys, cookies, tokens, private endpoints, or other secrets in the profile.
+## Safe Probe Rules
+- Prefer read-only checks first.
+- Use a harmless temporary file only when write permission must be tested and the user/environment permits it; remove only the test file created by the probe.
+- Never test secrets by printing them. Test only whether a credential reference is present/accepted using the approved interface.
+- Do not run an untrusted install script, broad shell command, or destructive operation as a capability probe.
 
-## Fallback behavior
-- If file writes are unavailable, provide a patch or precise change proposal; do not claim files were changed.
-- If shell/code execution is unavailable, perform static inspection and mark runtime checks unverified.
-- If network access is unavailable, use repository-local sources and identify external checks not performed.
-- If repository-host APIs are unavailable, use documented local version-control operations or prepare a human-executable handoff.
-- If subagents are unavailable, conduct sequential reviews with explicit role changes and disclose that reviewer independence is limited.
-- If a tool's permissions are unclear, use read-only inspection first and request required authorization before writes.
+## Fallbacks
+- No filesystem access: ask for user-controlled file sharing or provide a patch; never claim a repository edit.
+- No shell/test execution: perform static review and mark runtime checks not run or unverified.
+- No network: rely on supplied/local evidence and disclose that current external verification was unavailable.
+- No source-host integration: use permitted local version control or prepare a human-executable review package.
+- No subagents: use sequential role changes and disclose that reviewer independence is limited.
+- No compatible skill loader: supply the selected SKILL.md as ordinary instructions or use the documented adapter route.
 
-## Guardrails
-A capability advertised by a product is not proof it is enabled in this session. A tool name is not proof of successful execution. Do not assume the same capabilities persist after changing provider, model, IDE, session, or workspace.
+## Outputs
+A concise capability profile; confirmed skill-loading status; permission and quota limits; safe fallbacks; required missing capabilities; and the recommended runtime/tool route.
+
+## Stop Conditions
+Stop before writes or other side effects when repository identity, permission scope, tool behavior, data handling, or skill-loading status is materially unclear. State the smallest missing fact or approval needed.

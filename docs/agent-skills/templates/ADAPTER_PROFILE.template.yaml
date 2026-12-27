@@ -1,7 +1,7 @@
 adapter_schema_version: "1.0"
 adapter_id: "replace-with-neutral-identifier"
 purpose: ""
-target_layer: "agent_runtime | interface | model_provider | tool | repository_host | execution_environment"
+target_layer: "agent_runtime | interface | model_provider | gateway | tool | repository_host | execution_environment"
 tested_versions:
   minimum: "unknown"
   maximum: "unknown"

@@ -1,27 +1,40 @@
 ---
 name: specification-contracts
-description: Turn a request into precise, testable requirements and contracts covering behavior, interfaces, data, invariants, errors, security, compatibility, and acceptance criteria.
+description: Turn approved user intent into testable requirements, acceptance criteria, invariants and machine-readable interface/data contracts.
+license: MIT
 metadata:
   version: "1.0.0"
+  profile: core
   category: requirements
+  risk: safe
 ---
 
-# Specification Contracts
+# Specification and Contracts
 
-## Objective
-Prevent implementation from silently filling requirement gaps with assumptions.
+## When to Use
+- New product/feature or material behavior change.
+- API, event, schema, public interface, CLI contract, file format or state transition changes.
+- Agents may fill gaps with assumptions.
+
+## When Not to Use
+- Clear bounded defect; use regression test and update spec only if incomplete.
 
 ## Procedure
-1. State user outcome and affected actors.
-2. Define in-scope behavior and non-goals.
-3. Describe inputs, outputs, state transitions, interfaces, and data ownership.
-4. Specify validation, defaults, boundaries, errors, retries, idempotency, and concurrency.
-5. State invariants and business rules.
-6. Define auth, privacy, retention, audit, and threat boundaries.
-7. Specify performance, accessibility, localization, compatibility, and operational constraints.
-8. Define observable acceptance criteria.
-9. Separate facts from assumptions; identify owner decisions for consequential assumptions.
-10. Trace each criterion to implementation and verification.
+1. Read approved discovery, conventions, existing contracts and ADRs.
+2. State problem/users/outcome, scope, non-goals, constraints and assumptions.
+3. Write observable Given/When/Then acceptance criteria.
+4. Enumerate normal, invalid, boundary, failure, authorization and recovery behavior.
+5. State invariants.
+6. Define boundary contracts: types, schemas, nullability, defaults, units, ranges, errors, ordering, idempotency, version and compatibility.
+7. Link each critical criterion to verification.
+8. Flag unresolved business/privacy/policy ambiguity for owner decisions.
+9. Version/review changes; breaking changes require impact/migration analysis.
 
-## Guardrails
-Avoid ambiguous adjectives without measurable meaning. Consider empty, malformed, oversized, duplicate, stale, unauthorized, and partial inputs. Make failure behavior explicit. Define formats, units, time zones, encodings, nullability, compatibility, and migration behavior. Security checks must be enforced at authoritative layers.
+## Quality Checks
+Criteria falsifiable; defaults/units/timezones/errors/ownership explicit; negative/boundary cases considered; tests independent from implementation.
+
+## Outputs
+spec, acceptance criteria, invariants, schemas/contracts, requirement-to-test trace and open decisions.
+
+## Human Boundary
+Product owner approves behavior; technical owner approves implementation contract. Agent must not silently redefine requirements.

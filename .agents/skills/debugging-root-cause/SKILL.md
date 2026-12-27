@@ -1,27 +1,40 @@
 ---
 name: debugging-root-cause
-description: Diagnose defects through reproducible evidence, hypothesis testing, causal isolation, and regression prevention instead of speculative patching.
+description: Diagnose defects from reproducible evidence, isolate the first incorrect layer, test falsifiable hypotheses and add regression protection.
+license: MIT
 metadata:
   version: "1.0.0"
-  category: debugging
+  profile: core
+  category: engineering
+  risk: safe
 ---
 
-# Debugging Root Cause
+# Debugging and Root Cause
 
-## Objective
-Find and correct the cause, not just the symptom.
+## When to Use
+- Reproducible defect, test/CI failure or production symptom.
+- Previous fixes fail or regressions accumulate.
+
+## When Not to Use
+- Conceptual explanation with no defect to diagnose.
 
 ## Procedure
-1. Capture symptom, expected behavior, environment, version, reproduction steps.
-2. Reproduce with smallest deterministic case.
-3. Inspect logs, traces, metrics, state, history; redact sensitive values.
-4. Form competing hypotheses and predicted observations.
-5. Run one discriminating experiment at a time.
-6. Trace data/control flow to first incorrect state or violated invariant.
-7. Separate root cause, contributing factors, symptoms.
-8. Implement smallest causal correction.
-9. Add regression test.
-10. Run relevant tests and inspect neighboring failure modes.
+1. Preserve baseline; capture error, logs, commit, environment, command, input and expected/actual behavior.
+2. Reproduce the smallest deterministic failure.
+3. Locate the first incorrect boundary, not only the visible symptom.
+4. Form one falsifiable hypothesis at a time and identify confirming/disproving evidence.
+5. Inspect callers, dependencies, state, error paths, config and recent changes.
+6. Use smallest diagnostic probe; avoid changing several variables at once.
+7. Fix root cause within scope; avoid adjacent rewrites.
+8. Add regression test/assertion.
+9. Run target and dependent tests; inspect diff/logs.
+10. Record cause, contributing conditions, correction and residual risk.
 
-## Guardrails
-Do not treat correlation as causation, change multiple variables during diagnosis, suppress exceptions, or loosen validation to hide defects. Label unproven causes as hypotheses.
+## CI Failures
+Distinguish code failure, infrastructure, dependency/network failure, flakiness, configuration drift and missing prerequisite. Infrastructure failure is not a passing test.
+
+## Outputs
+Reproduction; evidence; hypothesis results; root cause; fix; regression test; verification record.
+
+## Stop Conditions
+Stop speculative patching when a hypothesis is disproved. Escalate if diagnostics risk production data, credentials or external services.

@@ -1,11 +1,9 @@
 # ELMS
 
-ELMS includes the Universal Agentic Software Delivery Operating Model v2.0.0.
+ELMS contains the complete **Universal Agentic Engineering Skills Pack v1.1.0** installation: 32 skills (18 core and 14 specialist) under `.agents/skills/`.
 
-The operating model is designed to be provider-, model-, IDE-, agent-runtime-, and repository-host-neutral. It uses capability discovery and optional runtime adapters instead of assuming one AI vendor or coding environment.
+Start with [AGENT_SKILLS_GUIDE.md](AGENT_SKILLS_GUIDE.md). Read [installation record](docs/agent-skills/INSTALL.md), [skill catalogue](docs/agent-skills/SKILL_CATALOG.md), [ecosystem catalogue](docs/agent-skills/ECOSYSTEM_CATALOG.md), [host compatibility matrix](docs/agent-skills/HOST_COMPATIBILITY.md), and [runtime architecture](docs/agent-skills/UNIVERSAL_RUNTIME_ARCHITECTURE.md).
 
-Start with [AGENT_SKILLS_GUIDE.md](AGENT_SKILLS_GUIDE.md), then run the agent-runtime-discovery skill before substantial work.
+The pack is provider-, model-, gateway-, IDE-, harness- and repository-host-neutral at its core. Host paths are optional adapters and must be verified in the active environment.
 
-- Core skills: [.agents/skills/](.agents/skills/)
-- Catalogue and workflows: [docs/agent-skills/](docs/agent-skills/)
-- Runtime architecture: [UNIVERSAL_RUNTIME_ARCHITECTURE.md](docs/agent-skills/UNIVERSAL_RUNTIME_ARCHITECTURE.md)
+Existing ELMS product files and `IDEATION/` are preserved.

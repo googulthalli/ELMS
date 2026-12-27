@@ -1,7 +1,7 @@
-# Agent Skills Operating Guidance
+# Universal Agentic Engineering Skills
 
-For substantial engineering work, start with `agentic-engineering-orchestrator`. It routes to the specialist skills in `.agents/skills/`.
+For substantial engineering work, start with `agent-runtime-discovery` to inspect the active model, inference provider/gateway, runtime, IDE, environment, tools, permissions, quotas and skill-loading behavior. Then use `agentic-engineering-orchestrator` to compose the smallest relevant workflow.
 
-Read repository-specific instructions before acting. Preserve user changes, protect credentials, distinguish facts from assumptions, make small reviewable changes, and verify acceptance criteria with recorded evidence. Do not merge, deploy, migrate production data, or perform irreversible operations without explicit authorization.
+Use `model-tool-routing` for model/tool selection and `provider-switching-handoff` before changing providers, IDEs, harnesses, sessions or machines. Preserve contracts, repository state, verification evidence and approval gates.
 
-See [AGENT_SKILLS_GUIDE.md](../../AGENT_SKILLS_GUIDE.md) and [the skill catalog](SKILL_CATALOG.md).
+Read repository-specific instructions first. Skills are procedures, not permission grants. Protect secrets, preserve user work, verify capabilities and report checks truthfully.

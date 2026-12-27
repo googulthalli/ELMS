@@ -1,63 +1,21 @@
-# Universal Agentic Skills Guide v2.0.0
+# Universal Agentic Engineering Skills Guide v1.1.0
 
-## What this is
-A provider-neutral engineering operating model. It is designed to work across different model backends, inference gateways, IDEs, agent runtimes, command-line tools, local/remote execution environments, and source-control hosts. It does not require a specific model vendor, subscription, IDE, tool protocol, or paid plan.
+Start every new environment with `agent-runtime-discovery`. For substantial engineering work, continue with `agentic-engineering-orchestrator`.
 
-## Important: skills are instructions, not an execution runtime
-A skill file describes a reusable capability and its trigger. The host application must still discover and expose it. Some environments support automatic skill selection; others require a picker, slash command, manual prompt, or adapter installation. No single invocation syntax works everywhere.
+## Skill routing
+- New model/provider/gateway/IDE/harness/session: `agent-runtime-discovery`.
+- Model/tool route and budget: `model-tool-routing`.
+- Switch providers, IDEs, harnesses or sessions: `provider-switching-handoff`.
+- Unknown repository: `repository-discovery`.
+- New behavior: `specification-contracts` → `task-planning` → `tdd-implementation` → `incremental-implementation` → `verification-loop` → `code-review`.
+- Defect: `debugging-root-cause` → regression test → `verification-loop`.
+- Security, migration, release or external-tool work: load matching specialist and obtain required human approval.
 
-## Start every new environment with capability discovery
-Read the repository instructions, then use agent-runtime-discovery. Record what this session can actually read, write, execute, test, browse, connect to, and delegate. Do not assume the next model or IDE has the same access.
+## Portability principle
+Model ≠ inference provider ≠ gateway/router ≠ agent harness ≠ IDE/interface ≠ execution environment ≠ tools/protocols. Treat as replaceable layers. Skills describe procedures, safeguards and evidence requirements; they do not grant permissions or imply a host loaded a skill.
 
-## Core skills
-- agentic-engineering-orchestrator — coordinates governed engineering work.
-- agent-runtime-discovery — discovers current runtime, environment, tools, permissions, and limits.
-- model-tool-routing — selects models, roles, and tools by capability, quality, privacy, and budget.
-- provider-switching-handoff — preserves state when switching providers, models, IDEs, or sessions.
-- repository-discovery — maps repository reality before editing.
-- specification-contracts — makes requirements and acceptance testable.
-- architecture-decisions — compares structural design alternatives.
-- task-planning — builds dependency-aware task graphs and gates.
-- environment-setup — establishes reproducible tooling.
-- tdd-implementation — uses a test-first behavior loop.
-- incremental-implementation — makes bounded, reviewable changes.
-- debugging-root-cause — isolates causal defects.
-- verification-loop — records objective acceptance evidence.
-- code-review — searches for defects and regressions.
-- security-privacy-review — evaluates threats and data handling.
-- source-control-governance — governs version control and hosting neutrally.
-- change-request-workflow — manages PR/MR/patch review generically.
-- skillops — creates, versions, validates, and evaluates skills.
+## Installation
+Skills are under `.agents/skills/`. Supporting catalogues, adapter guides, workflows, templates, evaluations and validator are under `docs/agent-skills/`. Read `docs/agent-skills/INSTALL.md` and `HOST_COMPATIBILITY.md` before choosing a host path.
 
-## Typical flows
-### New feature
-Runtime discovery → repository discovery → specification contract → task plan → model/tool routing → TDD → incremental implementation → verification → independent review → change-request workflow.
-
-### Bug fix
-Runtime discovery → repository discovery → root-cause debugging → regression test → narrow fix → verification → review.
-
-### Provider or IDE switch
-Safe checkpoint → provider-switching-handoff → change environment → runtime discovery again → compare actual repository state with the handoff → continue.
-
-### Multi-agent work
-Assign roles by responsibility: coordinator, implementer, reviewer, verifier. Parallelize only independent tasks with separate write ownership. If delegation is unavailable, use sequential role changes and disclose the review limitation.
-
-## Portability model
-- Core skills contain task logic and safety rules, not vendor endpoints or provider-specific instructions.
-- Runtime adapters translate abstract operations to the tools actually available in a session.
-- Provider/model catalogues, pricing, quotas, and authentication stay in user-controlled configuration, never in core skill text.
-- Host-specific discovery folders and invocation commands belong in optional adapter documentation only.
-- Repository state, contracts, decisions, and verification evidence are the continuity layer; chat history is not the source of truth.
-
-## Where to look
-- Skill catalogue and routing: docs/agent-skills/SKILL_CATALOG.md
-- Runtime architecture and adapter contract: docs/agent-skills/UNIVERSAL_RUNTIME_ARCHITECTURE.md
-- Optional environment-specific integration notes: docs/agent-skills/HOST_ADAPTERS.md
-- Capability profile template: docs/agent-skills/templates/CAPABILITY_PROFILE.template.yaml
-- Adapter profile template: docs/agent-skills/templates/ADAPTER_PROFILE.template.yaml
-- Provider-switch handoff: docs/agent-skills/templates/SESSION_HANDOFF.template.md
-- Portability acceptance tests: docs/agent-skills/PORTABILITY_ACCEPTANCE.md
-- Workflow patterns: docs/agent-skills/WORKFLOW_PLAYBOOK.md
-
-## Safety
-Read repository-specific instructions first. Preserve user changes, protect credentials, respect data-handling constraints, and require authorization for merges, deployments, production migrations, and other irreversible actions. Mark unavailable checks as unverified; never manufacture evidence.
+## Rules
+Preserve existing work. Protect secrets. Verify tool capability before relying on it. Distinguish free chat, free API quota, free model weights, trial credits and local software. Do not merge, deploy, perform production migrations or make irreversible changes without owner approval. Report checks honestly.

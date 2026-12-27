@@ -1,0 +1,56 @@
+# Agent Task Contract
+
+## Task
+- ID/title:
+- Owner:
+- Status:
+- Baseline commit/ref:
+
+## Objective
+One observable outcome.
+
+## Context / authority
+- Specification:
+- Contracts:
+- ADRs:
+- Repository instructions:
+
+## In scope
+- Paths/modules/behavior:
+
+## Out of scope
+- Prohibited files/behavior/actions:
+
+## Preconditions
+- Required state, capabilities, dependencies and approvals:
+
+## Acceptance criteria
+- Given / When / Then or other observable assertions:
+
+## Invariants
+- Properties that must remain true:
+
+## Tool permissions
+- Read:
+- Write:
+- Execute:
+- Network/external services:
+
+## Verification
+- Repository commands to discover/run:
+- Expected evidence:
+- Checks not to claim unless executed:
+
+## Stop / escalate
+- Ambiguity:
+- Security/data risk:
+- Unexpected diff:
+- Failed acceptance:
+- Human approval required:
+
+## Handoff
+- Changed paths:
+- Commit/diff reference:
+- Commands/results:
+- Known limitations:
+- Next safe action:

@@ -1,27 +1,41 @@
 ---
 name: task-planning
-description: Decompose a defined software goal into a dependency-aware, risk-weighted, verifiable task graph with milestones, gates, owners, and rollback.
+description: Convert an approved outcome into bounded tasks, dependencies, acceptance criteria, risk-first slices and a verifiable task graph.
+license: MIT
 metadata:
   version: "1.0.0"
+  profile: core
   category: planning
+  risk: safe
 ---
 
 # Task Planning
 
-## Objective
-Turn a contract into a practical execution plan.
+## When to Use
+- Task too large for one reviewable increment.
+- Multiple modules/interfaces/agents/dependencies involved.
+- Order, risk or integration owner unclear.
+
+## When Not to Use
+- Trivial change that can be implemented and verified directly.
 
 ## Procedure
-1. Start from approved outcome, scope, contract, and criteria.
-2. Break work into tasks with one clear result and bounded surface.
-3. Record dependencies and critical path.
-4. Mark tasks sequential, parallel-safe, or exclusive; never parallelize writes to shared files/resources.
-5. Rank by risk and uncertainty, not effort alone.
-6. For each task define inputs, paths, output, tests/evidence, owner, dependencies, completion condition.
-7. Add gates for sensitive, destructive, migration, release, or production work.
-8. Define checkpoints, integration points, rollback/recovery.
-9. Include docs, accessibility, observability, operations.
-10. Maintain blocker/decision log; re-plan on new evidence.
+1. Read spec, contracts, ADRs, baseline and active task state.
+2. Define outcome and completion criteria.
+3. Identify work packages/dependencies and critical path.
+4. Build a task graph when sequencing/parallel work matters; map shared files and integration points.
+5. Slice by vertical capability where possible; freeze contracts before parallel producers/consumers.
+6. Prove risky unknown assumptions early.
+7. Each task needs intent, allowed scope, exclusions, preconditions, inputs/output, tests, dependencies, risk, owner, approvals and stop condition.
+8. Estimate ranges and uncertainty, not false precision.
+9. Keep mainline buildable and avoid unintegrated branches.
+10. Re-plan on new evidence while preserving completed evidence.
 
-## Guardrails
-Tasks must describe verifiable outcomes, not vague work. Avoid excessive splitting, optimistic hidden estimates, unsupported parallel completion, and bypassing blocked gates.
+## Agent Assignment
+One owner per task. Parallelize only independent tasks. Avoid shared-file edits. Delegates return baseline, changed paths, commands/results and limitations.
+
+## Outputs
+Plan, task list/graph, risk register, slice sequence, review gates and completion matrix.
+
+## Verification
+Every task has observable acceptance condition and evidence source.

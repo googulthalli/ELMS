@@ -1,38 +1,49 @@
-# Workflow Playbook v2.0.0
+# Universal Agentic Engineering Workflow Playbook v1.1.0
 
-## Start of every new environment
-agent-runtime-discovery → inspect repository instructions → repository-discovery as needed → update capability profile.
+## Start every new environment
+Read repository instructions → `agent-runtime-discovery` → `repository-discovery` as needed → update capability profile.
 
-## New feature
-agent-runtime-discovery → repository-discovery → specification-contracts → task-planning → model-tool-routing → tdd-implementation → incremental-implementation → verification-loop → independent code-review → change-request-workflow.
+## New product/major capability
+`product-discovery` → `repository-discovery` → `specification-contracts` → `domain-modeling` → `architecture-decisions` → `task-planning` → route → implementation → risk reviews → verification.
+
+## Feature
+`repository-discovery` → `specification-contracts` → `task-planning` → `model-tool-routing` → `tdd-implementation` → `incremental-implementation` → `verification-loop` → `code-review` → `change-request-workflow`.
 
 ## Bug fix
-agent-runtime-discovery → repository-discovery → debugging-root-cause → regression test → incremental-implementation → verification-loop → code-review.
+`repository-discovery` → `debugging-root-cause` → regression test → minimal implementation → `verification-loop` → `code-review`.
 
 ## Repository rescue
-agent-runtime-discovery → repository-discovery → risk register → architecture-decisions/specification-contracts → staged task-planning → gated implementation → verification-loop → independent review.
+`repository-discovery` → preserve baseline/work → inventory authority docs → risk register → research as needed → architecture/contracts → staged tasks → gated repair → verification → independent review.
 
-## Provider, model, IDE, or agent-runtime switch
-provider-switching-handoff → checkpoint repository state → switch environment → agent-runtime-discovery → validate actual branch/commit/worktree and capability differences → continue from the recorded next safe action.
+## Provider/model/IDE/harness switch
+`provider-switching-handoff` → safe checkpoint → switch environment → `agent-runtime-discovery` → verify branch/commit/worktree/tools → continue from next safe action.
+
+## External tool intake
+`external-tool-intake` → provenance/licence/permission review → sandbox test with synthetic data → owner approval → pin/install → verify/uninstall record.
 
 ## Architecture change
-repository-discovery → architecture-decisions → specification-contracts → migration/rollback plan → implementation → verification → security/reliability review.
+`repository-discovery` → `architecture-decisions` → contracts → migration/rollback → implementation slices → security/reliability review → verification.
+
+## Data migration
+`data-migration-safety` → rehearsal with sanitized copy → integrity/recovery proof → owner approval → controlled execution → reconciliation.
 
 ## Security response
-security-privacy-review → reproduce and scope → contain only with required authorization → mitigate → regression/security verification → incident documentation.
+`security-privacy-review` → scope → preserve evidence → authorized containment → remediation → security regression → independent review/release.
 
 ## Release
-verification-loop → security-privacy-review when material → change-request-workflow → explicit release authorization → post-release verification.
+`verification-loop` → security/dependency review as relevant → `release-operations` → human approval → approved deployment → post-release checks.
 
-## Multi-agent / multi-model work
-Assign roles by responsibility: coordinator, implementer, reviewer, verifier. Give each worker an explicit contract, owned files, inputs, output format, and verification criteria. Parallelize only independent tasks; one integrator owns shared files. A fresh model is useful for adversarial review but is not automatically independent if it shares the same assumptions or incomplete context.
+## Optimization
+Measure baseline → `constraint-optimization` if choices interact → minimum intervention → compare same workload → `simplify-change` review → verify no regression.
 
-## Operating rules
-- The repository is the continuity anchor; chat history is supplemental.
-- Never infer tool capability from model or provider name.
-- Do not hardcode provider-specific model IDs, API URLs, prices, quotas, or authentication steps in the core.
-- Keep provider and host adapters separate from reusable task skills.
-- Re-discover capabilities after changing model/provider, IDE, agent runtime, or execution environment.
-- Keep contracts, decisions, gate evidence, and session state in repository artifacts.
-- Do not claim unrun tests or unverified host compatibility.
-- Merging, deployment, production migration, and destructive operations require explicit authorization.
+## Incident
+`observability-incident-response` → owner/severity → impact → safe containment/recovery → data/service verification → postmortem.
+
+## Multi-agent / parallel
+Use `git-worktrees` only for independent tasks with one integration owner and exclusive path ownership. Delegates return base SHA, modified paths, commands, results and limits.
+
+## Review/evidence
+Implementer is not sole reviewer for consequential work. Fresh model review must challenge assumptions using contract/artifact/evidence. Tests/schemas/build/logs are evidence, not confident prose. Failed gates block dependent work. Human owner controls scope, data, spend, permissions, production and releases.
+
+## Closeout
+Update docs/state. Report changed paths, executed checks/results, unverified areas, risks, approvals, limits and next action.

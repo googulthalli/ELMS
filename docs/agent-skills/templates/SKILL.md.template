@@ -1,0 +1,28 @@
+---
+name: replace-with-kebab-case-name
+description: State what the skill does and exactly when it should be used.
+license: MIT
+metadata:
+  version: "0.1.0"
+  profile: "core | specialist"
+  category: "category"
+  risk: "safe | critical"
+---
+
+# Skill Name
+
+## When to Use
+
+## When Not to Use
+
+## Preconditions and Required Inputs
+
+## Procedure
+
+## Verification and Evidence
+
+## Outputs
+
+## Failure Handling and Escalation
+
+## Human Approval Boundaries

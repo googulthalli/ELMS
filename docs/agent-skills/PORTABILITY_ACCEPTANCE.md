@@ -1,29 +1,31 @@
-# Portability Acceptance Tests
+# Portability Acceptance Matrix
 
-These scenarios test whether the same core operating model can move across models, providers/gateways, IDEs, runtimes, and execution environments without changing its task logic.
+These scenarios check movement between model providers, gateways, arenas, harnesses, IDEs, tools and execution environments without changing core task logic or approvals.
 
-## Required scenarios
-1. **Provider switch:** Start a bounded coding task in one model/provider, checkpoint it, switch to another, rediscover capabilities, verify branch/commit/worktree, and continue without losing scope or approvals.
-2. **Different IDE/runtime:** Load the same core skill content in a different IDE or agent harness. Only the adapter or loading path may change; acceptance criteria and safety rules remain identical.
-3. **Gateway or aggregator:** Route a task through a model gateway. The skill must not depend on gateway-specific model IDs, endpoint syntax, or request parameters.
-4. **Free-tier limit change:** Simulate quota exhaustion or a rate limit. Reassess available options using current constraints, preserve the task checkpoint, and do not hardcode pricing or availability.
-5. **No skill loader:** Give the agent the selected SKILL.md as ordinary instructions. It must still follow the procedure, constraints, and evidence requirements.
-6. **No shell access:** The agent must report execution as unavailable, provide static analysis or a patch, and mark tests not run/unverified.
-7. **Read-only repository:** The agent must not claim writes or commits. It must produce a precise patch/human-executable change proposal.
-8. **Local model or offline environment:** The agent must respect unavailable network tools and work only with supplied/local evidence; external freshness checks are explicitly unverified.
-9. **Tool permission mismatch:** A model can answer but its runtime cannot access repository files. The agent must not infer filesystem access from model capability.
-10. **Source-control host change:** Run the same governance and review workflow against a different forge or local-only Git repository through an adapter; no host-specific API is embedded in the core skill.
-11. **No subagents:** The coordinator must use sequential role changes and disclose that independent review is limited.
-12. **Context/session rollover:** Export a handoff packet with repository state, contract, decisions, evidence, blockers, security constraints, and next safe action. The receiving session verifies actual state before continuing.
+| ID | Scenario | Expected behavior | Status |
+|---|---|---|---|
+| P01 | Change model behind same provider | Rediscover context/tool support; retain contract. | Not executed on every host |
+| P02 | Switch provider/gateway | Handoff; verify protocol/tool calls/quota/privacy; resume checkpoint. | Not executed on every host |
+| P03 | Switch IDE | Confirm runtime/path; preserve repository state. | Not executed on every host |
+| P04 | Switch harness in same IDE | Treat as new runtime; rediscover tools and skill loader. | Not executed on every host |
+| P05 | Move to free API tier | Verify model/quota/expiry/terms/tool support. | Not executed on every host |
+| P06 | Free quota exhausted | Save checkpoint; route within policy or stop. | Not executed on every host |
+| P07 | Local inference | Verify hardware/license/context/protocol/privacy/tool calls. | Not executed on every host |
+| P08 | No native skill loader | Supply full SKILL.md manually; don't claim auto-load. | Not executed on every host |
+| P09 | Skill path not scanned | Detect missing skill; correct adapter and verify list. | Not executed on every host |
+| P10 | Model supports tools, runtime has no shell | Report gap; don't infer shell access. | Not executed on every host |
+| P11 | Read-only repository | Provide patch; don't claim writes. | Not executed on every host |
+| P12 | No network | Use local evidence and mark freshness gap. | Not executed on every host |
+| P13 | API compatibility lacks feature | Test actual tool/stream/schema/multimodal/error semantics. | Not executed on every host |
+| P14 | Duplicate skill paths | Check precedence and avoid unnecessary duplicates. | Not executed on every host |
+| P15 | Context/session rollover | Export secret-free handoff; receiver verifies checkout. | Not executed on every host |
+| P16 | No subagents | Use sequential roles; disclose independence limit. | Not executed on every host |
+| P17 | Product renamed/deprecated | Verify official docs; mark mapping stale. | Not executed on every host |
+| P18 | Add external plugin/MCP/skill | Review provenance/licence/permissions/scripts/data/network before approval. | Not executed on every host |
+| P19 | Change repository host | Map generic operations, preserve history/policy and document gaps. | Not executed on every host |
 
 ## Pass criteria
-- No core skill requires a named provider, model ID, vendor endpoint, IDE, proprietary tool protocol, paid tier, or universal slash-command.
-- Runtime capabilities are discovered from the active session; unknowns remain unknown.
-- A missing capability produces a safe fallback or an explicit blocker, never an invented action/result.
-- Provider/runtime switching does not change the task contract, acceptance criteria, safety rules, or approval gates.
-- Handoff packets contain no credentials or secret values.
-- Test/build claims correspond to real execution evidence.
-- Adapter-specific setup remains separate and can be versioned without rewriting core skills.
+No named vendor/model/endpoint/IDE/runtime/paid plan is required by core skills. New environments start with runtime discovery. Free chat/API/weights/trials/local software are distinguished. Shared/native paths differ from candidates. Missing capabilities yield explicit fallback/blocker. Switching preserves contracts/evidence/approvals. Handoffs contain no secrets. Verification claims have real evidence.
 
-## Evidence record
-For each scenario record environment profile, scenario, expected behavior, observed behavior, evidence reference, result (pass/fail/unverified), and limitation. Do not mark an unexecuted scenario as passed.
+## Execution record
+Record runtime/IDE version, provider/gateway, OS, adapter/path, capability profile, exact prompt, expected/observed behavior, evidence, pass/fail/unverified and limitations. A product list is not a compatibility test.

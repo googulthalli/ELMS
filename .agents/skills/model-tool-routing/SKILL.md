@@ -1,39 +1,42 @@
 ---
 name: model-tool-routing
-description: Select and combine available models, agent roles, and tools using task requirements, verified capabilities, context needs, privacy constraints, reliability, latency, and budget rather than vendor preference.
+description: Select and combine available models, inference providers, gateways, agent roles and tools using task requirements, verified capabilities, privacy, quality, reliability, latency and budget rather than vendor preference.
+license: MIT
 metadata:
-  version: "2.0.0"
+  version: "1.1.0"
+  profile: core
   category: routing
+  risk: safe
 ---
 
 # Model and Tool Routing
 
-## Purpose
-Route each task to the least costly available combination that can perform it reliably. This skill is provider-neutral: choose by demonstrated capability, not brand.
+## When to Use
+- Choosing a model/provider/gateway, IDE agent, harness or tool.
+- Work under free-tier/quota, usage, latency, privacy or cost constraints.
+- An existing route fails or task shifts between providers.
 
-## Route on task requirements
-1. Classify the task: research, planning, code generation, debugging, repository edits, visual inspection, data analysis, review, verification, or deployment.
-2. Identify required capabilities: context capacity, code competence, tool calling, structured output, vision, web access, local execution, repository write access, and domain knowledge.
-3. Read the current capability profile. Do not assume a capability from a provider, model family, free/paid plan, or IDE.
-4. Identify eligible models/runtimes/tools exposed in this session. Record unknown capability claims as unverified.
-5. Filter candidates by hard constraints first: privacy/data policy, permissions, context size, tool compatibility, availability, budget/usage cap, and required output format.
-6. Compare remaining candidates using task-relevant evidence: observed success on similar work, test performance, reliability, latency, cost, and rate limits. Avoid unsupported global rankings.
-7. Choose the lowest-cost option that meets the task's quality and safety threshold. Escalate to a stronger or differently capable option only when evidence shows the current route is insufficient.
-8. Keep deterministic verification independent of model confidence: tests, builds, schema validation, diffs, and human review remain authoritative.
-9. Record material routing decisions and any failed capability assumptions in the task ledger.
+## When Not to Use
+- User mandates a specific route and the active environment has verified requirements.
 
-## Role separation
-Use roles as responsibilities, not product names: coordinator holds the contract and state; implementer makes the bounded change; reviewer independently searches for defects; verifier runs objective checks. One agent may perform multiple roles on tiny tasks. For high-risk tasks, separate implementation and review contexts where possible.
+## Procedure
+1. Classify task and required quality threshold.
+2. Identify needed capabilities: reasoning/coding, context, tool calls, structured output, vision/audio, web, local files, shell, repo writes, tests, delegation and persistence.
+3. Apply hard constraints: data/privacy, approved providers, license, permissions, compatibility, context, availability, quotas, budget and output format.
+4. Inspect live capability profile via agent-runtime-discovery; don't infer from brand/model/plan.
+5. Build eligible set from actually exposed hosted APIs, gateways, free routes or local inference.
+6. Compare task-specific evidence: observed success, test results, tool-call reliability, latency, cost and rate limits. Avoid unsupported global ranking.
+7. Choose least-cost route meeting safety/quality threshold. Escalate only when evidence requires.
+8. Test exact API dialect and features needed: request/response, tool calls, streaming, structured schema, vision/audio, context, cancellation, errors and rate limits.
+9. Separate model/provider from harness: inference does not imply filesystem, shell or repository tools.
+10. Keep tests/builds/review independent of model confidence.
+11. Record route, reason, rejected alternatives, limits, adapter assumptions and fallback.
 
-## Tool routing
-Select tools by required operation and permission: inspect before write; local deterministic checks before expensive remote calls; repository-native tools for repository operations when available; approved connectors for external services; least-privilege interfaces for secrets and deployments. Do not assume a particular tool protocol or connector exists. Discover it first.
+## Free/Local Routes
+Free chat, free API quota, open weights, trial credits and free local software are distinct. Quotas/models/regions may change. Check billing activation and commercial terms. Local inference has hardware, power, storage and maintenance costs. Never send private code/personal data externally without permission.
 
-## Provider and cost neutrality
-- The operating model must work with hosted APIs, model gateways, free tiers, local inference, and mixed-provider setups.
-- Free-tier availability, quotas, model catalogues, rate limits, and pricing can change. Read current exposed limits instead of hardcoding them.
-- Never hardcode model IDs, endpoint URLs, pricing, or provider-specific request parameters in core skills.
-- Keep credentials in the user's approved secret manager or runtime configuration. Never copy them into prompts, repository files, logs, or handoff packets.
-- Do not route private source code or personal data to an external provider unless the user's policy permits it.
+## Outputs
+Capability matrix, eligible routes, selected route and rationale, limits, harness fit, fallback and verification strategy.
 
-## Stop conditions
-Stop and report a capability gap when no available route satisfies required constraints. Do not silently degrade quality, claim a tool ran when it did not, or bypass privacy and authorization boundaries.
+## Stop Conditions
+Stop if no route meets privacy, permissions, quality, compatibility and budget. Do not silently lower criteria or bypass policy.

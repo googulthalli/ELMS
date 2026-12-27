@@ -1,26 +1,37 @@
 ---
 name: environment-setup
-description: Establish a reproducible, least-privilege development environment from repository-supported instructions and verify toolchain and dependency health.
+description: Discover and reproduce the repository development, test and build environment using its actual manifests, lockfiles and documented commands.
+license: MIT
 metadata:
   version: "1.0.0"
-  category: environment
+  profile: core
+  category: engineering
+  risk: safe
 ---
 
 # Environment Setup
 
-## Objective
-Set up development safely and reproducibly.
+## When to Use
+- First time in a repository/worktree/container; toolchain unknown; local/CI differences occur.
+
+## When Not to Use
+- Environment verified for the exact checkout and unchanged.
 
 ## Procedure
-1. Read setup docs and authoritative manifests/lockfiles.
-2. Identify required tool versions from explicit evidence.
-3. Check installed versions/platform compatibility.
-4. Use documented package manager and frozen install mode when supported.
-5. Do not replace lockfiles or upgrade dependencies just for convenience.
-6. Use environment templates; provision secrets only through approved mechanisms.
-7. Configure services, databases, emulators, containers safely.
-8. Run smoke test and baseline build/tests.
-9. Record versions, commands, caveats.
+1. Read repository instructions, manifests, lockfiles, runtime declarations, scripts, CI and containers.
+2. Discover intended package manager/setup commands from repository evidence; never assume a language or command.
+3. Check runtime/compiler versions and platform prerequisites.
+4. Respect lockfiles; avoid undocumented global/floating installs.
+5. Inspect setup scripts/hooks/remote installers before execution.
+6. Use isolation; keep production credentials and personal home secrets out of test environments.
+7. Run smallest safe smoke check, then repository-defined checks.
+8. Record OS/architecture, tools, commands, exit codes and caveats.
 
-## Guardrails
-Never echo secrets, blindly run untrusted scripts, use admin/global installs unnecessarily, point local development at production by default, or commit local .env/credentials.
+## Verification
+Distinguish installed, configured, tested and detected. Version check alone does not prove build success. Confirm tests do not target production/shared data.
+
+## Outputs
+Environment readiness and reproducible setup recipe.
+
+## Stop Conditions
+Stop on untrusted privileged scripts, secret exposure, global changes, production data or unknown licence/security terms.

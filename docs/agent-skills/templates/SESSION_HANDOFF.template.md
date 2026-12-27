@@ -1,27 +1,20 @@
 # Session Handoff Packet
 
 ## Identity
-- Project/repository: [owner/name or local path]
-- Task: [short stable identifier and objective]
-- Owner: [person/team]
-- Status: [not started / in progress / blocked / ready for review / complete]
-- Priority: [value]
-- Last updated: [timestamp with timezone]
+- Project/repository:
+- Task identifier/objective:
+- Owner/status/priority:
+- Updated timestamp/timezone:
 
 ## Repository state
-- Branch:
-- Base/current commit:
+- Working directory/repository identity:
+- Branch/ref and base/current commit:
 - Worktree status:
-- Staged paths:
-- Modified paths:
-- Untracked paths:
-- Committed changes:
-- Proposed but unapplied changes:
+- Staged, modified, untracked, generated, committed and proposed paths:
 
 ## Task contract
 - Outcome:
-- In scope:
-- Out of scope:
+- In scope / out of scope:
 - Acceptance criteria:
 - Invariants and constraints:
 
@@ -29,11 +22,11 @@
 | Decision | Rationale/evidence | Status |
 |---|---|---|
 
-## Work completed
-- [Completed action, relevant path, and evidence]
+## Completed work
+- Action, path and evidence:
 
 ## Verification ledger
-| Criterion/check | Exact command or method | Result | Evidence/reference | Limitations |
+| Criterion/check | Exact command or method | Result | Evidence | Limitations |
 |---|---|---|---|---|
 
 ## Blockers and uncertainty
@@ -43,22 +36,20 @@
 - External dependencies:
 
 ## Runtime capability profile
-- Link to current capability profile:
-- Model/runtime layers: [describe only what is known]
-- Required capabilities:
-- Missing/restricted capabilities:
+- Capability profile reference:
+- Model/provider/gateway/runtime/interface (known facts only):
+- Required and missing capabilities:
 
 ## Security and data constraints
 - Sensitive data rules:
-- Secret handling: [never include secret values]
-- External service/provider restrictions:
+- Secret handling (never include values):
+- External provider restrictions:
 - Approval gates:
 
 ## Next safe action
-[One precise next action, prerequisites, and expected evidence.]
+One precise action, prerequisites and expected evidence.
 
 ## Do not do
-[Actions prohibited until owner approval or a named gate passes.]
+Actions prohibited until approval or gate completion.
 
-## Handoff acceptance
-The receiving agent must rediscover the runtime, verify repository state against this packet, acknowledge the contract and stop conditions, and then continue. This packet contains no credentials and does not replace repository verification.
+The receiving agent must rediscover the runtime, verify repository state, acknowledge the contract and stop conditions, then continue. This packet contains no credentials.

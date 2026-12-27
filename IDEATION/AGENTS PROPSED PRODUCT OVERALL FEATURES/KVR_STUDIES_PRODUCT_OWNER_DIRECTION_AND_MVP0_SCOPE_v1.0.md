@@ -3,6 +3,8 @@
 **Document:** Product-owner direction and immediate release boundary  
 **Version:** 1.0  
 **Date captured:** 27 December 2026  
+**Revision:** 1.1 — question import, sanitisation and manual correction requirements added  
+**Last revised:** 28 December 2026  
 **Status:** Owner direction captured; proposed MVP 0 baseline pending explicit scope freeze  
 **Customer-facing brand:** KVR Studies  
 **Repository / engineering codename:** ELMS (retain until the owner separately approves a repository rename)  

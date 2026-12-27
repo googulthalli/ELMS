@@ -11,6 +11,7 @@
 
 ## Revision history
 
+| 1.2 | 2026-12-28 | Linked the T5 licence register and clarified it is not a lockfile or approval to install or execute dependencies. |
 | Revision | Date | Summary |
 |---|---|---|
 | 1.0 | 2026-12-28 | Established the staged open-source rendering strategy, offline/batch workflow and OCI Always Free assessment. |

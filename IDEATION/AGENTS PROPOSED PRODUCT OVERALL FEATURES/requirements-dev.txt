@@ -1,0 +1,15 @@
+# KVR development-tooling requirements — DRAFT, NOT APPROVED, NOT INSTALLED
+# Dev-only candidate tools; no learner-runtime impact.
+# Exact versions/licences, platform compatibility and owner approval are still pending.
+# No package install or test execution is authorized by this file.
+pytest
+jsonschema
+ruff
+pre-commit
+#
+# Future candidates (NOT selected / not listed as dependencies here):
+# coverage, hypothesis, mypy/pyright, HTTPX, Schemathesis, Vitest,
+# React Testing Library, Playwright, axe-core, Lighthouse, Espresso,
+# Compose UI testing, Semgrep, Bandit, dependency/SCA scanners, Gitleaks,
+# OWASP ZAP, k6 and Locust.
+# Select only after issue #5 identifies the actual application repository/runtime.

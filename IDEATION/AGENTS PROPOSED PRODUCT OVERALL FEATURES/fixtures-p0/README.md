@@ -96,3 +96,4 @@ No executable command is prescribed yet because the repository's actual implemen
 | 1.0 | 2026-12-28 | Created Phase A fixture inventory, synthetic input descriptions, expected-output checklist and source-only smoke-test plan. No rendering or tests executed. |
 | 1.1 | 2026-12-28 | Added six deterministic, fixture-local JSON inputs and a manifest with expected-output assertions, negative cases and explicit NOT RUN status; no renderer or smoke execution performed. |
 | 1.2 | 2026-12-28 | Corrected a Biology negative-case mutation to match primitive IDs and made Geography choropleth class boundaries contiguous and unambiguous. No rendering or tests executed. |
+| 1.3 | 2026-12-28 | Corrected fixture-to-contract and manifest-to-contract relative paths from fixtures-p0/ so every trace reference resolves to its parent-directory source document. No validation or rendering suite executed. |

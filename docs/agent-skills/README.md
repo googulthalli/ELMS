@@ -1,32 +1,37 @@
-# Universal Agentic Software Delivery Skills
+# Universal Agentic Software Delivery Operating Model
 
-Version 1.0.0 · Core profile · Installed 2026-12-27
+Version 2.0.0 · Provider-neutral core · 2026-12-27
 
-This directory documents the portable core skills installed in `.agents/skills/`. The skills use the Agent Skills convention: one directory per skill with a `SKILL.md` containing YAML frontmatter and task instructions.
+This is a capability-first operating model for engineering work across interchangeable models, inference providers/gateways, IDEs, agent runtimes, execution environments, tool integrations, and repository hosts. Core skills do not depend on a named AI vendor, a paid subscription, a particular editor, or one tool protocol.
 
-## Core profile
-
-1. `agentic-engineering-orchestrator` — end-to-end work routing and governance.
-2. `repository-discovery` — evidence-backed repository reconnaissance.
-3. `specification-contracts` — precise requirements and acceptance criteria.
-4. `architecture-decisions` — architecture tradeoffs and ADRs.
-5. `task-planning` — dependency-aware task graphs and gates.
-6. `environment-setup` — reproducible development setup.
-7. `tdd-implementation` — test-first implementation.
-8. `incremental-implementation` — narrow, reviewable changes.
-9. `debugging-root-cause` — causal defect diagnosis.
-10. `verification-loop` — acceptance evidence and checks.
-11. `code-review` — adversarial change review.
-12. `security-privacy-review` — threat and privacy assessment.
-13. `github-governance` — repository policy and least privilege.
-14. `github-pr-workflow` — safe pull request lifecycle.
-15. `skillops` — skill authoring, installation, and evaluation.
+## Core skill inventory
+1. agentic-engineering-orchestrator — end-to-end coordination and governance.
+2. agent-runtime-discovery — identify current runtime and verified capabilities.
+3. model-tool-routing — choose models/tools by task fit, quality, privacy, and budget.
+4. provider-switching-handoff — preserve continuity across providers, IDEs, sessions, and environments.
+5. repository-discovery — evidence-based repository reconnaissance.
+6. specification-contracts — requirements and acceptance contracts.
+7. architecture-decisions — architecture tradeoffs and records.
+8. task-planning — dependency-aware plans and gates.
+9. environment-setup — reproducible toolchain setup.
+10. tdd-implementation — test-first behavior development.
+11. incremental-implementation — narrow and reviewable changes.
+12. debugging-root-cause — causal defect diagnosis.
+13. verification-loop — objective verification evidence.
+14. code-review — adversarial change review.
+15. security-privacy-review — threat and privacy assessment.
+16. source-control-governance — host-neutral source-control governance.
+17. change-request-workflow — generic review and integration workflow.
+18. skillops — skill authoring, installation, validation, and evaluation.
 
 ## Start here
-Use `agentic-engineering-orchestrator` for substantial work. For an unknown repository, use `repository-discovery` first. Explicitly invoke a specialist when its domain is central to the task.
+Use agent-runtime-discovery at the beginning of a new environment or after switching tools/providers. For substantial engineering tasks, then use agentic-engineering-orchestrator.
 
-## Host notes
-The portable location used in this repository is `.agents/skills/`. Host discovery and invocation vary by agent product and version. Consult `HOST_COMPATIBILITY.md`; verify the host recognizes skills rather than assuming a folder path guarantees support.
+## Layer separation
+Model ≠ inference provider/gateway ≠ agent runtime/harness ≠ IDE/interface ≠ execution environment ≠ tools/connectors. Each layer is replaceable and must be discovered independently.
+
+## Compatibility
+The directory format is a distribution convention, not a guarantee of host support. The current runtime must discover or be given the skill content. See HOST_COMPATIBILITY.md for optional environment-specific adapter notes. The core instructions remain independent of those adapters.
 
 ## Safety
-Project-specific instructions take precedence. Preserve existing work, protect secrets, use least privilege, and require authorization for merges, deployments, production migrations, and other irreversible operations.
+Project instructions take precedence. Preserve user changes; use least privilege; protect secrets; require explicit authorization for irreversible operations; record evidence honestly.

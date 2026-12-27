@@ -1,7 +1,7 @@
 # KVR Studies (ELMS Project) — Product Overall Features: Research-Backed Product Proposal
 
 **Document:** Proposed product-level feature baseline  
-**Revision:** 1.1 — owner annotations integrated; internal priority and authority corrections  
+**Revision:** 1.2 — subject-wise packages confirmed as standalone saleable products  
 **Version:** 1.0  
 **Research snapshot:** 27 December 2026  
 **Requirement revision:** 27 December 2026  
@@ -294,7 +294,8 @@ Priorities are relative to the first production-ready release, not promises that
 ### 4.8 Product catalogue, pricing, payments and entitlements
 
 **P0**
-- Sellable products: single mock test, test series, PDF/eBook, free product and basic flat bundle.
+- Sellable products: single mock test, test series, PDF/eBook, free product, and **standalone subject-wise packages**. Each subject package is its own catalogue product and can be discovered, priced, purchased, entitled, renewed/expired and reported independently; it is not available only as a component of a Mega Bundle.
+- A simple flat multi-subject Mega Bundle may be offered as an additional discounted product when ready. It combines selected independently sellable subject packages in one non-nested offer; buying the Mega Bundle is optional and does not remove or hide the individual subject purchase options.
 - One-time purchase and free enrolment.
 - Product preview and locked-content description.
 - Pricing plan lifecycle: Draft → Publish → Lock; clone to change a published price.
@@ -312,7 +313,8 @@ Priorities are relative to the first production-ready release, not promises that
 
 **P1**
 - Autopay subscriptions after payment-gateway mandates, retries, cancellation, grace periods and reconciliation are proven.
-- Subject-wise flat packs and flat multi-product/series bundles, with explicit contents, price, discount, eligibility, sale window, refund policy and entitlement grant. Treat bundle composition and price as an order-time snapshot.
+- Each subject-wise package is independently purchasable as a first-class product with its own included tests/materials, price, validity, eligibility, refund terms and entitlement grant. A learner may buy only the subject needed.
+- An optional flat multi-subject Mega Bundle can group selected subject packages at a combined discounted price. It is a separate product offer, not the only way to obtain the subject content. Keep it one level deep; show included subjects and the compared individual/package prices accurately. Treat bundle composition and price as an order-time snapshot.
 - Approved coupons and referral codes with scope, usage limits, attribution rules and a redemption ledger.
 - Basic affiliate/referral programme after direct sales, refund handling and margin reporting are stable: application/approval, unique link/code, referral attribution, eligible-net-sales commission, refund/chargeback reversal, hold/approval, payout ledger and a least-privilege affiliate dashboard.
 - Honest product recommendations, cross-sells and post-purchase upsells with clear terms and an explicit learner purchase action. No preselected add-ons, deceptive scarcity, hidden recurring charges or misleading discount reference prices.
@@ -493,7 +495,7 @@ The first release must be coherent end-to-end. It should include:
 ### P1 — Competitive expansion after reliable launch
 - DOCX/AI-assisted import (human approval required).
 - Richer exam types and multi-language review controls.
-- Subject-wise flat packs and flat multi-product bundles with order-time composition snapshots.
+- Independently sellable subject-wise packages, plus an optional flat multi-subject Mega Bundle that combines selected packages at a disclosed discount. Individual subject packages remain purchasable outside the Mega Bundle.
 - Commerce toolkit: honest upsell/cross-sell recommendations, campaign coupons, consent-governed in-app promotion and channel-aware campaign reporting.
 - Affiliate programme: application/approval, unique code/link, transparent commission policy, refund-aware ledger, own-account dashboard and owner/manager reporting.
 - Subscription/autopay only after mandates, retries, cancellation and reconciliation are proven.
@@ -533,7 +535,7 @@ The following corrections are incorporated in this research proposal. They must 
 | D-15 | Role labels do not define delegation boundaries. | Owner-created sub-admins use deny-by-default named roles and scoped permissions; every role grant/revocation and privileged action is audited. Affiliates remain external, isolated referral accounts—not staff sub-admins. |
 | D-16 | Content creation time, release time, test window and learner entitlement can be conflated. | Use separate draft/review/publish workflow, scheduled release time, test start/close window, and entitlement validity. The server decides availability. A later schedule edit cannot mutate historical attempts. |
 | D-17 | Test-taking limits can be unclear or bypassed if enforced only in the UI. | Declare attempt count, eligibility, cooldown, start/close, retake, result release and quota semantics before sale; enforce atomically on the server and test retry/concurrency cases. |
-| D-18 | Subject bundles and a future Mega Bundle can mutate already purchased contents or access. | Begin with flat subject packs/bundles in P1; snapshot price/composition at order time; preserve grant provenance and explicit per-child validity. Nested bundles remain P2. |
+| D-18 | Subject packages and a multi-subject Mega Bundle could be treated as inseparable or mutate purchased contents/access. | Make each subject package an independently sellable P0 product. The optional flat Mega Bundle is an additional one-level discounted offer; snapshot price/composition at order time and preserve grant provenance and explicit per-child validity. Nested bundles remain P2. |
 | D-19 | Upsell, learner contact capture and in-app marketing may become deceptive or privacy-invasive. | Use clear optional offers and affirmative purchase action; collect minimum contact data for stated purposes; separate channel-specific marketing preferences, opt-out, frequency controls and audit. Check Play policy for Android placements. |
 | D-20 | Affiliate incentives and cross-affiliate dashboards can expose personal/commercial data or reward spam. | Approval-based programme, own-account visibility, refund-aware verified commission, limited anonymised benchmarks, quality/compliance eligibility and manager/owner reporting. |
 | D-13 | Daily free-test “one per day” lacks timezone/reset semantics. | Store academy timezone; enforce server-side atomic quota using a declared calendar-day boundary. |
@@ -552,6 +554,8 @@ Keep the existing entity inventory but ensure the canonical schema includes at l
 | Content | Subject, Topic, Exam, SyllabusVersion, Question, QuestionVersion, QuestionTranslation, QuestionAsset, QuestionReview |
 | Assessment | ExamTemplate, TestBlueprint, Test, TestVersion, Section, TestQuestion, Attempt, AttemptAnswer, AttemptEvent, Evaluation, ResultSnapshot |
 | Commerce | Product, ProductVariant/Plan, Price, Bundle, BundleCompositionSnapshot, Coupon, CouponRule, CouponRedemption, Offer/Recommendation, Order, OrderLineSnapshot, Payment, Refund, PaymentEvent |
+
+**Product/package invariant:** a subject package is independently purchasable as a Product even when it is also a component of a flat Mega Bundle. Each order records the exact product/package version, price and included-content snapshot. A direct subject purchase and a Mega Bundle grant remain separate grant sources; expiry/revocation of one does not silently erase the other.
 | Content release | ContentReleaseSchedule, ReleaseGroup, AvailabilityWindow, ReleaseEvent |
 | Attempt policy | AttemptPolicy, AttemptQuota/Counter, Cooldown, AttemptEligibilityDecision |
 | Identity/governance | StaffInvitation, RoleTemplate, Permission, RoleAssignment, ResourceScope, AffiliateAccount, AffiliateApplication, ReferralCode/Link |

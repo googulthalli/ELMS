@@ -197,7 +197,7 @@ python3 -c "import json; json.load(open(...))"    # 7 P0 fixture JSON files: all
 **PR #7 working branch:** `arena/round8-date-provenance-2026-12-27`  
 **PR #7 base branch:** `research/learnyst-competitor-product-features-2026-12-27`  
 **PR #7 base SHA:** `0dbba5eeb1cf17bda5a773d70a1a245a24192e29`  
-**PR #7 head at addendum authoring:** to be refreshed after final commit.
+**PR #7 head at this verification checkpoint:** `67af3c3456b9fbdbd1497cd1b589287c08317aef` (27 commits ahead / 0 behind base; exact PR file list is authoritative).
 
 The original Round-7 report's finding that unsupported `2026-12-28` dates were not limited to the T5 register and ADR is correct. A follow-up scan of the PR #7 tree found unsupported date assertions in the other product/specification documents, `requirements-p0.txt`, the fixture README/manifest, and six fixture JSON `createdDate` fields.
 

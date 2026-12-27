@@ -1,7 +1,7 @@
 # ADR-0001 — Preserve the research branch and owner-review boundary
 
 **Status:** Proposed — owner review required  
-**Date:** 2026-12-28  
+**Date:** 2026-12-28 · Snapshot updated after live re-audit  
 **Decision owner:** KVR Studies product owner  
 **Repository:** googulthalli/ELMS
 
@@ -10,11 +10,11 @@
 ELMS has two relevant refs with different content:
 
 - main is at 7bc6daeea484d91a2ad0d8eb0d171aac1a7f08af.
-- research/learnyst-competitor-product-features-2026-12-27 is at 148cc4b74a0d4254a48bcb5e4bd2ae9228a386db.
+- research/learnyst-competitor-product-features-2026-12-27 is at 24ce7980389c80b691216cde2c1f2c2b57ac885b (live PR #1 head on the current audit).
 
-A live compare on 2026-12-28 reports the research branch **65 commits ahead and 0 behind** main. The merge base is the main tip. The main tree still contains a zero-byte IDEATION/AGENTS PROPSED PRODUCT OVERALL FEATURES/TEMP file and the misspelled directory. The research branch removes the stale TEMP paths and contains the corrected KVR product/contract corpus, T5 register, six P0 fixtures, manifest and README. The live compare enumerates 23 changed paths in the PR; the compare API reports 22 changed-file entries because rename/path handling differs from the PR changed-file view.
+A live compare on 2026-12-28 reports the research branch **66 commits ahead and 0 behind** main. The merge base is the main tip. The main tree still contains a zero-byte IDEATION/AGENTS PROPSED PRODUCT OVERALL FEATURES/TEMP file and the misspelled directory. The research branch removes the stale TEMP paths and contains the corrected KVR product/contract corpus, T5 register, six P0 fixtures, manifest and README. The live compare enumerates 23 changed paths in the PR; the compare API reports 22 changed-file entries because rename/path handling differs from the PR changed-file view.
 
-PR #1 was read-only inspected on 2026-12-28: OPEN, DRAFT, UNMERGED; base main; head the research branch at 148cc4b7; detailed PR data reports mergeable=true. The live PR currently contains 65 commits and 23 changed files. No PR state or branch ref was modified by this ADR work.
+PR #1 was read-only inspected on 2026-12-28: OPEN, DRAFT, UNMERGED; base main; head the research branch at 24ce7980; detailed PR data reports mergeable=true. The live PR currently contains 66 commits and 23 changed files. No PR state or branch ref was modified by this ADR work.
 
 The prior round-4 note reported GitHub App 403 errors. Those are not reproducible in this session: repository, issue and PR reads work, and comments were successfully posted to the existing issues. The earlier 403 disposition is stale for this session.
 
@@ -52,8 +52,9 @@ The full 26-domain requirements synthesis is available as a local owner-review d
 
 ## Evidence and references
 
-- Main → research branch compare (2026-12-28): 65 ahead / 0 behind; merge base 7bc6daee; research head 148cc4b74a0d4254a48bcb5e4bd2ae9228a386db.
-- Branch tip verification: live PR #1 reports head 148cc4b74a0d4254a48bcb5e4bd2ae9228a386db; main → research compare reports 65 ahead / 0 behind.
+- Main → research branch compare (live re-audit 2026-12-28): 66 ahead / 0 behind; merge base 7bc6daee; research head 24ce7980389c80b691216cde2c1f2c2b57ac885b.
+- Branch tip verification: live PR #1 reports head 24ce7980389c80b691216cde2c1f2c2b57ac885b; main → research compare reports 66 ahead / 0 behind.
+- No push-triggered workflow runs or commit status checks were returned for this head in the current read; this is NOT evidence that CI passes or that no other checks exist.
 - Main TEMP file: IDEATION/AGENTS PROPSED PRODUCT OVERALL FEATURES/TEMP (zero-byte file).
 - PR #1: https://github.com/googulthalli/ELMS/pull/1
 - Issues: https://github.com/googulthalli/ELMS/issues/3 · https://github.com/googulthalli/ELMS/issues/4 · https://github.com/googulthalli/ELMS/issues/5

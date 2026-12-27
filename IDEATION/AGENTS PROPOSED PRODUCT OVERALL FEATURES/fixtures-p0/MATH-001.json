@@ -6,9 +6,9 @@
   "subject": "Mathematics",
   "visualType": "math-block",
   "contractTraceability": [
-    "KVR_MATH_EQUATION_CONTENT_CONTRACT_v1.0.md#4",
-    "KVR_MATH_EQUATION_CONTENT_CONTRACT_v1.0.md#5",
-    "KVR_MATH_EQUATION_CONTENT_CONTRACT_v1.0.md#8"
+    "../KVR_MATH_EQUATION_CONTENT_CONTRACT_v1.0.md#4",
+    "../KVR_MATH_EQUATION_CONTENT_CONTRACT_v1.0.md#5",
+    "../KVR_MATH_EQUATION_CONTENT_CONTRACT_v1.0.md#8"
   ],
   "provenance": {
     "kind": "synthetic",

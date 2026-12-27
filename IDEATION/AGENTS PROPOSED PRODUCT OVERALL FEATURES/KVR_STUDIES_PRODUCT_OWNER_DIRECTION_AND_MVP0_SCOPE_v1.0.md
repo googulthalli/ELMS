@@ -4,7 +4,7 @@
 **Version:** 1.0  
 **Date captured:** 27 December 2026  
 **Revision:** 1.4 — subject-wise visual coverage and staged specialist Python renderers added  
-**Last revised:** 28 December 2026  
+**Last revised:** date unverified  
 **Status:** Owner direction captured; proposed MVP 0 baseline pending explicit scope freeze  
 **Customer-facing brand:** KVR Studies  
 **Repository / engineering codename:** ELMS (retain until the owner separately approves a repository rename)  
@@ -18,10 +18,10 @@
 | Revision | Date | Summary |
 |---|---|---|
 | 1.0 | 2026-12-27 | Captured the owner-directed single-academy model and initial first-revenue MVP 0 boundary. |
-| 1.1 | 2026-12-28 | Added controlled question import, validation, sanitisation and manual correction/editor requirements. |
-| 1.2 | 2026-12-28 | Added external-LLM mathematical authoring and equation-rendering requirements. |
-| 1.3 | 2026-12-28 | Added semantic KVR visual markup, typed diagrams and the near-zero-budget rendering workflow. |
-| 1.4 | 2026-12-28 | Added subject-wise visual coverage and staged specialist Python renderers. |
+| 1.1 | date unverified | Added controlled question import, validation, sanitisation and manual correction/editor requirements. |
+| 1.2 | date unverified | Added external-LLM mathematical authoring and equation-rendering requirements. |
+| 1.3 | date unverified | Added semantic KVR visual markup, typed diagrams and the near-zero-budget rendering workflow. |
+| 1.4 | date unverified | Added subject-wise visual coverage and staged specialist Python renderers. |
 
 ## 1. Executive decision
 

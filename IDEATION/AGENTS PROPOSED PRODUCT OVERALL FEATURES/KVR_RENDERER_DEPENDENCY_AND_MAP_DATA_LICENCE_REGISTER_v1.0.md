@@ -2,7 +2,7 @@
 
 **Document:** Renderer, dependency, font, dataset and map-service register  
 **Version:** 1.0  
-**Revision:** 1.1 — added P0 exact-release, integrity, licence, direct-dependency and font evidence; no dependency approved  
+**Revision:** 1.5 — added WP-R1 exact npm registry evidence, NumPy Python-support boundary and Valkey licence lead; no dependency approved  
 **Date:** 28 December 2026  
 **Status:** Draft register — no dependency, asset, service or distribution choice is approved by this document.  
 **Parent tracking:** [ELMS issue #3 — T5](https://github.com/googulthalli/ELMS/issues/3)  
@@ -202,6 +202,7 @@ A source URL alone is not sufficient evidence that an exact release has been aud
 | 1.2 | 2026-12-28 | Linked the application-repository/runtime blocker (Issue #5) into the repository-boundary evidence and owner-decision register. |
 | 1.3 | 2026-12-28 | Re-verified the exact KaTeX v0.19.4 source tag/package/changelog; recorded Commander 15 Node/ESM compatibility and the remaining npm tarball-integrity/font-licence gaps; recorded current Node LTS/EOL posture. No dependency approved or installed. |
 | 1.4 | 2026-12-28 | Added WP-H3 public-registry evidence for Matplotlib/PyPI direct dependencies, PostgreSQL 16/19 lifecycle and Redis licensing distinctions; recorded npm registry/font/Valkey gaps explicitly. No dependency selected, installed or executed. |
+| 1.5 | 2026-12-28 | Fixed stale header revision; recorded auditor-supplied exact KaTeX 0.19.4 and Commander 15.0.0 npm fields with source URLs/provenance caveat; added NumPy 2.5.0/2.4.0 Python-support boundary and Valkey unstable-branch COPYING evidence with exact-tag caveat. No dependency selected, installed or executed. |
 
 ## 10. Primary source pointers from the KVR contracts
 
@@ -257,27 +258,35 @@ The official Node.js release table accessed on 2026-12-28 marks Node 26 as Activ
 
 **Evidence window:** 2026-12-28 · public web and package-index pages read during the builder session. This section records what those pages exposed, not a dependency resolution. No package was downloaded, installed, imported or executed. No renderer, build or test was run.
 
-### 12.1 KaTeX npm registry — blocked
+### 12.1 KaTeX npm registry — exact-release fields (auditor-supplied primary evidence)
 
-| Field requested | Source | Observation | Disposition |
-|---|---|---|---|
-| Exact v0.19.4 registry metadata | https://registry.npmjs.org/katex/0.19.4 | Registry JSON endpoint was inaccessible to the web reader in this session. | NOT VERIFIED in this round; no `dist.integrity` or `dist.tarball` value copied or inferred. |
-| Public npm package page | https://www.npmjs.com/package/katex | Search result displayed package version 0.19.4 and MIT licence, and showed CDN SRI examples. | Package-page result only; CDN SRI values are not npm tarball integrity and are not substituted for `dist.integrity`. |
-| KaTeX v0.19.4 fonts directory | https://github.com/KaTeX/KaTeX/tree/v0.19.4/fonts | Directory page was not retrievable through the browser reader in this round. Earlier repository audit recorded 60 TTF/WOFF/WOFF2 font files. | Filename inventory not independently re-fetched in this round. |
-| KaTeX tag licence | https://github.com/KaTeX/KaTeX/blob/v0.19.4/LICENSE | Direct browser retrieval unavailable in this round. The previous GitHub source audit recorded the root MIT licence blob. | Prior source evidence retained; no new evidence that font files inherit MIT. |
+**Evidence provenance:** a separate auditor session fetched the exact npm registry JSON endpoint on 2026-12-28. The current builder session attempted the external endpoint, but the connected GitHub fetch action rejected non-GitHub hosts. These values are therefore **auditor-supplied and not independently re-fetched in this builder session**. The canonical source URL and observation date are retained for reproducibility.
 
-**Disposition:** npm `dist.integrity`, exact `dist.tarball` and independent font-level provenance/licence remain OPEN. The root project licence is not treated as proof of each font's redistribution, embedding or subsetting terms.
+| Field | Exact endpoint / value | Disposition |
+|---|---|---|
+| Registry source | [https://registry.npmjs.org/katex/0.19.4](https://registry.npmjs.org/katex/0.19.4) | Exact version endpoint; auditor-fetched 2026-12-28 |
+| Version / licence | `0.19.4` / MIT | Auditor-supplied registry metadata |
+| `dist.integrity` | `sha512-A6BFAST8DIJsneMOcyX59AYfUi7CMul1Mr37YVBLGtXNaSvhY0LBLZPffzlrLtWz2eAtV2DYrR6RkK1rvq2aXw==` | Auditor-supplied; reconcile against any future resolver lock |
+| `dist.tarball` | [https://registry.npmjs.org/katex/-/katex-0.19.4.tgz](https://registry.npmjs.org/katex/-/katex-0.19.4.tgz) | Auditor-supplied URL; no tarball downloaded or inspected |
+| `dependencies` | `commander ^15.0.0` | Auditor-supplied registry metadata; matches package relationship |
+| Bundled fonts | Earlier source-tree audit identified 60 TTF/WOFF/WOFF2 files | **Still BLOCKED:** package-level MIT metadata does not establish per-font provenance/licence, embedding or redistribution obligations |
 
-### 12.2 Commander package metadata
+**Disposition:** exact registry fields are recorded from the auditor observation; this does not approve KaTeX, establish a KVR lock, close font obligations or authorize download/installation.
 
-| Field | Source | Observation | Disposition |
-|---|---|---|---|
-| KaTeX declared dependency range | KaTeX v0.19.4 package metadata, already read from source tag | `commander ^15.0.0` | PASS for the range declared by KaTeX source. |
-| Current npm page | https://www.npmjs.com/package/commander | Current search result displayed Commander 15.1.0, MIT, and minimum Node 22.12.0. | This is current package-page metadata, not proof of the exact 15.0.0 registry tarball. |
-| Exact Commander 15.0.0 npm registry fields | https://registry.npmjs.org/commander | Registry JSON endpoint inaccessible in this session. | Exact `engines`, `dist.integrity`, `dist.tarball` NOT VERIFIED in this round. |
-| Existing exact source lock | KaTeX v0.19.4 `pnpm-lock.yaml`, recorded in §11 | Resolves Commander 15.0.0 with a SHA-512 integrity string. | PASS for upstream source-lock resolution only; not KVR's selected dependency lock. |
+### 12.2 Commander 15.0.0 — exact npm registry fields (auditor-supplied primary evidence)
 
-The previous upstream Commander v15.0.0 source audit records ESM-only and Node >=22.12.0. Retain that source evidence, but do not select a KVR runtime until issue #5 identifies the application build and package path.
+**Evidence provenance:** a separate auditor session fetched the exact npm registry JSON endpoint on 2026-12-28. The current builder session could not retrieve external registry hosts through its GitHub fetch action; these values are therefore **auditor-supplied, not independently re-fetched in this builder session**.
+
+| Field | Exact endpoint / value | Disposition |
+|---|---|---|
+| Registry source | [https://registry.npmjs.org/commander/15.0.0](https://registry.npmjs.org/commander/15.0.0) | Exact version endpoint; auditor-fetched 2026-12-28 |
+| Version / licence | `15.0.0` / MIT | Auditor-supplied registry metadata |
+| `engines.node` | `>=22.12.0` | Auditor-supplied exact-release field |
+| `type` | `module` | Auditor-supplied; ESM package type |
+| `dist.integrity` | `sha512-z67u4ZhzCL/Tydu1lJARtEZYWbWaN7oYLHbsuzocr6y4N6WZAagG3RQ4FW61V1/0+jImpj293XfrcYnd1qxtPg==` | Auditor-supplied; byte-identical to the Commander 15.0.0 integrity in KaTeX v0.19.4 `pnpm-lock.yaml` — cross-check PASS |
+| KaTeX declared dependency range | `commander ^15.0.0` | Matches KaTeX v0.19.4 dependency metadata recorded in §12.1 |
+
+**Disposition:** exact Commander fields are recorded from the auditor's source observation; the integrity matches the upstream KaTeX source lock. This does not select Commander for KVR, prove the KaTeX CLI is needed, or select Node. Node >=22.12.0 must be assessed against the actual application build after issue #5.
 
 ### 12.3 Matplotlib 3.11.2 exact package metadata
 
@@ -304,6 +313,8 @@ The following rows intentionally distinguish **current PyPI page metadata** from
 | Pillow | https://pypi.org/project/pillow/ | `MIT-CMU` | Current page: Python >=3.11 | Compound licence expression preserved; exact Matplotlib-compatible release/digest unresolved. |
 | pyparsing | https://pypi.org/project/pyparsing/ | MIT | Current page: Python >=3.9 | Current page metadata read; exact Matplotlib-compatible release/digest unresolved. |
 | python-dateutil | https://pypi.org/project/python-dateutil/ | `BSD-3-Clause`; project text explains post-2017 dual Apache-2.0/BSD-3-Clause contributions and earlier BSD-only contributions | Current page: Python >=3.11 | Preserve project-level nuance; exact Matplotlib-compatible release/digest unresolved. |
+
+**Additional upstream Python-boundary evidence (auditor-supplied):** the official [NumPy news page](https://numpy.org/news) was fetched by a separate auditor session on 2026-12-28 and records NumPy 2.5.0 (2026-06-21) as dropping Python 3.11 support (supports Python 3.12–3.14), while NumPy 2.4.0 (2025-12-20) supports Python 3.11–3.14. The current builder session did not independently retrieve that external page. For a Python 3.11 target, the evidenced NumPy release ceiling is therefore 2.4.x; this is not a complete Matplotlib-compatible resolution or platform-wheel decision.
 
 **Compatibility warning:** current latest metadata for contourpy and NumPy says Python >=3.12, while Matplotlib 3.11.2 itself declares Python >=3.11. This does not prove that Matplotlib 3.11.2 cannot work on Python 3.11: older direct-dependency releases may satisfy its lower bounds. It does prove that selecting each package's current latest release independently would be unsafe without a resolver and exact release compatibility review. Since the target runtime and lock policy are unknown (issue #5), no compatibility claim is made and no version is pinned here.
 
@@ -332,7 +343,7 @@ Sources:
 | Redis 8+ | RSALv2 OR SSPLv1 OR AGPLv3 | Redis says RSALv2 and SSPLv1 are not OSI open-source licences; AGPLv3 is OSI-approved and copyleft. The selected licence and hosted/service model must be reviewed. |
 | Redis 7.2 and earlier | BSD-3-Clause | Different historical licence family; do not apply it to Redis 8+. |
 | Redis Community Edition 7.4–7.8 | RSALv2 OR SSPLv1 | Source-available terms; not the BSD licence used by 7.2 and earlier. |
-| Valkey | BSD-3-Clause reported by Redis comparison material | This round did not inspect an exact Valkey release artefact/licence file; treat BSD as a lead pending exact upstream release verification. |
+| Valkey | BSD 3-Clause; auditor inspected [upstream COPYING on unstable](https://raw.githubusercontent.com/valkey-io/valkey/unstable/COPYING) on 2026-12-28 | Auditor-supplied observation; the current builder session could not retrieve the external raw GitHub URL. This is the moving `unstable` branch, not a release tag. Inspect COPYING at the exact release tag before selecting/distributing. |
 
 Redis 8 is not automatically the preferred choice. Valkey remains an alternative candidate, not a decision. No cache/queue service is justified by evidence from the actual KVR application repository yet.
 

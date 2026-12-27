@@ -1,7 +1,7 @@
 # KVR Studies — Requirements Traceability and Owner Review Matrix
 
 **Version:** 1.0  
-**Date:** 2026-12-28  
+**Date:** date unverified  
 **Status:** DRAFT · OWNER REVIEW REQUIRED · NOT AN IMPLEMENTATION AUTHORIZATION  
 **Branch:** research/learnyst-competitor-product-features-2026-12-27  
 **Companion:** local KVR_COMPLETE_PRODUCT_AND_ENGINEERING_REQUIREMENTS_SYNTHESIS_v1.0_DRAFT.md (26 domains; intentionally not committed pending owner review)
@@ -61,12 +61,12 @@ The product proposal's standalone subject-package and optional flat Mega Bundle 
 | C-06 | NTA-specific navigation may be treated as universal exam behaviour. | Product Proposal D-07; older MVP 01 §3 | Exam template is the rule source; NTA is one template only. |
 | C-07 | Older subscription/autopay requirements conflict with first-revenue simplicity. | Product Proposal D-04 and §5; Owner Direction §2.2 | One-time purchase/free enrolment first; autopay later unless owner confirms a validated need. |
 | C-08 | Android digital purchase behaviour is not a simple web-checkout assumption. | Owner Direction §5.2 and official Play policy references | Recheck current Play policy before submission. Consumption-only is a candidate, not blanket permission for external checkout links. |
-| C-09 | Stack proposal still mentions Node 20. | Uploaded stack proposal v1.0 and requirements-p0 comment | Withdraw Node 20. Node 26 is Active LTS on 2026-12-28; Node 22/24 are Maintenance LTS. Commander 15 needs Node >=22.12.0. Actual selection waits for issue #5. |
+| C-09 | Stack proposal still mentions Node 20. | Uploaded stack proposal v1.0 and requirements-p0 comment | Withdraw Node 20. Node 26 is Active LTS access date unverified; Node 22/24 are Maintenance LTS. Commander 15 needs Node >=22.12.0. Actual selection waits for issue #5. |
 | C-10 | PostgreSQL 16 was stated as preferred default despite PostgreSQL 19 now supported. | PostgreSQL official versioning page; stack proposal | No major pin. Compare provider, extensions, backup/upgrade tooling and supported minor versions. |
 | C-11 | Redis was treated as a default free/open-source queue/cache. | Redis official licensing page; stack proposal | Conditional only. Redis 8 has AGPLv3/RSALv2/SSPLv1; establish need and selected distribution/licence. |
 | C-12 | A candidate stack is mistaken for an implementation decision. | Issue #5; ELMS tree audit; stack proposal | No final stack or lockfile until canonical application repo/runtime is identified. Prefer a modular monolith and avoid speculative infrastructure. |
 | C-13 | Authored fixtures are sometimes described as executed tests. | T6 issue #4; fixture README and manifest | Preserve Phase A authored status. Only report schema validation/renderer/smoke after actual authorized execution. |
-| C-14 | Protected main and research branch contain different KVR corpus states. This row is a frozen 2026-12-28 historical snapshot, not a live commit counter. | Snapshot: main @ `7bc6daee`; research branch @ parent `24ce7980` (66 ahead / 0 behind at that observation). The live verification procedure and current SHA must be recorded in ADR-0001 with an as-of UTC timestamp. | Report per-branch state; never reuse this historical count as current. Owner alone decides PR #1 integration. |
+| C-14 | Protected main and research branch contain different KVR corpus states. This row is a frozen historical snapshot; observation date unverified, not a live commit counter. | Snapshot: main @ `7bc6daee`; research branch @ parent `24ce7980` (66 ahead / 0 behind at that observation). The live verification procedure and current SHA must be recorded in ADR-0001 with an as-of UTC timestamp. | Report per-branch state; never reuse this historical count as current. Owner alone decides PR #1 integration. |
 | C-15 | Earlier round-4 handoff reported GitHub App 403, but this session can read issues and PR and successfully post comments. | Live issue/PR fetches; comment IDs recorded in handoff | Mark access working in this session; do not repeat stale 403 diagnosis unless it recurs. |
 | C-16 | KaTeX v0.19.4 was questioned by a lagging Releases-page search result. | Exact Git tag v0.19.4 package.json and CHANGELOG; npm listing | Exact source tag and changelog confirm v0.19.4 (2026-12-27). Keep npm archive dist.integrity and bundled font licences as open T5 gaps. |
 

@@ -765,22 +765,22 @@ The following repository skills were read from this checkout and applied to the 
 | `.agents/skills/repository-discovery` | Inspected repository instructions, PR refs, source file, MVP 0 authority document, companion research and skills. |
 | `.agents/skills/product-discovery` | Converted the owner's four marked ideas into user/operational outcomes, staged value and non-goals. |
 | `.agents/skills/research-source-verification` | Checked current official Google Play, DPDP Rules Gazette and TRAI sender guidance for volatile compliance claims. |
-| `.agents/skills/specification-contracts` | Defined testable release schedules, attempt controls, bundle snapshots, marketing permissions, affiliate payout and acceptance conditions. |
-| `.agents/skills/domain-modeling` | Added explicit concepts for release schedules, attempt policy, role assignments, affiliate attribution/commission and marketing preferences. |
+| `.agents/skills/specification-contracts` | Defined testable release schedules, attempt controls, bundle snapshots, external-LLM file hand-off, TeX content/rendering contract and acceptance conditions. |
+| `.agents/skills/domain-modeling` | Added explicit concepts for release schedules, attempt policy, role assignments, affiliate attribution/commission, marketing preferences, source TeX, structured math-content nodes and derived render-cache ownership. |
 | `.agents/skills/architecture-decisions` | Kept one shared single-academy model and separate server-authoritative boundaries; avoided imposing a new technology stack. |
-| `.agents/skills/security-privacy-review` | Applied least privilege, staff/affiliate separation, data minimisation, channel-specific marketing preferences, audit and suppression controls. |
+| `.agents/skills/security-privacy-review` | Applied least privilege, staff/affiliate separation, data minimisation, untrusted external-LLM/TeX boundaries, safe rendering and WebView guidance, channel-specific marketing preferences, audit and suppression controls. |
 | `.agents/skills/data-migration-safety` | Defined source-preserving import jobs, typed staging, idempotent commit/retry, reconciliation and recovery evidence. |
-| `.agents/skills/accessibility-localization` | Preserved visible release/lock/availability states, clear product/attempt terms and accessible offer/consent controls. |
+| `.agents/skills/accessibility-localization` | Preserved release/lock/availability states and added Telugu-around-equations, MathML, screen-reader, TalkBack, zoom/reflow and web/Android parity evidence requirements. |
 | `.agents/skills/simplify-change` | Staged complex Mega Bundles, predictive campaigns and affiliate automation after the basic revenue/entitlement system is reliable. |
 | `.agents/skills/documentation-maintenance` | Updated the authoritative proposal in place and aligned its internal priorities, non-goals, domain model and gates. |
 | `.agents/skills/change-request-workflow` | Updated the file on the existing PR head branch only; left the PR target and main untouched. |
 | `.agents/skills/source-control-governance` | Preserved the branch/PR boundary; no branch protection or administrative policy changes were attempted. |
 | `.agents/skills/code-review` | Reviewed the complete before/after requirements context, authority conflicts, permissions, privacy and payment edge cases. |
-| `.agents/skills/verification-loop` | Checked document anchors, removed owner annotation markers, checked internal contradictions and re-read the updated content and PR state. |
+| `.agents/skills/verification-loop` | Checked document links/anchors, TeX delimiters, import invariants, issue codes and PR state; recorded that application builds, runtime equation rendering and assistive-technology tests remain unrun. |
 
 **External verification sources:** [Google Play Payments policy](https://support.google.com/googleplay/android-developer/answer/9858738?hl=en-IN), [Google Play India alternative billing programme](https://support.google.com/googleplay/android-developer/answer/13306652?hl=en), [Digital Personal Data Protection Rules, 2025 — Gazette](https://egazette.gov.in/WriteReadData/2025/267650.pdf), and [TRAI advice to commercial senders](https://www.trai.gov.in/advice-to-senders/). These are product-planning controls, not legal advice or a certification of compliance. Google Play requirements and channel rules must be rechecked at Android release time.
 
-**Verification limitation:** This was a documentation-only change made through the GitHub contents API. No application build, runtime test, automated legal compliance test or end-to-end campaign/payment test was run or claimed.
+**Verification limitation:** This was a documentation-only change made through the GitHub contents API. No application build, KaTeX integration, equation-rendering parity test, screen-reader/TalkBack test, automated legal compliance test or end-to-end campaign/payment test was run or claimed.
 
 ---
 

@@ -1,0 +1,141 @@
+{
+  "fixtureId": "PHY-001",
+  "fixtureSpecVersion": "kvr-p0-visual-fixture/1.0",
+  "createdDate": "2026-12-28",
+  "status": "PHASE_A_INPUT_ONLY_NOT_EXECUTED",
+  "subject": "Physics",
+  "visualType": "composite-chart-and-geometry-figure",
+  "contractTraceability": [
+    "KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md#5.1",
+    "KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md#5.2",
+    "KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md#5.7"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "description": "Constructed constant-velocity and static-force examples with explicitly defined values for dimensional sanity checks.",
+    "licence": "Original synthetic numeric data and schematic.",
+    "networkRequired": false
+  },
+  "input": {
+    "chart": {
+      "type": "line",
+      "title": "Displacement against time",
+      "xAxis": {
+        "label": "Time",
+        "unit": "s",
+        "values": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "yAxis": {
+        "label": "Displacement",
+        "unit": "m"
+      },
+      "series": [
+        {
+          "id": "DISPLACEMENT",
+          "label": "x(t) = 2t",
+          "values": [
+            0,
+            2,
+            4,
+            6
+          ]
+        }
+      ]
+    },
+    "vectorDiagram": {
+      "coordinateSpace": {
+        "width": 800,
+        "height": 450,
+        "origin": "top-left"
+      },
+      "body": {
+        "id": "BLOCK",
+        "massKg": 2
+      },
+      "forces": [
+        {
+          "id": "NORMAL",
+          "label": "Normal force",
+          "magnitudeN": 19.6,
+          "direction": "up",
+          "angleDegrees": 90
+        },
+        {
+          "id": "WEIGHT",
+          "label": "Weight",
+          "magnitudeN": 19.6,
+          "direction": "down",
+          "angleDegrees": 270
+        }
+      ],
+      "assumptions": [
+        "Object is at rest on a horizontal surface.",
+        "Use g = 9.8 m/s^2.",
+        "Schematic is not to scale."
+      ]
+    },
+    "sanityModel": {
+      "displacementFunction": "x(t) = 2t",
+      "expectedVelocityMPerS": 2,
+      "expectedNetVerticalForceN": 0,
+      "weightCalculation": "m*g = 2 kg * 9.8 m/s^2 = 19.6 N"
+    }
+  },
+  "expectedOutput": {
+    "rendererProfile": "Matplotlib for static graph plus KVR SVG primitives for the vector schematic; exact versions pending T5.",
+    "format": "SVG preferred",
+    "referenceViewBox": "0 0 800 450",
+    "requiredAxisLabels": [
+      "Time (s)",
+      "Displacement (m)"
+    ],
+    "requiredSeriesIds": [
+      "DISPLACEMENT"
+    ],
+    "requiredVectorLabels": [
+      "Normal force",
+      "Weight"
+    ],
+    "requiredUnits": [
+      "s",
+      "m",
+      "N",
+      "kg"
+    ],
+    "sanityAssertions": [
+      "Displacement increases by 2 m each 1 s interval.",
+      "Velocity is 2 m/s.",
+      "Normal force and weight are equal/opposite in the stated static model.",
+      "Net vertical force is 0 N."
+    ],
+    "nonBlank": true,
+    "proposedMaxOutputBytes": 262144,
+    "outputLimitStatus": "Proposed fixture ceiling; confirm against approved renderer profile before Phase B."
+  },
+  "negativeCases": [
+    {
+      "caseId": "PHY-001-N1",
+      "inputMutation": "Change the y-axis unit from m to s without changing the quantity.",
+      "expectedDisposition": "Blocking unit/axis-semantic inconsistency."
+    },
+    {
+      "caseId": "PHY-001-N2",
+      "inputMutation": "Change one displacement sample so adjacent intervals no longer match the stated constant velocity.",
+      "expectedDisposition": "Dimensional/physical sanity assertion fails; report the discrepant sample."
+    },
+    {
+      "caseId": "PHY-001-N3",
+      "inputMutation": "Reverse the weight vector direction while retaining its downward label.",
+      "expectedDisposition": "Blocking direction/label mismatch."
+    }
+  ],
+  "notes": [
+    "This fixture defines a simple static block force diagram and a separate constant-velocity graph; it does not imply that a single plot should combine unrelated axes.",
+    "No simulation is executed and no renderer output is supplied."
+  ]
+}

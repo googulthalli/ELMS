@@ -1,0 +1,149 @@
+{
+  "fixtureId": "POL-001",
+  "fixtureSpecVersion": "kvr-p0-visual-fixture/1.0",
+  "createdDate": "2026-12-28",
+  "status": "PHASE_A_INPUT_ONLY_NOT_EXECUTED",
+  "subject": "Polity",
+  "visualType": "flowchart",
+  "contractTraceability": [
+    "KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md#5.4",
+    "KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md#5.5",
+    "KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md#5.7"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "description": "Generic invented administrative process used only to test node/edge rendering; it is not a representation of Indian constitutional, statutory or governmental procedure.",
+    "licence": "Original synthetic graph fixture.",
+    "networkRequired": false
+  },
+  "input": {
+    "graphId": "SYNTHETIC-PROCESS-01",
+    "title": "Synthetic proposal review workflow",
+    "nodes": [
+      {
+        "nodeId": "N1",
+        "kind": "start",
+        "label": "Proposal drafted"
+      },
+      {
+        "nodeId": "N2",
+        "kind": "process",
+        "label": "Review"
+      },
+      {
+        "nodeId": "N3",
+        "kind": "decision",
+        "label": "Meets criteria?"
+      },
+      {
+        "nodeId": "N4",
+        "kind": "terminal",
+        "label": "Approved"
+      },
+      {
+        "nodeId": "N5",
+        "kind": "process",
+        "label": "Revise proposal"
+      }
+    ],
+    "edges": [
+      {
+        "edgeId": "E1",
+        "source": "N1",
+        "target": "N2",
+        "label": "Submit"
+      },
+      {
+        "edgeId": "E2",
+        "source": "N2",
+        "target": "N3",
+        "label": "Review complete"
+      },
+      {
+        "edgeId": "E3",
+        "source": "N3",
+        "target": "N4",
+        "label": "Yes"
+      },
+      {
+        "edgeId": "E4",
+        "source": "N3",
+        "target": "N5",
+        "label": "No"
+      },
+      {
+        "edgeId": "E5",
+        "source": "N5",
+        "target": "N2",
+        "label": "Resubmit"
+      }
+    ],
+    "expectedNodeCount": 5,
+    "expectedEdgeCount": 5,
+    "expectedReachability": {
+      "from": "N1",
+      "to": [
+        "N4",
+        "N5"
+      ]
+    }
+  },
+  "expectedOutput": {
+    "rendererProfile": "KVR SVG flowchart primitives; Graphviz is not assumed approved or required, and NetworkX is not treated as the layout engine.",
+    "format": "SVG preferred",
+    "referenceViewBox": "0 0 800 450",
+    "requiredNodeIds": [
+      "N1",
+      "N2",
+      "N3",
+      "N4",
+      "N5"
+    ],
+    "requiredEdgeIds": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5"
+    ],
+    "requiredLabels": [
+      "Proposal drafted",
+      "Review",
+      "Meets criteria?",
+      "Approved",
+      "Revise proposal",
+      "Submit",
+      "Review complete",
+      "Yes",
+      "No",
+      "Resubmit"
+    ],
+    "nodeCount": 5,
+    "edgeCount": 5,
+    "edgeDirectionsMustMatchInput": true,
+    "nonBlank": true,
+    "proposedMaxOutputBytes": 262144,
+    "outputLimitStatus": "Proposed fixture ceiling; confirm against approved renderer profile before Phase B."
+  },
+  "negativeCases": [
+    {
+      "caseId": "POL-001-N1",
+      "inputMutation": "Delete target node N4 but keep edge E3.",
+      "expectedDisposition": "Blocking dangling-edge/reference validation failure."
+    },
+    {
+      "caseId": "POL-001-N2",
+      "inputMutation": "Duplicate edgeId E2.",
+      "expectedDisposition": "Blocking graph-identity failure."
+    },
+    {
+      "caseId": "POL-001-N3",
+      "inputMutation": "Reverse E3 while retaining its label and decision branch.",
+      "expectedDisposition": "Expected direction/reachability assertion fails."
+    }
+  ],
+  "notes": [
+    "This is a generic synthetic workflow and must not be presented as an accurate legal or government workflow.",
+    "Graphviz/NetworkX dependency approval is not implied by fixture authoring."
+  ]
+}

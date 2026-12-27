@@ -24,6 +24,21 @@ Phase A authoring does not establish that the renderers work. Phase B remains bl
 | HIS-001 | History | Synthetic dated and approximate-date events | Correct temporal ordering; approximate dates retain uncertainty; all event labels rendered | Visual contract §5.5, history adapter |
 | POL-001 | Polity | Institutional/process graph | Node/edge IDs, direction, labels and counts match manifest; no implied legal authority beyond fixture facts | Visual contract §5.5, polity adapter |
 
+## 2A. Committed fixture input files
+
+The six inputs are now committed as individual, fixture-local JSON files, with a top-level [manifest](./manifest.json):
+
+| Fixture | Input file | Coverage |
+|---|---|---|
+| MATH-001 | [MATH-001.json](./MATH-001.json) | Canonical display TeX, preserved source, parse-negative cases |
+| BIO-001 | [BIO-001.json](./BIO-001.json) | Semantic cell schematic primitives, required labels, relationship checks |
+| PHY-001 | [PHY-001.json](./PHY-001.json) | Displacement/time chart, SI units, force vectors and dimensional sanity |
+| GEO-001 | [GEO-001.json](./GEO-001.json) | Two synthetic local GeoJSON polygons, CRS, legend and geometry cases |
+| HIS-001 | [HIS-001.json](./HIS-001.json) | Exact-year and approximate-range chronology |
+| POL-001 | [POL-001.json](./POL-001.json) | Synthetic process flowchart, directed edges, node/edge identity |
+
+Each file declares `kvr-p0-visual-fixture/1.0`, synthetic provenance, required output assertions and negative cases. This fixture-local envelope is not a claim that the production KVR visual schema is implemented or frozen.
+
 ## 3. Determinism and provenance
 
 All fixture content in this initial pack is synthetic, invented solely to exercise the structure of the renderer. It is not factual educational material and must not be copied into learner content as an authoritative example. No real people's data, external illustrations, map tiles or remotely retrieved data are included.
@@ -79,3 +94,4 @@ No executable command is prescribed yet because the repository's actual implemen
 | Revision | Date | Summary |
 |---|---|---|
 | 1.0 | 2026-12-28 | Created Phase A fixture inventory, synthetic input descriptions, expected-output checklist and source-only smoke-test plan. No rendering or tests executed. |
+| 1.1 | 2026-12-28 | Added six deterministic, fixture-local JSON inputs and a manifest with expected-output assertions, negative cases and explicit NOT RUN status; no renderer or smoke execution performed. |

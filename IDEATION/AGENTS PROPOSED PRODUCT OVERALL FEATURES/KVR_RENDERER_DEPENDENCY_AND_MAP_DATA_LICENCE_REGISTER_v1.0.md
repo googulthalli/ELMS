@@ -123,7 +123,7 @@ This section records source evidence discovered for P0 candidates. It does **not
 
 #### Repository implementation boundary
 
-The inspected ELMS tree at commit `75fb33a83cc6bcff0fd5f57e1ecf9caadde43187` contains product specifications under `IDEATION/` and the Universal Agentic Engineering Skills Pack. The only files matching application/source implementation extensions in the full tree were the skills validator and two YAML templates under `docs/agent-skills/`. No KVR application source tree, runtime manifest, dependency lockfile, client project, backend project or renderer implementation was found.
+The inspected ELMS tree at commit `75fb33a83cc6bcff0fd5f57e1ecf9caadde43187` contains product specifications under `IDEATION/` and the Universal Agentic Engineering Skills Pack. The only files matching application/source implementation extensions in the full tree were the skills validator and two YAML templates under `docs/agent-skills/`. No KVR application source tree, runtime manifest, dependency lockfile, client project, backend project or renderer implementation was found. This missing baseline is tracked separately in [Issue #5 — identify the KVR application repository and target runtime](https://github.com/googulthalli/ELMS/issues/5).
 
 Therefore:
 - KVR's actual web/backend/Android runtime and build topology are **UNKNOWN** in this repository.
@@ -191,6 +191,7 @@ A source URL alone is not sufficient evidence that an exact release has been aud
 | Fonts / KaTeX assets | Bundling differs between web, Android and server-side render paths | Per-file font/asset licence and embedding evidence |
 | Natural Earth / GeoJSON / OSM data | Dataset terms differ from code and tile-service terms | Source, release, licence, attribution and use case |
 | Actual P0 dependency set | Current contracts are candidate inventories, not installed/verified lockfiles | Owner/technical decision after evidence review |
+| Canonical application repository and target runtime | Current ELMS tree has no KVR app source or app manifest, preventing platform-specific dependency/wheel and renderer verification | Resolve [Issue #5](https://github.com/googulthalli/ELMS/issues/5) with the canonical repo, default branch, actual web/backend/Android stack, lockfiles and CI/build entry points |
 
 ## 9. Revision history
 
@@ -198,6 +199,7 @@ A source URL alone is not sufficient evidence that an exact release has been aud
 |---|---|---|
 | 1.0 | 2026-12-28 | Created initial candidate register from the KVR visual-markup and zero-budget rendering contracts. Exact versions and licences remain unverified until release-specific evidence is recorded; no candidate is approved. |
 | 1.1 | 2026-12-28 | Added upstream P0 release/tag evidence, source artefact hashes, KaTeX/Commander and Matplotlib dependency constraints, Matplotlib licence/font findings, and the missing-application-source boundary. No package was selected, installed or approved. |
+| 1.2 | 2026-12-28 | Linked the application-repository/runtime blocker (Issue #5) into the repository-boundary evidence and owner-decision register. |
 
 ## 10. Primary source pointers from the KVR contracts
 

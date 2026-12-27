@@ -1,0 +1,24 @@
+adapter_schema_version: "1.0"
+adapter_id: "replace-with-neutral-identifier"
+purpose: ""
+target_layer: "agent_runtime | interface | model_provider | tool | repository_host | execution_environment"
+tested_versions:
+  minimum: "unknown"
+  maximum: "unknown"
+documentation:
+  official_reference: ""
+  last_checked: "YYYY-MM-DD"
+discovery:
+  skill_location: "unknown"
+  invocation_method: "unknown"
+operations:
+  - abstract_operation: "read_repository"
+    implementation: "unknown"
+    status: "unverified"
+    permission_scope: ""
+    limits: ""
+manual_fallback: ""
+data_handling: ""
+known_gaps: []
+conformance_evidence: []
+adapter_version: "0.1.0"

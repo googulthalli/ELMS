@@ -255,7 +255,7 @@ The official Node.js release table was consulted in the earlier round, but its e
 **Disposition:** T5 remains NOT COMPLETE. This addendum improves source/release evidence and corrects the Node constraint; it does not select, approve, install or execute dependencies.
 
 
-## 12. Supplemental public-registry evidence — WP-H3 (historical evidence dates corrected in Revision 1.6)
+## 12. Supplemental public-registry evidence — WP-H3 (original observation date unverified; correction recorded 2026-12-27)
 
 **Evidence provenance correction — 2026-12-27T23:04:03Z (UTC):** this is the first explicit builder UTC timestamp for the current correction session. The original §12 web/PyPI page fetch times from the earlier round cannot be reconstructed from retained command logs. Accordingly, all historical references to `accessed 2026-12-28` or `auditor-fetched 2026-12-28` are **not accepted as verified observation dates**. They are marked `date unverified` below where they refer to historical observations. The audit record identifies specific facts re-checked on 2026-12-27 UTC, attributed to audit observation `2026-12-27T22:52:35Z` (UTC); do not conflate that observation timestamp with the exact fetch time for each external source.
 

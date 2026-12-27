@@ -1,7 +1,7 @@
 # KVR Studies (ELMS Project) — Product Overall Features: Research-Backed Product Proposal
 
 **Document:** Proposed product-level feature baseline  
-**Revision:** 1.3 — professional import validation, sanitisation and manual editing contract  
+**Revision:** 1.4 — external LLM math equation content and rendering contract  
 **Version:** 1.0  
 **Research snapshot:** 27 December 2026  
 **Requirement revision:** 28 December 2026  
@@ -150,13 +150,13 @@ Priorities are relative to the first production-ready release, not promises that
 **P0**
 - Canonical Question Bank / Question Pool independent of individual tests.
 - Taxonomy: exam, subject, topic, optional subtopic, language, difficulty, question type, source, syllabus/version and tags.
-- Question body, instructions, options/answer, explanation/solution, marks, negative marks, media, mathematical notation and accessibility text.
+- Question body, instructions, options/answer, explanation/solution, marks, negative marks, media and accessible mathematical content using one versioned TeX source and structured content representation.
 - Reuse references: tests reference question versions; they do not silently copy mutable content.
 - Immutable question-version snapshots for published attempts and historic reports.
 - Content states: Draft → Needs Review → Approved → Published/Reusable → Retired. A question must not enter a live test without required validation/review.
 - Duplicate detection with human choices: skip, merge, replace by new version or allow duplicate with reason.
-- P0 Excel/CSV import using a published, versioned canonical template; field mapping; isolated parsing; file and row validation; safe automatic sanitisation; row-level diagnostics; duplicate review; in-app manual correction; re-verification; preview; and explicit, auditable commit. Preserve the original upload unchanged.
-- Manual question authoring and editing in the same canonical question editor used by the import review workspace. Support the question types needed for the first exams, answer choices/correct-answer controls, explanations, marks, negative marks, tags, difficulty, language, supported rich text and mathematical notation.
+- P0 Excel/CSV import using a published, versioned canonical template for human- or external-LLM-produced files; field mapping; isolated parsing; file, row and equation validation; safe automatic sanitisation; row-level diagnostics; duplicate review; in-app manual correction; re-verification; preview; and explicit, auditable commit. Preserve the original upload unchanged. External LLMs do not contact the website/app, call APIs or write directly to the database.
+- Manual question authoring and editing in the same canonical question editor used by the import review workspace. Support the question types needed for the first exams, answer choices/correct-answer controls, explanations, marks, negative marks, tags, difficulty, language, supported rich text and the same validated math-content model used by imports.
 - Import jobs must be resumable and idempotent: retrying an upload or commit must not create duplicate questions. A new import defaults to creating draft questions; updating an existing question requires an explicit match/update choice and creates a new question version.
 - Bulk export of questions with answer, explanation, marks, difficulty, tags, question type and source metadata.
 - Usage list and basic question health: tests using the question, attempts, correct/wrong/skip rate and last use.
@@ -192,6 +192,8 @@ The import experience is a controlled editorial workflow, not a direct spreadshe
 **Automatic sanitisation boundary:** sanitisation is for safe representation and deterministic formatting normalisation, not semantic correction. Never auto-change the question meaning, correct option, option order, answer key, marks, negative marks, subject/topic, language, difficulty or exam rules. Never silently replace unknown difficulty values with a default, infer a correct answer, invent missing options, translate text, or rewrite mathematical expressions. Uncertain or lossy cases become visible review issues. The author remains responsible for semantic correctness.
 
 **Time and duration validation:** use explicit canonical fields and units. Store optional question-level guidance as integer AnswerTimeSeconds; accept a legacy time string only when the template declares its format (for example, seconds or MM:SS). Reject ambiguous numeric/time serial values rather than guessing. Validate positive values and configured bounds for the question type. Keep TestDurationSeconds in the test/exam-template configuration, separate from per-question Answer Time; never derive the actual exam timer by summing question hints. Any imported scheduled timestamps must include an explicit offset or a declared academy timezone and must pass chronological checks. The server's test timer remains authoritative.
+
+**Mathematical notation and external LLM authoring:** use TeX/LaTeX as the portable source language, not raw HTML, formula images or renderer-specific markup. The canonical authoring delimiters in XLSX/CSV text cells are **\(...\)** for inline mathematics and **\[...\]** for display equations; dollar delimiters are not canonical because dollar signs are also used for currency. The import parser converts these strings to a versioned structured content representation and validates every expression before commit. The recommended first renderer is one pinned KaTeX package using visual HTML plus MathML output, safe untrusted-input settings and locally bundled assets. The website and Android app share the same content and rendering contract; they must not implement separate equation grammars. External LLMs only produce the versioned XLSX/CSV hand-off file and have no direct app/API/database access. Syntax validation does not prove mathematical correctness: a human reviewer must check derivations, units and answer keys. See the normative [KVR Math Equation Content Contract v1.0](./KVR_MATH_EQUATION_CONTENT_CONTRACT_v1.0.md) for the full authoring, storage, validation, rendering, accessibility and acceptance requirements.
 
 **Benchmark and differentiation:** Learnyst's official help documents Excel template import followed by error/missing-field review, Re-Verify and Publish; its Word import documents per-question Error/Warning counters, issue markers, question exclusion and re-verification; and its Question Pool supports manual creation/editing of question text, choices, correct answers, explanations, marks, difficulty and tags. Its public documentation does not establish automatic content sanitisation. KVR should match the visible review/edit/re-verify workflow and add a documented, source-preserving sanitisation and integrity boundary rather than claiming Learnyst provides that function. See the companion [Competitor Feature Matrix and Source Register](./COMPETITOR_FEATURE_MATRIX_AND_SOURCE_REGISTER_v1.0.md).
 
@@ -574,7 +576,7 @@ Keep the existing entity inventory but ensure the canonical schema includes at l
 |---|---|
 | Academy / tenancy | Academy, domain/brand, settings, tenant scope (only if SaaS decision requires it) |
 | Identity | User, LearnerProfile, StaffRole, Permission, RoleAssignment, Scope |
-| Content | Subject, Topic, Exam, SyllabusVersion, Question, QuestionVersion, QuestionTranslation, QuestionAsset, QuestionReview |
+| Content | Subject, Topic, Exam, SyllabusVersion, Question, QuestionVersion, QuestionTranslation, QuestionAsset, QuestionReview, QuestionContentBlock, MathExpressionSource, MathRenderCache |
 | Assessment | ExamTemplate, TestBlueprint, Test, TestVersion, Section, TestQuestion, Attempt, AttemptAnswer, AttemptEvent, Evaluation, ResultSnapshot |
 | Commerce | Product, ProductVariant/Plan, Price, Bundle, BundleCompositionSnapshot, Coupon, CouponRule, CouponRedemption, Offer/Recommendation, Order, OrderLineSnapshot, Payment, Refund, PaymentEvent |
 | Content release | ContentReleaseSchedule, ReleaseGroup, AvailabilityWindow, ReleaseEvent |
@@ -606,6 +608,9 @@ Keep the existing entity inventory but ensure the canonical schema includes at l
 - Promotional contact permission is channel- and purpose-specific where required, revocable, checked before dispatch and separate from service-message eligibility.
 - Historical results never silently change when content is edited.
 - Each source file import has a traceable job, immutable original source/hash, template/parser version, field mappings, row outcomes and actor.
+- External LLMs are untrusted file authors only; all content enters through the same operator-authorised import, validation, review and commit pipeline.
+- Mathematical source is preserved exactly in the immutable question version; renderer output is derived/cacheable data and cannot replace the authored expression.
+- An equation parse pass proves syntax acceptance only, never semantic correctness or the correctness of the question's answer key.
 - Sanitised working content never overwrites the original upload; deterministic transformations and manual edits are traceable.
 - No question is committed from an import while a blocking validation error remains; warnings require explicit authorised acceptance.
 - Import retries and commit retries are idempotent; partial failures can resume without duplicate records.
@@ -622,6 +627,7 @@ These are release gates, not optional polish.
 - Verify safe sanitisation with script/event-handler markup, unsafe links, formula cells, embedded media, unsupported formatting and malicious or malformed files. Confirm that Telugu combining marks, ZWJ/ZWNJ, equations and supported formatting remain correct in the preview.
 - Verify time parsing with valid seconds and MM:SS values, zero/negative/out-of-range values, ambiguous strings and Excel serial values. Prove question AnswerTimeSeconds never silently changes TestDurationSeconds.
 - Verify the manual editor, row exclusion, safe bulk metadata edits, error/warning counters, warning acceptance audit, re-verification, preview and idempotent commit/retry.
+- Verify the external LLM file hand-off with no direct app/API/database access; parse and render representative inline/block TeX in stems, options, shared stimuli and explanations; block malformed/unsupported/unsafe expressions; verify web/Android visual parity, mobile reflow, MathML/screen-reader behavior, Telugu text around formulas and source/version integrity. A human independently checks mathematical correctness and answer keys.
 - Verify that correcting a published/used question creates a new version and preserves historical test/attempt snapshots.
 
 ### Reliability and performance

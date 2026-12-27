@@ -5,7 +5,7 @@
 **Contract:** [KVR Educational Content and Visual Markup Contract](../KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md)  
 **Math contract:** [KVR Math Equation Content Contract](../KVR_MATH_EQUATION_CONTENT_CONTRACT_v1.0.md)  
 **T5 register:** [Renderer/dependency/data licence register](../KVR_RENDERER_DEPENDENCY_AND_MAP_DATA_LICENCE_REGISTER_v1.0.md)  
-**Date:** 2026-12-28
+**Date:** date unverified — fixture pack authoring timestamp not reconstructable
 
 ## 1. Authorisation boundary
 

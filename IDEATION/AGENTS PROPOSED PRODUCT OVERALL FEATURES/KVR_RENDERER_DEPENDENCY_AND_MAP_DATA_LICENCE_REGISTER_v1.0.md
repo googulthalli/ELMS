@@ -242,7 +242,7 @@ This section extends the earlier P0 snapshot. It does not close T5 or approve a 
 
 ### Node runtime posture at the audit date
 
-The official Node.js release table accessed in historical evidence (exact observation date unverified) marks Node 26 as Active LTS; Node 24 and 22 as LTS (Maintenance phase); and Node 20 as EOL (last updated 2026-03-24). Commander 15's >=22.12.0 floor is compatible with the LTS candidates in principle, but actual package-manager, CLI, bundler and deployment compatibility must be checked against the app repository. Node 20 is withdrawn from the proposed baseline. No KVR Node runtime is selected or installed.
+The official Node.js release table was consulted in the earlier round, but its exact access date is unverified. That historical page described Node 26 as Active LTS; Node 24 and 22 as LTS (Maintenance phase); and Node 20 as EOL (last updated 2026-03-24). Commander 15's >=22.12.0 floor is compatible with the LTS candidates in principle, but actual package-manager, CLI, bundler and deployment compatibility must be checked against the app repository. Node 20 is withdrawn from the proposed baseline. No KVR Node runtime is selected or installed.
 
 ### Remaining T5 queue
 
@@ -257,7 +257,7 @@ The official Node.js release table accessed in historical evidence (exact observ
 
 ## 12. Supplemental public-registry evidence — WP-H3 (28 December 2026)
 
-**Evidence provenance correction — 2026-12-27T23:04:03Z (UTC):** this is the first explicit builder UTC timestamp for the current correction session. The original §12 web/PyPI page fetch times from the earlier round cannot be reconstructed from retained command logs. Accordingly, all historical references to `accessed date unverified` or `historical audit fetch (exact observation date unverified)` are **not accepted as verified observation dates**. They are marked `date unverified` below where they refer to historical observations. The audit record identifies specific facts independently re-checked on 2026-12-27 UTC, and those facts are separately attributed to that audit with its recorded observation time `2026-12-27T22:52Z` (UTC); do not conflate that audit timestamp with the exact fetch time for each external source.
+**Evidence provenance correction — 2026-12-27T23:04:03Z (UTC):** this is the first explicit builder UTC timestamp for the current correction session. The original §12 web/PyPI page fetch times from the earlier round cannot be reconstructed from retained command logs. Accordingly, all historical references to `accessed 2026-12-28` or `auditor-fetched 2026-12-28` are **not accepted as verified observation dates**. They are marked `date unverified` below where they refer to historical observations. The audit record identifies specific facts re-checked on 2026-12-27 UTC, attributed to audit observation `2026-12-27T22:52:35Z` (UTC); do not conflate that observation timestamp with the exact fetch time for each external source.
 
 No package was downloaded, installed, imported or executed. No renderer, build or test was run. This evidence correction does not select or approve dependencies.
 

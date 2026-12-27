@@ -301,6 +301,7 @@ Before a library becomes an approved renderer:
 7. Reject a new renderer if an approved generic schema/renderer meets the use case at much lower cost and complexity.
 
 The library matrix and source register are maintained in the [Zero-Budget Rendering and Hosting Strategy](./KVR_ZERO_BUDGET_RENDERING_AND_HOSTING_STRATEGY_v1.0.md).
+
 ## 6. Renderer and output policy
 
 ### 6.1 Renderer registry

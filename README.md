@@ -1,7 +1,11 @@
 # ELMS
 
-Repository initialized with the Universal Agentic Software Delivery Skills (core profile).
+ELMS includes the Universal Agentic Software Delivery Operating Model v2.0.0.
 
-See [AGENT_SKILLS_GUIDE.md](AGENT_SKILLS_GUIDE.md) for how to invoke and compose the installed skills, and [docs/agent-skills/README.md](docs/agent-skills/README.md) for the full catalog and operating guidance.
+The operating model is designed to be provider-, model-, IDE-, agent-runtime-, and repository-host-neutral. It uses capability discovery and optional runtime adapters instead of assuming one AI vendor or coding environment.
 
-The skills are installed under `.agents/skills/` in the portable Agent Skills layout.
+Start with [AGENT_SKILLS_GUIDE.md](AGENT_SKILLS_GUIDE.md), then run the agent-runtime-discovery skill before substantial work.
+
+- Core skills: [.agents/skills/](.agents/skills/)
+- Catalogue and workflows: [docs/agent-skills/](docs/agent-skills/)
+- Runtime architecture: [UNIVERSAL_RUNTIME_ARCHITECTURE.md](docs/agent-skills/UNIVERSAL_RUNTIME_ARCHITECTURE.md)

@@ -1,7 +1,7 @@
 # KVR Proposed Stack, Toolchains, Design and Quality Candidates
 
 **Version:** 1.1  
-**Date:** 2026-12-28  
+**Date:** date unverified  
 **Status:** DRAFT · PROPOSED · NOT APPROVED · NOTHING INSTALLED OR EXECUTED  
 **Blocker:** Issue #5 — canonical KVR application repository and target runtime not yet identified.  
 **Authority:** Owner direction / MVP 0 controls the initial release. This document is a technical proposal only.
@@ -149,5 +149,5 @@ Do not invent pins in ELMS. The Python requirements files below are proposal art
 
 | Revision | Date | Summary |
 |---|---|---|
-| 1.0 | 2026-12-28 | Initial two-track rendering/application stack proposal. |
-| 1.1 | 2026-12-28 | Withdrew Node 20; added Node 26/24/22 LTS posture and Commander 15 constraint; made PostgreSQL major selection comparative and Redis conditional; added UX/UI, testing, security, accessibility, operations and release tool candidates. No stack or tool approved; nothing installed. |
+| 1.0 | date unverified | Initial two-track rendering/application stack proposal. |
+| 1.1 | date unverified | Withdrew Node 20; added Node 26/24/22 LTS posture and Commander 15 constraint; made PostgreSQL major selection comparative and Redis conditional; added UX/UI, testing, security, accessibility, operations and release tool candidates. No stack or tool approved; nothing installed. |

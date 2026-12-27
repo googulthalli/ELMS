@@ -3,7 +3,7 @@
 **Document:** Copy-ready module for inclusion in the owner's main question-authoring prompt  
 **Version:** 1.0  
 **Revision:** 1.1 — explicit Biology, Physics, Geography, History and Polity authoring coverage  
-**Date:** 28 December 2026  
+**Date:** date unverified  
 **Status:** Reusable authoring instruction; align to the current published XLSX/CSV template version before use  
 **Normative contracts:** [KVR Educational Content and Visual Markup Contract](./KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md) · [KVR Math Equation Content Contract](./KVR_MATH_EQUATION_CONTENT_CONTRACT_v1.0.md)
 
@@ -13,8 +13,8 @@
 
 | Revision | Date | Summary |
 |---|---|---|
-| 1.0 | 2026-12-28 | Created the reusable external-LLM authoring module for KVR educational content, visuals and mathematical notation. |
-| 1.1 | 2026-12-28 | Expanded authoring instructions to Biology, Physics, Geography, History and Polity, with subject-specific visual and source-discipline rules. |
+| 1.0 | date unverified | Created the reusable external-LLM authoring module for KVR educational content, visuals and mathematical notation. |
+| 1.1 | date unverified | Expanded authoring instructions to Biology, Physics, Geography, History and Polity, with subject-specific visual and source-discipline rules. |
 
 ## Operator note
 

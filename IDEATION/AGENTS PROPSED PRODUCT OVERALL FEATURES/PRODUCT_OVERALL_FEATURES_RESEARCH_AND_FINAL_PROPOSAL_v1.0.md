@@ -1,10 +1,10 @@
 # KVR Studies (ELMS Project) — Product Overall Features: Research-Backed Product Proposal
 
 **Document:** Proposed product-level feature baseline  
-**Revision:** 1.2 — subject-wise packages confirmed as standalone saleable products  
+**Revision:** 1.3 — professional import validation, sanitisation and manual editing contract  
 **Version:** 1.0  
 **Research snapshot:** 27 December 2026  
-**Requirement revision:** 27 December 2026  
+**Requirement revision:** 28 December 2026  
 **Status:** Proposed — requires product-owner approval before it becomes the implementation contract  
 **Authority input:** [IDEATION/MVP 01 Full Scope Definition.md](../MVP%2001%20Full%20Scope%20Definition.md) — LMS Grade App, MVP 01 Final Scope Definition v3.0  
 **Companion:** [Competitor Feature Matrix and Source Register](./COMPETITOR_FEATURE_MATRIX_AND_SOURCE_REGISTER_v1.0.md)
@@ -155,14 +155,16 @@ Priorities are relative to the first production-ready release, not promises that
 - Immutable question-version snapshots for published attempts and historic reports.
 - Content states: Draft → Needs Review → Approved → Published/Reusable → Retired. A question must not enter a live test without required validation/review.
 - Duplicate detection with human choices: skip, merge, replace by new version or allow duplicate with reason.
-- Import from Excel and CSV using a published schema; upload, parse, validate, preview, row-level errors, duplicate review, explicit commit and import report.
+- P0 Excel/CSV import using a published, versioned canonical template; field mapping; isolated parsing; file and row validation; safe automatic sanitisation; row-level diagnostics; duplicate review; in-app manual correction; re-verification; preview; and explicit, auditable commit. Preserve the original upload unchanged.
+- Manual question authoring and editing in the same canonical question editor used by the import review workspace. Support the question types needed for the first exams, answer choices/correct-answer controls, explanations, marks, negative marks, tags, difficulty, language, supported rich text and mathematical notation.
+- Import jobs must be resumable and idempotent: retrying an upload or commit must not create duplicate questions. A new import defaults to creating draft questions; updating an existing question requires an explicit match/update choice and creates a new question version.
 - Bulk export of questions with answer, explanation, marks, difficulty, tags, question type and source metadata.
 - Usage list and basic question health: tests using the question, attempts, correct/wrong/skip rate and last use.
 - Grouped questions for passages/shared stimulus/instructions where a target exam requires it.
 - Source/rights field and author/reviewer attribution for defensible content provenance.
 
 **P1**
-- DOCX/Word importer with robust preview and explicit human correction. Add PDF extraction only after testing representative real files.
+- DOCX/Word importer using a published structured template and the same staged validation, sanitisation, row/question editor, re-verification and commit controls as Excel/CSV. Support embedded images only through the validated media pipeline; preserve source references and report unsupported formatting. Add PDF extraction only after testing representative real files.
 - AI-assisted draft extraction/normalisation from poor source material. AI output remains Draft and cannot be auto-approved or published.
 - Translation workflow with separate language versions, reviewer and alignment to the same canonical concept/question version.
 - Question-level review comments, approval queue and question change impact report.
@@ -170,6 +172,24 @@ Priorities are relative to the first production-ready release, not promises that
 
 **P2**
 - OCR for scanned books and exam papers at scale; automated content generation; large-scale external question sourcing; question marketplace.
+
+#### Import, sanitisation and manual correction workflow
+
+The import experience is a controlled editorial workflow, not a direct spreadsheet-to-live-question shortcut. The P0 sequence is:
+
+1. **Choose a target and template.** The operator selects the destination question pool, exam/subject scope and a versioned Excel/CSV template. The system explains required/optional columns, accepted question types, answer-key representation, marks, negative marks, supported media and time-field units. A mapping step detects known header aliases; unknown, duplicated or ambiguous columns require an explicit mapping rather than being silently discarded.
+2. **Upload and protect the source.** Validate file signature as well as extension, size, structure and row count. Reject malformed, encrypted or unsupported files. Reject macro-enabled workbooks; never execute macros, formulas, external links or embedded scripts. Parse the file in an isolated worker with resource/time limits. Retain the original upload as an immutable, access-controlled import artefact with a content hash, actor, timestamp, template version and parser version. Discard/retention follows the configured data-retention policy.
+3. **Create a safe working copy.** Parse into typed question records; do not use spreadsheet rendering as the source of truth. Apply deterministic, visible sanitisation to a separate working copy: normalise line endings and safe outer whitespace; apply Unicode NFC only where verified; preserve Telugu combining marks, ZWJ/ZWNJ, mathematical symbols, LaTeX delimiters and meaningful text spacing; allow-list supported rich-text markup; remove executable/scriptable markup, event-handler attributes and unsafe URL schemes; and validate media by actual file type, dimensions and size. Do not run external content. Show every content transformation that could affect the preview.
+4. **Validate fields and relationships.** Run schema, question-type, answer-key, mark, taxonomy, media, language, group/reference and duplicate checks at both row and field level. Distinguish blocking Errors, reviewable Warnings and informational notices. Provide the exact row, column/field, reason and suggested correction. Exact and likely duplicates are flagged for human resolution; they are never silently deleted or merged.
+5. **Correct in the import workspace.** Provide both a spreadsheet-style batch view and a full question editor. The operator can open a flagged row, edit the question/instruction, choices, correct answer(s), explanation, question type, marks, negative marks, tags, difficulty, language, answer-time hint and media/alt text; add a missing question; exclude a row from this batch; or apply safe bulk metadata edits to selected rows. The operator can preview the learner-facing question, including Telugu/English text, formatting, equations and images, before commit. Editing the working copy never changes the original file.
+6. **Re-verify and commit.** Re-run all affected field, cross-field and cross-row checks after an edit. Errors always block commit. Warnings must be visibly reviewed and explicitly accepted with an actor and reason by an authorised reviewer; warnings are never hidden. Show totals for imported, valid, corrected, excluded, duplicate, warning and blocked rows. Commit only the selected, validated rows as Draft/Needs Review in one auditable, idempotent operation. Publishing to a reusable pool or live test remains a separate authorised action.
+7. **Report and recover.** Produce a downloadable error/correction report with source row, field, issue code, severity and final disposition. Preserve the import job's source hash, mappings, sanitisation events, manual edits, re-verification result and commit reference. A failed or interrupted job can resume without duplicating already committed records.
+
+**Automatic sanitisation boundary:** sanitisation is for safe representation and deterministic formatting normalisation, not semantic correction. Never auto-change the question meaning, correct option, option order, answer key, marks, negative marks, subject/topic, language, difficulty or exam rules. Never silently replace unknown difficulty values with a default, infer a correct answer, invent missing options, translate text, or rewrite mathematical expressions. Uncertain or lossy cases become visible review issues. The author remains responsible for semantic correctness.
+
+**Time and duration validation:** use explicit canonical fields and units. Store optional question-level guidance as integer AnswerTimeSeconds; accept a legacy time string only when the template declares its format (for example, seconds or MM:SS). Reject ambiguous numeric/time serial values rather than guessing. Validate positive values and configured bounds for the question type. Keep TestDurationSeconds in the test/exam-template configuration, separate from per-question Answer Time; never derive the actual exam timer by summing question hints. Any imported scheduled timestamps must include an explicit offset or a declared academy timezone and must pass chronological checks. The server's test timer remains authoritative.
+
+**Benchmark and differentiation:** Learnyst's official help documents Excel template import followed by error/missing-field review, Re-Verify and Publish; its Word import documents per-question Error/Warning counters, issue markers, question exclusion and re-verification; and its Question Pool supports manual creation/editing of question text, choices, correct answers, explanations, marks, difficulty and tags. Its public documentation does not establish automatic content sanitisation. KVR should match the visible review/edit/re-verify workflow and add a documented, source-preserving sanitisation and integrity boundary rather than claiming Learnyst provides that function. See the companion [Competitor Feature Matrix and Source Register](./COMPETITOR_FEATURE_MATRIX_AND_SOURCE_REGISTER_v1.0.md).
 
 **Design rule:** support only the question types required by the initial exam catalogue. A configurable type system is useful; implementing every drag/drop, multi-input, graphical and essay format before validating demand is not.
 
@@ -562,7 +582,9 @@ Keep the existing entity inventory but ensure the canonical schema includes at l
 | Affiliate finance | AttributionEvent, CommissionRuleVersion, CommissionLedgerEntry, CommissionHold/Reversal, PayoutBatch, PayoutRecord |
 | Access | EntitlementGrant, GrantSource, ResourceAccessDecision, Revocation |
 | Revision | Bookmark, BookmarkNote, MasteryState, RevisionSession |
-| Operations | ImportJob, ImportRowError, AuditEvent, SecurityEvent, Notification, SupportTicket, ExportJob |
+| Content authoring | QuestionEditorDraft, QuestionRevision, QuestionApproval, QuestionUsageReference |
+| Import pipeline | ImportJob, ImportSourceArtifact, ImportFieldMapping, ImportRow, ImportIssue, SanitisationEvent, ImportCommit, ImportRowError |
+| Operations | AuditEvent, SecurityEvent, Notification, SupportTicket, ExportJob |
 | Integrations | ProviderAccount, WebhookEvent, ExternalIdentity, IntegrationCredentialReference |
 
 **Important invariants**
@@ -579,13 +601,24 @@ Keep the existing entity inventory but ensure the canonical schema includes at l
 - A commission is provisional until policy-defined eligibility/return windows expire; refunds, chargebacks and cancellations create traceable reversals rather than destructive edits.
 - Promotional contact permission is channel- and purpose-specific where required, revocable, checked before dispatch and separate from service-message eligibility.
 - Historical results never silently change when content is edited.
-- Each source file import has a traceable job, source, row outcomes and actor.
+- Each source file import has a traceable job, immutable original source/hash, template/parser version, field mappings, row outcomes and actor.
+- Sanitised working content never overwrites the original upload; deterministic transformations and manual edits are traceable.
+- No question is committed from an import while a blocking validation error remains; warnings require explicit authorised acceptance.
+- Import retries and commit retries are idempotent; partial failures can resume without duplicate records.
+- Question-level AnswerTimeSeconds is a hint only; TestDurationSeconds is owned by the exam/test configuration and controls the actual timer.
 
 ---
 
 ## 8. Non-functional acceptance requirements
 
 These are release gates, not optional polish.
+
+### Content import and authoring integrity
+- Test supported XLSX/CSV templates with missing/extra/duplicate headers, blank rows, malformed records, invalid question types, invalid answer keys, missing choices, duplicate questions, invalid marks, invalid taxonomy references and mixed-language content.
+- Verify safe sanitisation with script/event-handler markup, unsafe links, formula cells, embedded media, unsupported formatting and malicious or malformed files. Confirm that Telugu combining marks, ZWJ/ZWNJ, equations and supported formatting remain correct in the preview.
+- Verify time parsing with valid seconds and MM:SS values, zero/negative/out-of-range values, ambiguous strings and Excel serial values. Prove question AnswerTimeSeconds never silently changes TestDurationSeconds.
+- Verify the manual editor, row exclusion, safe bulk metadata edits, error/warning counters, warning acceptance audit, re-verification, preview and idempotent commit/retry.
+- Verify that correcting a published/used question creates a new version and preserves historical test/attempt snapshots.
 
 ### Reliability and performance
 - Establish expected concurrent candidates, peak attempts and result-generation load before choosing infrastructure.

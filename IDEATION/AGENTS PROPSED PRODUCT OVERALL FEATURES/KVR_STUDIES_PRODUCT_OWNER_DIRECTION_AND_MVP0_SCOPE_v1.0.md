@@ -1,0 +1,386 @@
+# KVR Studies — Product Owner Direction and MVP 0 First-Revenue Scope
+
+**Document:** Product-owner direction and immediate release boundary  
+**Version:** 1.0  
+**Date captured:** 27 December 2026  
+**Status:** Owner direction captured; proposed MVP 0 baseline pending explicit scope freeze  
+**Customer-facing brand:** KVR Studies  
+**Repository / engineering codename:** ELMS (retain until the owner separately approves a repository rename)  
+**Authority:** Owner's direction recorded in the 27 December 2026 discussion, read alongside the existing MVP 01 scope and competitor research  
+**Companion research:** [Product Overall Features Research and Final Proposal](./PRODUCT_OVERALL_FEATURES_RESEARCH_AND_FINAL_PROPOSAL_v1.0.md) · [Competitor Feature Matrix and Source Register](./COMPETITOR_FEATURE_MATRIX_AND_SOURCE_REGISTER_v1.0.md)
+
+---
+
+## 1. Executive decision
+
+Build **one KVR Studies exam-preparation business delivered through one website application and one Android application**. The owner operates the business and sells learning products directly to competitive-exam aspirants in Andhra Pradesh and Telangana.
+
+This is **not** a multi-academy SaaS product, white-label LMS, or software platform for sale to other coaching centres. The immediate commercial goal is to launch a small, reliable product set, earn the first revenue, learn from real learner behaviour, and reinvest revenue into the next capabilities.
+
+### Product shape
+
+| Surface | MVP 0 responsibility |
+|---|---|
+| **KVR Studies website application** | Public website and SEO pages, exam/product catalogue, learner portal, primary checkout, learner account, test-taking, results, study material and owner/admin workspace. |
+| **KVR Studies Android application** | Learner-facing companion app for sign-in, purchased-product access, practice/mock tests, results and revision. It uses the same backend and entitlements as the website. |
+| **Shared backend and database** | One source of truth for identity, exam catalogue, questions, tests, products, orders, payment status, entitlements, attempts and results. |
+| **Owner/admin workspace** | Web-based. No separate Android admin application is required for MVP 0. |
+
+The website and Android app are two clients of one KVR Studies product, not two independently operated products. Do not duplicate business rules, payment records, scoring or entitlement logic between them.
+
+## 2. Product-owner direction versus planning assumptions
+
+### 2.1 Direction supplied by the owner
+
+1. The public brand is **KVR Studies**.
+2. The business is operated by the owner for the owner's learners.
+3. The primary region is Andhra Pradesh and Telangana.
+4. The intended audience includes TET, DSC, APPSC, Police Constable, Police SI and other competitive-exam aspirants.
+5. The first commercial milestone is **MVP 0**.
+6. The owner intends to earn from MVP 0 and reinvest in later development.
+7. Both a website application and an Android application are desired.
+
+### 2.2 Recommendations made in this proposal
+
+- Treat the website as the primary discovery, marketing and checkout channel.
+- Treat Android as a shared-backend learner client; initially evaluate a consumption-only model for Google Play distribution.
+- Launch with the first exam/product packages for which content is ready and demand is strongest. The product catalogue should be extensible across the named exam families, but MVP 0 must not promise complete content coverage for every exam on day one.
+- Start with one-time purchases and free/sample products. Defer recurring subscriptions until repeat value and renewal behaviour are demonstrated.
+- Keep owner operations simple enough for one person to run. Add narrowly scoped staff permissions only when a real helper/operator needs them.
+- Keep the existing research and competitor comparison as a reference library, not as a checklist requiring every competitor feature.
+
+### 2.3 Decisions not silently assumed
+
+The owner has not yet ranked the first exam streams, confirmed the first paid packages, selected a payment gateway, or selected the Android implementation framework. These remain explicit decisions. They do not prevent defining the product direction, but they must be settled before the corresponding implementation contracts are frozen.
+
+## 3. Positioning and target market
+
+### Product category
+
+**Regional competitive-exam preparation and practice commerce.** KVR Studies helps aspirants prepare through organised question practice, exam-like mock tests, test series, current-affairs assessments and study materials.
+
+The long-term catalogue may cover:
+
+- Teacher eligibility and recruitment: AP TET, TG TET, AP DSC and Telangana DSC.
+- Public-service recruitment: APPSC and relevant Telangana public-service examinations.
+- Police recruitment: Police Constable and Sub-Inspector examinations in AP and Telangana.
+- Other relevant state and central competitive examinations as content demand and production capacity permit.
+
+The product should have one exam taxonomy and one application. An exam is a catalogue/content configuration, not a separate website or app.
+
+**Important scope distinction:** Supporting an exam category in the data model does not mean that a complete, high-quality package for every exam must exist at MVP 0 launch. Initial content breadth must follow verified learner demand and the owner's capacity to create, review and maintain accurate questions.
+
+## 4. Operating model and architecture boundary
+
+### 4.1 Single-academy ownership
+
+- One KVR Studies brand, one operator/owner organisation and one public catalogue.
+- No customer-created academies, tenant provisioning, tenant billing, tenant-level domains, white-label configuration or per-academy app builds in MVP 0.
+- Do not implement an enterprise multi-tenant permissions system merely to preserve a hypothetical SaaS future.
+- Keep authorization and data ownership clear. Add staff roles only when there is an actual operational need.
+- Reconsider multi-academy SaaS only after a separate business case, owner decision and architecture review.
+
+### 4.2 Shared application services
+
+The website and Android app must use the same authoritative services for:
+
+- Authentication and learner profile.
+- Exam, subject and topic catalogue.
+- Question bank and approved question versions.
+- Test, test-series, set and exam-template definitions.
+- Product catalogue, orders, payment verification and entitlements.
+- Test attempts, saved answers, scoring and result history.
+- Bookmarks and revision items.
+- Support requests and essential notifications.
+
+The client may present the experience differently by device, but must not calculate commercial access or final scores as an independent authority.
+
+### 4.3 Architecture choices deliberately left open
+
+Do not select a new framework, database, hosting provider, payment provider or mobile framework from this product brief alone. Inspect the current ELMS repository and its existing stack first. Prefer the smallest maintainable architecture that can serve the website and Android client through stable interfaces. Do not introduce microservices, multi-tenant abstractions, event-streaming infrastructure or a large configuration platform without a measured need.
+
+## 5. MVP 0 — first-revenue product scope
+
+MVP 0 is the smallest coherent release that lets a learner discover a KVR Studies product, register, obtain access, practise, see a trustworthy result and return; and lets the owner create products, publish them, receive payment and understand sales.
+
+### 5.1 Public website and learner web application — P0
+
+- KVR Studies home page with clear exam categories and a direct route to available products.
+- Public exam landing pages and product detail pages with exam, subjects/topics, included tests/material, language, price, validity, access conditions and support contact.
+- Search and simple filters by exam, subject and product type.
+- Mobile-first responsive design, usable on low-to-mid-range Android devices and slower connections.
+- Learner registration, sign-in, password/account recovery and profile.
+- Learner dashboard: purchased products, available tests, remaining validity where applicable, recent attempts and revision entry points.
+- Order history and clear payment/access status.
+- Terms, privacy notice, refund/contact information and help/support pages.
+- Search-engine-readable public product pages; do not make all acquisition depend on paid advertising.
+
+### 5.2 Android learner application — P0
+
+The Android app should provide the same learner identity and learning access as the website:
+
+- Sign-in and account recovery.
+- Learner home and entitled-product list.
+- Test-series navigation and test launch.
+- Reliable test player, answer saving, submission and results.
+- Explanations and revision items permitted by the learner's entitlement.
+- Access to purchased digital study material where technically and legally appropriate.
+- Essential account, privacy and support controls.
+- Basic push notifications only where they solve a real learner need and the learner has the required choice/permission.
+
+The Android app must not become a second content-management system. Content creation, imports, pricing and operational reporting stay in the web admin workspace.
+
+**Android payment policy gate:** Google Play's current guidance generally requires Play Billing when a Play-distributed app sells access to digital content or functionality inside the app. It also recognises consumption-only apps through which users sign in and access content purchased elsewhere; such an app cannot sell those digital products inside the app. India has an alternative-billing programme, but use of it requires programme enrolment and additional user-experience, trust/safety, reporting and fee requirements. Therefore:
+
+1. **MVP 0 option to evaluate first:** website checkout; Android is consumption-only and reads the same server-side entitlement after the learner signs in. Do not add an in-app external-checkout link or purchase prompt unless a policy review confirms the exact flow is permitted.
+2. **Later option:** add Google Play Billing, or evaluate India's eligible alternative-billing programme, only after comparing fees, integration effort, settlement/reconciliation and user experience.
+3. Re-check the live Play policy and programme terms immediately before Play submission. This document is product planning, not legal or platform-policy approval.
+
+Official references (accessed 27 December 2026):
+- [Google Play Payments policy](https://support.google.com/googleplay/android-developer/answer/9858738?hl=en-IN)
+- [Understanding Google Play's Payments policy — including consumption-only apps](https://support.google.com/googleplay/android-developer/answer/10281818?hl=en)
+- [India alternative-billing requirements](https://support.google.com/googleplay/android-developer/answer/13306652?hl=en)
+
+### 5.3 Question bank and content operations — P0
+
+- One central question bank reusable across tests and test series.
+- Minimum metadata: exam, subject, topic, language, difficulty, question type, source/reference and status.
+- Question statement, answer options, correct answer, explanation, marks and negative marks where relevant.
+- Start with the question types required by the first launch products; single-correct MCQ is the default starting point unless the selected exam requires another type.
+- Excel/CSV import using one canonical template.
+- Import preview, row-level validation, duplicate warning and a clear error report before questions are committed.
+- Draft/review/published status and a minimal editorial check before publishing.
+- Version published questions and answer keys so a later correction does not silently change an already completed learner attempt.
+- Manual test assembly and preview before publication.
+- Telugu and English content may be offered where it is actually prepared. The learner explicitly chooses the preferred language; do not silently switch language based on location or device.
+
+**Defer:** complex PDF/OCR/DOCX ingestion, automatic AI question generation, automatic translation, autonomous publishing and elaborate multi-stage content workflows. AI-assisted extraction, if introduced later, must create drafts for human review.
+
+### 5.4 Test and test-series delivery — P0
+
+- Standalone practice quiz/mock test.
+- Test Series → Set → Test structure where the product needs it.
+- A test can be free or paid through the product's entitlement rules.
+- Exam-specific duration, instructions, question ordering, marks, negative marks and allowed attempts.
+- Timed test mode with server-authoritative end time.
+- Save answers reliably, recover from refresh/app interruption and resume within the configured attempt policy.
+- Idempotent final submission: a retry must not create a second scored attempt or duplicate result.
+- Store the exact question, answer-key, marks and exam-rule versions used for an attempt.
+- Result with total score, correct/wrong/unanswered counts, accuracy, time spent and explanations where access is permitted.
+- Question navigation appropriate to the selected exam template.
+- Use an NTA-style CBT template only for exams where that interaction model is appropriate. Do not force all TET, DSC, APPSC and Police tests into one universal NTA interface.
+- Bookmark a question for later revision; keep a persistent bookmark distinct from an attempt-only “mark for review” state.
+
+**Defer:** adaptive testing, AI-generated personalised plans, public all-India ranks, high-stakes proctoring and complex multi-stage exam simulations unless a specific first launch product requires them.
+
+### 5.5 Products, payments and entitlements — P0
+
+Start with a small catalogue that can be sold and supported reliably:
+
+- Free sample test or sample set.
+- Paid standalone mock test.
+- Paid test series.
+- Paid digital PDF/eBook or current-affairs study pack when ready.
+- Optional flat bundle only when it materially simplifies the first offer.
+
+Commercial rules:
+- One-time payments first, with clear price, validity, included content and refund terms.
+- One simple coupon mechanism only if required for the first campaign; no stacking or complex rule engine.
+- Free enrolment must work without a payment transaction.
+- Verify payment success on the server using the gateway's verified transaction/webhook, not the client redirect alone.
+- Create the learner entitlement once per valid paid order; handle repeated webhook delivery safely.
+- Use one entitlement check for website and Android access.
+- Record payment pending, success, failure, refund and entitlement state separately.
+- Provide the owner with a way to reconcile orders and payment status.
+
+**Defer:** recurring subscriptions/autopay, nested mega-bundles, affiliate commissions, multi-level campaign engines, print-book ordering, inventory and logistics. These add operational and financial complexity before the first revenue model is proven.
+
+### 5.6 Owner/admin workspace — P0
+
+A single web-based owner workspace is sufficient at launch:
+
+- Create and edit exam categories, subjects and topics.
+- Import, review and publish questions.
+- Create tests, sets and test series; preview before publishing.
+- Create product pages, price, validity and included content.
+- View learners, orders, payment state, entitlements and attempt history.
+- Correct or unpublish faulty content without rewriting historical attempts.
+- Handle basic refunds/access corrections with an audit record.
+- View essential business and test reports.
+- Export essential learner/order/attempt data in a controlled format.
+- Manage essential support enquiries.
+
+Use the owner role first. Add a small number of least-privilege staff roles when there is a real person and responsibility to assign. Do not build four independent enterprise dashboards, SAML/SCIM, affiliate portals or granular group-level administration for a single-operator MVP.
+
+### 5.7 Learner retention, support and reporting — P0
+
+- Learner dashboard and order/attempt history.
+- Bookmarks and a simple wrong-question/retry list.
+- Essential transactional notifications: account, payment, access, test schedule/result and service notices.
+- Direct email and manual WhatsApp Business support are sufficient initially; support must be reachable and visible.
+- A simple support enquiry record or contact workflow; no full helpdesk product is required.
+- Owner reports: sales by product and date, successful/failed payments, registrations, free-to-paid movement, product activation, test starts/completions, average scores and question-quality signals.
+- Use a few actionable metrics, not a large analytics dashboard.
+
+### 5.8 Security, privacy, accessibility and operations — P0
+
+- Server-side authorization for every protected product, test, result, file, order and admin action.
+- Secure session and credential handling; rate-limit authentication and sensitive endpoints.
+- Payment details remain with the selected payment provider where possible; store verified transaction references, not card credentials.
+- Validate upload size/type and never publish an unreviewed import batch.
+- Keep a minimal audit record for price changes, publication, refunds, entitlement overrides and role changes.
+- Publish clear privacy, terms, refund and support information; minimise personal data collection.
+- Provide a documented process to handle learner data access, correction, deletion and retention requests, subject to applicable legal retention requirements.
+- Review obligations under applicable Indian data-protection law and rules with qualified counsel before launch, including any child-user scenario. Do not treat a single checkbox as a complete privacy programme.
+- Back up the database and uploaded content; rehearse at least one restore before launch.
+- Monitor application errors and payment-webhook failures.
+- Test mobile usability, keyboard access, readable contrast, form labels, screen scaling and actual Telugu/English font rendering on target devices.
+
+## 6. What is deliberately not in MVP 0
+
+| Defer until evidence justifies investment | Reason |
+|---|---|
+| Multi-academy SaaS, tenant administration and white-labeling | KVR Studies is the operator and seller; no academy customer model has been chosen. |
+| iOS application | Android is the requested mobile platform; avoid an additional platform before demand exists. |
+| Enterprise SAML SSO, SCIM and institution directory sync | Not needed for direct-to-aspirant sales. |
+| Subscription/autopay system | Prove product value and repeat purchase before recurring billing. |
+| Nested Mega Bundles and advanced coupon stacking | A small one-time catalogue is easier to sell and reconcile. |
+| Affiliate network and commission payouts | Add only when direct sales and margins are understood. |
+| Print fulfilment, warehouse and delivery tracking | Physical operations distract from digital test products. |
+| AI tutor, AI question generation, adaptive tests and AI study plans | Higher content, safety and quality risk; first build trustworthy questions and results. |
+| Video-course LMS, live classes, community, certificates and SCORM/LTI | Not required for the exam-practice and digital-material business model. |
+| Advanced leaderboards, national rankings and cohort percentiles | Need reliable population scale, privacy controls and careful interpretation. |
+| Sophisticated DRM and claims of preventing all copying | Use proportionate access controls first; no DRM can promise zero capture. |
+| Automated WhatsApp campaigns and complex notification journeys | Manual support and essential transactional notifications are enough to start. |
+| Full custom helpdesk and enterprise BI | Basic enquiry handling and a few owner metrics are enough to validate demand. |
+
+This is a deliberate reduction of scope, not a rejection of these future ideas.
+
+## 7. MVP 0 domain vocabulary and invariants
+
+Use one shared business model for web and Android. Candidate concepts:
+
+- **Exam / ExamFamily:** AP TET, TG TET, DSC, APPSC, Police Constable, Police SI and future catalogued exams.
+- **Subject / Topic:** the syllabus structure used to classify content.
+- **Question / QuestionVersion:** reusable authored item and immutable published version.
+- **Test / TestSet / TestSeries:** assessment and its optional grouping.
+- **ExamTemplate:** rules for time, navigation, scoring, sectioning and allowed attempts.
+- **Product:** purchasable/free item such as a mock test, test series or PDF pack.
+- **Order / PaymentTransaction:** commercial intent and verified payment lifecycle.
+- **Entitlement:** server-side grant that determines what the learner may access.
+- **Attempt / Answer / Result:** learner's attempt, saved response and reproducible score.
+- **Bookmark / RevisionItem:** learner's persistent revision references.
+- **SupportEnquiry / AuditEvent:** essential operations and accountability.
+
+Core invariants:
+
+1. The website and Android app resolve access from the same server-side entitlement.
+2. Client-side state or a payment success screen cannot grant paid access.
+3. One verified order/payment must not grant duplicate entitlements when webhooks retry.
+4. The final score is calculated by the server using the rules and content versions attached to the attempt.
+5. Editing a live question must not silently rewrite a completed attempt or its historic result.
+6. Bookmarking is not the same as marking a question for review during one attempt.
+7. Exam-specific behaviour belongs to an explicit template/configuration; do not encode one examination's rules as universal.
+8. The MVP has one KVR Studies operating scope; no tenant provisioning or tenant-isolation layer is required unless the owner later changes the business model.
+
+## 8. MVP 0 release acceptance gate
+
+MVP 0 is not ready merely because pages render or a test can be opened. The following end-to-end journey must work:
+
+1. A learner discovers a public KVR Studies product page on the website and understands what is included, its language, price and validity.
+2. The learner registers and can sign in on the website and Android app with the same account.
+3. The learner takes a free sample test without payment.
+4. The learner pays for a digital product through the approved website checkout flow; the backend verifies the transaction and grants access exactly once.
+5. The same entitlement is recognised on both clients.
+6. The learner starts a test, answers questions, is able to recover after a connection interruption and submits once.
+7. The server returns the expected score from the exact published question/answer-key and marking-rule versions.
+8. The learner can review permitted explanations and use bookmarks/revision.
+9. The owner can trace the order, payment, entitlement and attempt, correct content safely and see basic sales/usage reports.
+10. Backup restore, security checks, privacy/support information and the Android distribution/payment-policy review have evidence before public release.
+
+A failed payment, lost answer, duplicate attempt, incorrect score, unauthorised content access or untraceable refund is a release blocker.
+
+## 9. Delivery sequence
+
+| Slice | Outcome | Exit evidence |
+|---|---|---|
+| **0 — Offer and content readiness** | Select first saleable exam products, prepare approved questions/explanations, define price/validity and draft product pages. | A real product can be described and sold; content has an owner and review process. |
+| **1 — Shared foundation** | Identity, exam taxonomy, question/version model, product and entitlement contracts, basic admin permissions. | Contracts and key invariants are testable; no tenant/SaaS scope has slipped in. |
+| **2 — Web revenue journey** | Public site, learner web app, import/admin, test delivery, website checkout and owner reports. | Full web purchase-to-test journey passes. |
+| **3 — Android learner client** | Android sign-in, entitlement-aware catalogue and core test/result/revision experience using the shared backend. | Same test and entitlement scenarios pass on real Android devices; billing model and Play policy are cleared. |
+| **4 — Controlled pilot and launch** | Invite a limited initial learner group, handle support, measure conversion and fix correctness/usability defects. | Owner reviews real sales, completion, support burden, payment reconciliation and product feedback before expanding. |
+
+Build and verify shared backend contracts before duplicating client-facing functionality. The Android client can be developed alongside the web app once the required APIs and behaviour are stable.
+
+## 10. Business metrics for reinvestment decisions
+
+Measure a small funnel and operational health from the first pilot:
+
+- Public product-page visits → registrations → free-test starts → free-test completions → paid orders.
+- Successful payment rate, failed/pending payment count, refunds and payment-to-entitlement delay.
+- First paid-product activation, test starts, test completions and repeat attempts.
+- Gross sales and net receipts after gateway charges, refunds and applicable taxes.
+- Revenue by exam family and product.
+- Support enquiries per paying learner and owner time spent on manual operations.
+- Content defects, answer-key corrections and test-session failures.
+
+Do not invent success thresholds before a baseline exists. Set targets after the first real cohort. Reinvest in features that improve acquisition, purchase conversion, learner completion, repeat purchase, reliability or reduce the owner's operating burden.
+
+## 11. Open owner decisions before scope freeze
+
+1. Which one to three exam streams have the strongest ready-to-sell content and demand for the first launch?
+2. Which actual paid products, prices and validity periods will be in the first catalogue?
+3. Which languages and question types are present in those first products?
+4. Which website payment gateway and authentication method give acceptable fees, reliability and support?
+5. Will Android launch as consumption-only first, or will the owner fund and operate an in-app billing route after reviewing the applicable Play programme?
+6. Which Android framework/distribution method fits the existing repository and available implementation capability?
+
+These are bounded launch decisions, not a reason to turn MVP 0 into a broad discovery or SaaS project.
+
+## 12. Key risks and controls
+
+| Risk | MVP 0 control |
+|---|---|
+| Too many exam streams delay launch | Prioritise only content-ready saleable packages; keep catalogue extensible. |
+| Poor question quality damages trust | Human review, import preview, versioned answer keys and correction workflow. |
+| Lost answers or incorrect scores | Server-authoritative attempt state, autosave/resume, idempotent submission and reproducible scoring. |
+| Duplicate or incorrect payment grants | Verified webhooks, idempotency and order/entitlement reconciliation. |
+| Android billing-policy violation | Consumption-only option or compliant billing programme; review current policy before submission. |
+| One-person operations become overloaded | Simple admin workflows, bulk Excel/CSV import and limited support/analytics. |
+| Privacy/security incident | Data minimisation, access controls, secure uploads, backups, audit records and legal review. |
+| Premature platform complexity consumes budget | No multi-tenancy, microservices, AI automation, enterprise SSO or advanced marketing engine in MVP 0. |
+
+## 13. Relationship to earlier documents
+
+- [MVP 01 Full Scope Definition v3.0](../MVP%2001%20Full%20Scope%20Definition.md) remains preserved as the earlier broad requirements baseline. It is **not** a requirement to ship every listed P0 item in MVP 0. The MVP 0 exclusions and reductions in this document govern immediate planning where the documents differ.
+- [Product Overall Features Research and Final Proposal v1.0](./PRODUCT_OVERALL_FEATURES_RESEARCH_AND_FINAL_PROPOSAL_v1.0.md) remains the broad feature and strategic research inventory. This document resolves its business-model question as one owner-operated KVR Studies academy and defines the smaller MVP 0 release boundary.
+- [Competitor Feature Matrix and Source Register v1.0](./COMPETITOR_FEATURE_MATRIX_AND_SOURCE_REGISTER_v1.0.md) remains a reference for market expectations, not a mandate to copy competitors.
+- No document in this change authorises a production deployment, irreversible platform choice, paid vendor commitment, or merge to the protected/default branch.
+
+## 14. Repository skills used
+
+The following repository skills were read and applied to this product-direction and documentation change:
+
+| Skill | Application in this work |
+|---|---|
+| `.agents/skills/agentic-engineering-orchestrator` | Selected the new-product workflow and the smallest relevant skill set. |
+| `.agents/skills/repository-discovery` | Rechecked repository, branch, authority documents, skills and current PR before editing. |
+| `.agents/skills/product-discovery` | Separated owner direction, learner market, commercial outcome, assumptions, constraints and non-goals. |
+| `.agents/skills/research-source-verification` | Reused the competitor source register and verified current Google Play billing guidance from official sources. |
+| `.agents/skills/specification-contracts` | Defined MVP 0 scope, invariants and observable end-to-end release criteria. |
+| `.agents/skills/domain-modeling` | Defined the shared exam, question, test, product, order, entitlement and attempt vocabulary. |
+| `.agents/skills/architecture-decisions` | Compared one shared backend with separate client logic; kept framework/vendor choices open pending repository evidence. |
+| `.agents/skills/task-planning` | Sequenced offer readiness, shared foundation, web revenue journey, Android client and pilot. |
+| `.agents/skills/accessibility-localization` | Included responsive mobile use, manual language choice and real Telugu/English rendering checks. |
+| `.agents/skills/security-privacy-review` | Included server-side access, payment verification, data minimisation, privacy, backups and Play policy controls. |
+| `.agents/skills/simplify-change` | Removed premature SaaS, enterprise, automation and analytics complexity from MVP 0. |
+| `.agents/skills/documentation-adr-maintenance` | Recorded decision rationale, alternatives and the conditions for revisiting choices. |
+| `.agents/skills/source-control-governance` | Preserved the default branch and kept the work on the existing review branch; host-only protections remain unverified. |
+| `.agents/skills/change-request-workflow` | Updated the existing draft PR for owner review; did not merge it. |
+| `.agents/skills/verification-loop` | Verified file content, links/sections, changed paths and PR state. No application build or runtime tests were claimed because this is a documentation-only change. |
+
+**Additional external guidance:** The `karpathy-guidelines` skill from [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills/tree/main/skills/karpathy-guidelines) was applied to keep assumptions visible, avoid overengineering and make the repository edit surgical. It is separate from the ELMS repository's `.agents/skills/` catalogue.
+
+---
+
+**Proposed product principle:** Build the smallest KVR Studies product that can reliably sell, deliver and improve exam preparation for real AP and Telangana learners. Let evidence and revenue earn the next layer of complexity.

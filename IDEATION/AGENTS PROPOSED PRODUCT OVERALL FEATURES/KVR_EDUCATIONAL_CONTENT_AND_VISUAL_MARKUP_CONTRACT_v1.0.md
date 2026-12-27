@@ -17,6 +17,10 @@
 | 1.0 | 2026-12-28 | Established the semantic educational markup, canonical content representation and typed visual-renderer contract. |
 | 1.1 | 2026-12-28 | Added subject-wise Biology, Physics, Geography, History and Polity coverage, factual provenance requirements and dependency/licence gates. |
 
+## Dependency and data-governance register
+
+The versioned candidate inventory, upstream evidence requirements, data and tile-service constraints, runtime boundaries and explicit owner-decision ledger are maintained in the [KVR Renderer, Dependency and Map-Data Licence Register](./KVR_RENDERER_DEPENDENCY_AND_MAP_DATA_LICENCE_REGISTER_v1.0.md). A candidate appearing in this contract is not thereby selected, licensed for KVR's distribution model, approved or installed. Exact release and asset-level evidence must be recorded in that register before adoption.
+
 ## 1. Decision
 
 KVR Studies will support **LLM-authored structured educational content with controlled visual markup and typed visual objects**.

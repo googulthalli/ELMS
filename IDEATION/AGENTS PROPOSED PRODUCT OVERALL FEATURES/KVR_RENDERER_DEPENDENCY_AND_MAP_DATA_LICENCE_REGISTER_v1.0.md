@@ -255,7 +255,7 @@ The official Node.js release table was consulted in the earlier round, but its e
 **Disposition:** T5 remains NOT COMPLETE. This addendum improves source/release evidence and corrects the Node constraint; it does not select, approve, install or execute dependencies.
 
 
-## 12. Supplemental public-registry evidence — WP-H3 (28 December 2026)
+## 12. Supplemental public-registry evidence — WP-H3 (historical evidence dates corrected in Revision 1.6)
 
 **Evidence provenance correction — 2026-12-27T23:04:03Z (UTC):** this is the first explicit builder UTC timestamp for the current correction session. The original §12 web/PyPI page fetch times from the earlier round cannot be reconstructed from retained command logs. Accordingly, all historical references to `accessed 2026-12-28` or `auditor-fetched 2026-12-28` are **not accepted as verified observation dates**. They are marked `date unverified` below where they refer to historical observations. The audit record identifies specific facts re-checked on 2026-12-27 UTC, attributed to audit observation `2026-12-27T22:52:35Z` (UTC); do not conflate that observation timestamp with the exact fetch time for each external source.
 
@@ -267,7 +267,7 @@ No package was downloaded, installed, imported or executed. No renderer, build o
 
 | Field | Exact endpoint / value | Disposition |
 |---|---|---|
-| Registry source | [https://registry.npmjs.org/katex/0.19.4](https://registry.npmjs.org/katex/0.19.4) | Exact version endpoint; independently re-verified in audit observation `2026-12-27T22:52Z` UTC; per-request time unrecorded |
+| Registry source | [https://registry.npmjs.org/katex/0.19.4](https://registry.npmjs.org/katex/0.19.4) | Exact version endpoint; independently re-verified in audit observation `2026-12-27T22:52:35Z` (UTC); per-request time unrecorded |
 | Version / licence | `0.19.4` / MIT | Auditor-supplied registry metadata |
 | `dist.integrity` | `sha512-A6BFAST8DIJsneMOcyX59AYfUi7CMul1Mr37YVBLGtXNaSvhY0LBLZPffzlrLtWz2eAtV2DYrR6RkK1rvq2aXw==` | Auditor-supplied; reconcile against any future resolver lock |
 | `dist.tarball` | [https://registry.npmjs.org/katex/-/katex-0.19.4.tgz](https://registry.npmjs.org/katex/-/katex-0.19.4.tgz) | Auditor-supplied URL; no tarball downloaded or inspected |
@@ -361,7 +361,7 @@ Redis 8 is not automatically the preferred choice. Valkey remains an alternative
 | Nine Matplotlib direct dependency licences/metadata | PARTIAL — eight observed at current PyPI pages, packaging not verified; none resolved/pinned to a Matplotlib-compatible release set |
 | PostgreSQL 16/19 support lifecycle | PASS for versioning table comparison; no database choice |
 | Redis 8 licences and historical version distinctions | PASS for official Redis statements; no distribution selection |
-| Valkey exact release/licence | NOT VERIFIED — lead only |
+| Valkey exact release/licence | PASS for inspected tag `9.2.2` (BSD 3-Clause); any subsequently selected tag must be rechecked |
 
 **T5 remains NOT COMPLETE.** No package has been approved or installed, no lockfile has been generated, and no renderer or test has been executed. Issue #5 remains a hard blocker for platform-specific resolution and for a final dependency recommendation.
 

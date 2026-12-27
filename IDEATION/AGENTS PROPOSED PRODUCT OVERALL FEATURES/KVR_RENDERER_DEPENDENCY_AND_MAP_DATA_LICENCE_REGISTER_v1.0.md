@@ -1,7 +1,8 @@
 # KVR Renderer, Dependency and Map-Data Licence Register
 
 **Document:** Renderer, dependency, font, dataset and map-service register  
-**Version:** 1.0 (initial evidence-led inventory)  
+**Version:** 1.0  
+**Revision:** 1.1 — added P0 exact-release, integrity, licence, direct-dependency and font evidence; no dependency approved  
 **Date:** 28 December 2026  
 **Status:** Draft register — no dependency, asset, service or distribution choice is approved by this document.  
 **Parent tracking:** [ELMS issue #3 — T5](https://github.com/googulthalli/ELMS/issues/3)  
@@ -33,10 +34,24 @@ Every candidate needs: exact component/source; selected version and pin state; c
 
 | Candidate / source | Version / pin status | Candidate licence lead (not verified for a selected release) | Role | Phase | Runtime surface | Obligations / evidence still required | Owner approval |
 |---|---|---|---|---|---|---|---|
-| KaTeX | TBD / not selected | MIT (verify exact package + bundled assets) | TeX renderer | P0 | Local/batch import or publish | Exact package integrity, CSS/fonts, notices, supported assets, web/Android bundling | No; evidence needed |
-| KaTeX bundled fonts/assets | Per exact KaTeX release; TBD | Asset-specific; inspect every font/file | Font/render asset | P0 | Bundled static client/render assets | Font licence, embedding, modification and redistribution terms; notices | No; evidence needed |
-| Matplotlib | TBD / not selected | BSD-compatible (verify release and wheels) | Static chart/plot renderer | P0 | Local/batch | Python/runtime support, wheels, transitive packages, bundled fonts and output asset policy | No; evidence needed |
-| KVR-controlled SVG primitive renderer | Internal implementation; version TBD | Repository-owned code; confirm contributor and third-party asset provenance | Renderer | P0 | Local/batch | Establish implementation dependencies; SVG sanitisation, resource limits, no raw author-supplied paths/scripts | No; owner/technical confirmation |
+| KaTeX | Upstream v0.19.4 tag/release verified (2026-12-27); candidate only, not KVR-selected or pinned | MIT verified in v0.19.4 package.json and LICENSE; bundled font assets are assessed separately | TeX renderer | P0 candidate | Local/batch import or publication preparation | GitHub release artifact SHA-256 and source tag recorded in §3.1; npm registry archive integrity and final bundle policy still pending | No; technical and owner selection required |
+| KaTeX bundled fonts/assets | v0.19.4 source tree inspected; 60 font files in TTF/WOFF/WOFF2 formats | No per-font licence file identified in the font directory or font-generation README; MIT code licence is not assumed to cover font assets | Font/render assets | P0 candidate | Bundled static render assets | Trace each font family's source/licence; confirm embedding, subsetting, redistribution and notices before bundling | No; evidence incomplete |
+| Matplotlib | Upstream v3.11.2 tag/source release verified; candidate only, no target wheel selected | Source states Matplotlib License Agreement; PyPI classifier says Python Software Foundation License. Do not relabel as BSD or assign an SPDX ID without review | Static chart/plot renderer | P0 candidate | Local/batch import/publication worker | PyPI sdist SHA-256 and provenance, signed tag and exact runtime/build constraints recorded in §3.1; target wheel and transitive resolution pending | No; owner selection after target runtime |
+| commander.js | 15.0.0 resolved in KaTeX v0.19.4 pnpm lock; KaTeX package declares ^15.0.0 | MIT verified at upstream v15.0.0 package.json and LICENSE | KaTeX npm package direct dependency (CLI support; runtime necessity for KVR must be assessed) | P0 package dependency | Package install/build; may not be needed in a custom client bundle | Lock integrity SHA-512 recorded in §3.1; Node engine >=22.12.0; no Node runtime selected for KVR | No; include only if required by chosen package path |
+| Matplotlib — contourpy | Upstream requirement >=1.0.1 in v3.11.2; exact resolution TBD | Not assessed at an exact release | Direct runtime dependency | P0 dependency chain | Local/batch | Exact package release, registry digest, licence, native/transitive chain and supported runtime required | No; evidence needed |
+| Matplotlib — cycler | Upstream requirement >=0.10 in v3.11.2; exact resolution TBD | Not assessed at an exact release | Direct runtime dependency | P0 dependency chain | Local/batch | Exact package release, registry digest, licence and transitive chain required | No; evidence needed |
+| Matplotlib — fontTools | Upstream requirement >=4.28.2 in v3.11.2; exact resolution TBD | Not assessed at an exact release | Direct runtime dependency / font processing | P0 dependency chain | Local/batch | Exact package release, registry digest, licence and font-processing data/asset obligations required | No; evidence needed |
+| Matplotlib — kiwisolver | Upstream requirement >=1.3.1 in v3.11.2; exact resolution TBD | Not assessed at an exact release | Direct runtime dependency / layout solver | P0 dependency chain | Local/batch | Exact package release, registry digest, licence and native wheel compatibility required | No; evidence needed |
+| Matplotlib — NumPy | Upstream requirement >=1.25 in v3.11.2; exact resolution TBD | Not assessed at an exact release | Direct runtime dependency / numerical array layer | P0 dependency chain | Local/batch | Exact package release, registry digest, licence, BLAS/runtime build and native wheel compatibility required | No; evidence needed |
+| Matplotlib — packaging | Upstream requirement >=20.0 in v3.11.2; exact resolution TBD | Not assessed at an exact release | Direct runtime dependency / metadata utility | P0 dependency chain | Local/batch | Exact package release, registry digest, licence and transitive dependencies required | No; evidence needed |
+| Matplotlib — Pillow | Upstream requirement >=9 in v3.11.2; exact resolution TBD | Not assessed at an exact release | Direct runtime dependency / raster image I/O | P0 dependency chain | Local/batch | Exact package release, registry digest, licence, native codec build and bundled codec obligations required | No; evidence needed |
+| Matplotlib — pyparsing | Upstream requirement >=3 in v3.11.2; exact resolution TBD | Not assessed at an exact release | Direct runtime dependency / parser | P0 dependency chain | Local/batch | Exact package release, registry digest, licence and transitive dependencies required | No; evidence needed |
+| Matplotlib — python-dateutil | Upstream requirement >=2.7 in v3.11.2; exact resolution TBD | Not assessed at an exact release | Direct runtime dependency / date utilities | P0 dependency chain | Local/batch | Exact package release, registry digest, licence and tz/data obligations required | No; evidence needed |
+| Matplotlib source-build — meson-python | Upstream build requirement >=0.13.2, excluding 0.17.x; exact resolution TBD | Not assessed at an exact release | Build-time dependency (only when building from source) | P0 source-build chain | Build environment only | Exact package release, registry digest, licence and build backend provenance required | No; not required if approved wheel path is used |
+| Matplotlib source-build — pybind11 | Upstream build requirement >=2.13.2, excluding 2.13.3; exact resolution TBD | Not assessed at an exact release | Build-time dependency (only when building from source) | P0 source-build chain | Build environment only | Exact package release, registry digest, licence and native compilation implications required | No; evidence needed |
+| Matplotlib source-build — setuptools_scm | Upstream build requirement >=7 and <10; exact resolution TBD | Not assessed at an exact release | Build-time versioning dependency (only when building from source) | P0 source-build chain | Build environment only | Exact package release, registry digest and licence required | No; evidence needed |
+| Matplotlib bundled fonts and PDF metrics | v3.11.2 source tree inspected | Mixed: DejaVu/Bitstream Vera + Arev notices; STIX OFL 1.1; Adobe PDF core font metrics terms; Computer Modern and LastResortHE still unreviewed | Font assets and font metrics | P0 candidate assets | Bundled render worker / generated static output | Preserve notices; respect font reserved names, no stand-alone font sale; retain Adobe readme with AFM; complete remaining asset-level review before distribution | No; evidence incomplete |
+| KVR-controlled SVG primitive renderer | No implementation version or source identified in this repository | Internal licence/provenance cannot be audited until implementation source is located | Renderer | P0 required capability, implementation absent here | Intended local/batch | Current ELMS tree contains KVR specifications and the agent-skills pack, but no KVR app source, runtime manifest or SVG renderer implementation; dependency graph and build/security checks are therefore BLOCKED | No; technical owner must identify/establish implementation repo |
 | Biopython | TBD / not selected | Biopython License Agreement; file-level notices may differ | Data parsing / bioinformatics only | P1 selective | Local/batch data preparation | Exact release and per-file licence review; never classify as a general anatomy renderer | No; evidence needed |
 | DNA Features Viewer | TBD / not selected | MIT lead | DNA sequence-feature plot renderer | P1 selective | Local/batch | Exact release, Matplotlib integration, output and asset attribution | No; evidence needed |
 | ETE Toolkit | TBD / not selected | GPL-3.0 lead; verify exact distribution | Phylogenetic / hierarchy tree renderer | P1 conditional | Local/batch | GPL distribution/linking analysis for KVR's actual deployment and packaging model | **No; explicit owner/legal sign-off required** |
@@ -71,6 +86,55 @@ Every candidate needs: exact component/source; selected version and pin state; c
 | Fonts beyond KaTeX bundle | Exact font family/file/version TBD | Per-font licence; never infer from family name | Typography assets | P0/P1 as required | Bundled static rendering assets | Embedding, redistribution, subsetting, modification, app bundling and notice requirements | No; evidence needed |
 | Python runtime and packaging toolchain | Actual repo/runtime TBD | Runtime/tool-specific | Runtime and build dependencies | Per phase | Build/import worker only | Version, distribution licence, security updates, lockfile and reproducibility | No; technical owner decision |
 | Local GeoJSON fixtures / other subject datasets | Exact file provenance TBD | Per dataset | Synthetic/third-party data | P0 fixture pack | Bundled offline fixture inputs | Per-file origin, licence, attribution, modification and data correctness | No; evidence needed |
+
+### 3.1 Verified P0 upstream evidence snapshot — 28 December 2026
+
+This section records source evidence discovered for P0 candidates. It does **not** select a runtime, approve a dependency, authorise installation, or close T5. Release artefact checksums identify the published artefact only; they do not replace a platform-specific lockfile or verify the local installed bytes.
+
+#### KaTeX v0.19.4 candidate
+
+| Evidence item | Observed source evidence | Disposition |
+|---|---|---|
+| Upstream identity | [KaTeX/KaTeX](https://github.com/KaTeX/KaTeX), release [v0.19.4](https://github.com/KaTeX/KaTeX/releases/tag/v0.19.4), published 2026-12-27 | Exact release identified |
+| Source tag | Tag points to commit `001dd91dfb970613a91b66b8081a2fa195d418dd` | Source identity recorded; no build executed |
+| Package metadata | `package.json` at tag v0.19.4 declares name `katex`, version `0.19.4`, licence MIT and dependency `commander ^15.0.0` | MIT source declaration verified |
+| Licence file | `LICENSE` at tag v0.19.4 (Git blob `37c6433e3bedca7a97e08fe35d98582a5f7bac0c`) | MIT notice verified for project source; does not settle bundled-font asset licences |
+| GitHub release archive | `katex.tar.gz`, 1,320,598 bytes, SHA-256 `4a3bd3e0e761f6f1a3232473451f0c9b6b5a93bc23d811d37528835b805e59f7` | Release artefact digest recorded |
+| Alternate archive | `katex.zip`, 1,348,436 bytes, SHA-256 `8652f6b158aa685ac075e0012d1a78033cf664c780e25e3c6eca353f9c7f16b1` | Release artefact digest recorded |
+| Direct package dependency | KaTeX v0.19.4 `pnpm-lock.yaml` resolves `commander@15.0.0` with integrity `sha512-z67u4ZhzCL/Tydu1lJARtEZYWbWaN7oYLHbsuzocr6y4N6WZAagG3RQ4FW61V1/0+jImpj293XfrcYnd1qxtPg==` | Exact lockfile resolution and integrity observed |
+| Commander upstream | [tj/commander.js v15.0.0](https://github.com/tj/commander.js/tree/v15.0.0); package metadata and LICENSE declare MIT; package engine is Node `>=22.12.0` | Dependency licence/engine lead verified; KVR's need for this CLI dependency remains to be decided |
+| Bundled fonts | Tag v0.19.4 contains 60 files in `fonts/`, in TTF, WOFF and WOFF2 formats. `dockers/fonts/README.md` describes font generation but does not establish font licences. | **BLOCKED:** individual font-source licences, redistribution and embedding obligations not yet established. Do not assume the KaTeX MIT code licence covers all fonts. |
+| npm registry archive integrity | npm package page lists 0.19.4; no npm tarball `dist.integrity` value captured in this audit | **Evidence gap:** do not substitute CDN SRI hashes for npm tarball integrity |
+
+#### Matplotlib v3.11.2 candidate
+
+| Evidence item | Observed source evidence | Disposition |
+|---|---|---|
+| Upstream identity | [matplotlib/matplotlib](https://github.com/matplotlib/matplotlib), release [v3.11.2](https://github.com/matplotlib/matplotlib/releases/tag/v3.11.2), published 2026-09-11 | Exact release identified |
+| Signed source tag | Tag object `9cd90a6c5ed35c3988b1f585a78b2d8ab5565a84` points to commit `d3ca9172e392048ec242b90e8423e88d1a3000b2`; GitHub reports valid verified signature | Tag signature evidence observed |
+| PyPI source distribution | [matplotlib 3.11.2 on PyPI](https://pypi.org/project/matplotlib/3.11.2/); `matplotlib-3.11.2.tar.gz`, 32.7 MB; SHA-256 `cec596316640f2b394b8f0daa0ea61a8eae82d017b620b9f202befb972a59ea4` | Exact source-artifact digest recorded |
+| PyPI provenance | Trusted Publishing provenance points to `matplotlib/matplotlib-release`, commit `fff09636d5353c08fe78496dfdb7d2195cd976db`, workflow `.github/workflows/wheels.yml`; PyPI verified provenance on 2026-09-11 | Provenance metadata observed; this is not a security audit |
+| Exact licence | v3.11.2 `pyproject.toml` references `LICENSE/LICENSE`; that file is the Matplotlib License Agreement. PyPI labels it “Python Software Foundation License”. | Source-stated licence text reviewed; do not call it BSD-compatible by assumption or invent an SPDX identifier |
+| Python compatibility | `requires-python >=3.11`; classifiers listed for Python 3.11, 3.12, 3.13 and 3.14 | Python 3.15 compatibility is not established by these classifiers; target runtime not selected |
+| Runtime requirements | Exact upstream minimums are listed in the register rows above: contourpy, cycler, fontTools, kiwisolver, NumPy, packaging, Pillow, pyparsing and python-dateutil | Direct constraints verified from v3.11.2 `pyproject.toml`; exact transitive versions/licences are not resolved |
+| Source-build requirements | meson-python, pybind11 and setuptools_scm constraints are listed in the register rows above | Build-only dependencies; unnecessary if an approved compatible wheel is selected, but wheel choice depends on target platform/runtime |
+| Bundled fonts/metrics | v3.11.2 includes DejaVu/Bitstream Vera + Arev notices, STIX with OFL 1.1, Adobe PDF core font metrics terms, Computer Modern files and LastResortHE | DejaVu, STIX and PDF core notice requirements were inspected; Computer Modern and LastResortHE still require asset-level review |
+| Target wheel integrity | No KVR target OS/architecture/interpreter has been established | **BLOCKED:** no wheel chosen, pinned or approved |
+
+#### Repository implementation boundary
+
+The inspected ELMS tree at commit `75fb33a83cc6bcff0fd5f57e1ecf9caadde43187` contains product specifications under `IDEATION/` and the Universal Agentic Engineering Skills Pack. The only files matching application/source implementation extensions in the full tree were the skills validator and two YAML templates under `docs/agent-skills/`. No KVR application source tree, runtime manifest, dependency lockfile, client project, backend project or renderer implementation was found.
+
+Therefore:
+- KVR's actual web/backend/Android runtime and build topology are **UNKNOWN** in this repository.
+- The KVR SVG renderer is a specified capability, not an implementation verified here.
+- A platform-specific Matplotlib wheel cannot be chosen responsibly from this repo alone.
+- The release evidence above is a source candidate record, not permission to install, integrate or publish these packages.
+
+#### P0 boundary clarification
+
+The minimal P0 fixture path is KaTeX + Matplotlib + a KVR-controlled SVG primitive implementation. Graphviz is not a mandatory P0 dependency for the current Polity fixture; POL-001 uses KVR SVG primitives. NetworkX is not the layout engine. Geography P0 uses synthetic local GeoJSON without map tiles. Any optional Graphviz, GIS, scientific-computation or advanced subject adapter remains a separately evidenced/approved extension.
+
 
 ## 4. Mandatory role boundaries
 
@@ -133,6 +197,7 @@ A source URL alone is not sufficient evidence that an exact release has been aud
 | Revision | Date | Summary |
 |---|---|---|
 | 1.0 | 2026-12-28 | Created initial candidate register from the KVR visual-markup and zero-budget rendering contracts. Exact versions and licences remain unverified until release-specific evidence is recorded; no candidate is approved. |
+| 1.1 | 2026-12-28 | Added upstream P0 release/tag evidence, source artefact hashes, KaTeX/Commander and Matplotlib dependency constraints, Matplotlib licence/font findings, and the missing-application-source boundary. No package was selected, installed or approved. |
 
 ## 10. Primary source pointers from the KVR contracts
 

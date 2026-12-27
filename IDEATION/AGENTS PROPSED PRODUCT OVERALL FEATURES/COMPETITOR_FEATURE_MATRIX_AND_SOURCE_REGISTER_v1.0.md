@@ -84,7 +84,9 @@ Sources underpinning this matrix are listed in Section 6. A feature is not descr
 - Timed mock tests with exam templates and free/paid product options.
 - Test Series → Set → Test hierarchy.
 - Question Pool with question type, difficulty, tags, usage counts and learner answer distribution.
-- Import from Excel/Word and import validation/reverification.
+- Excel and Word bulk imports with template-driven field structures, error/missing-field diagnostics, a Re-Verify step and explicit Publish action.
+- Word import review with per-question Error/Warning counters, issue markers, row exclusion, blocking-error handling and re-verification before publishing.
+- Question Pool manual authoring and editing: question stem, choices, correct answer, explanation, marks, difficulty and tags; question usage list helps identify where a question has been reused.
 - Question-level, section-level, topic-level and learner-level reporting.
 - Roles/sub-admins, custom permissions, learner filters and exports.
 - Sellable eBooks, pricing plans, coupons, bundles, DRM and marketing automation.
@@ -92,7 +94,13 @@ Sources underpinning this matrix are listed in Section 6. A feature is not descr
 **Implication for ELMS**
 Learnyst defines the relevant baseline. ELMS should not launch without question pools, exam templates, series hierarchy, test analytics, imports, role controls and entitlement-enforced product delivery. Differentiation should be in the reliability of exam attempts, content/version governance, transparent analytics, learner revision and lower operational friction.
 
-**Caveat**
+**Import-specific caveats**
+- Learnyst's Excel help describes template upload, review of errors/missing parameters, correction of the workbook, Re-Verify and Publish. Its Word help describes per-question Errors and Warnings, issue markers, deleting/excluding a question from the batch, fixing blocking errors and re-verifying before Publish. The Question Pool also supports manual create/edit and a question-usage list.
+- The public help documents do not establish that Learnyst automatically sanitises untrusted markup or preserves an immutable source file plus a transformation audit. Do not attribute those controls to Learnyst; KVR's proposed sanitisation boundary is an additional design requirement.
+- Time semantics need care: Learnyst labels Word-import Answer Time as a suggested guideline and not enforced. Its mock-test Word-import troubleshooting also tells admins to check the actual test duration after import because Answer Time values may have affected the configured duration in the illustrated case. KVR should keep question AnswerTimeSeconds separate from TestDurationSeconds and never infer the exam timer from per-question hints.
+- Learnyst's Word-import guide says to keep a Question Pool Word import under 550 questions, while its separate maximum-limits page lists 1,000 questions per Excel/Word Question Pool import; it separately lists 550 questions per Mock Test. Treat this as a public-documentation inconsistency/context distinction and verify in a live vendor account before relying on a limit.
+
+**General caveat**
 Learnyst's public mock-test and pricing pages demonstrate product breadth, not proof that all features behave correctly in every tier or every device. The current public pricing routes show materially different price/plan packaging; obtain an exact written quote and feature entitlement sheet before using its price as a fixed benchmark.
 
 ### 3.2 Graphy — creator commerce and question-bank benchmark
@@ -196,8 +204,14 @@ A flat subscription, monthly fee plus percentage, and payment-processing fee are
 | Test series | https://support.learnyst.com/overview-of-test-series | Series → Set → Test product hierarchy |
 | Create test series | https://support.learnyst.com/create-a-test-series | Sets, tests, pricing and publish lifecycle |
 | Question pool | https://support.learnyst.com/overview-of-the-question-pool | Taxonomy, question usage, used/unused counts, correctness insights, grouping and reuse |
-| Pool import | https://support.learnyst.com/import-questions-from-the-excel-to-the-question-pool | Excel template, validation errors, reverify and publish |
-| Mock-test import | https://support.learnyst.com/import-quiz-questions-from-the-excel-for-mock-test | Excel mock-test import and reverify workflow |
+| Pool import | https://support.learnyst.com/import-questions-from-the-excel-to-the-question-pool | Excel template, errors/missing-parameter review, correct source workbook, Re-Verify and Publish |
+| Word question-pool import | https://support.learnyst.com/import-questions-from-the-word-documents-to-the-question-pool | Word template to filtered HTML, supported question fields/types, Error/Warning counters, issue markers, row exclusion, reverify and publish |
+| Manual question creation | https://support.learnyst.com/add-questions-manually-to-the-question-pool | Manual question builder, question type, choices, correct answer, explanation, marks, negative marks, difficulty, guideline time and tags |
+| Question-pool editing | https://support.learnyst.com/edit-questions-in-the-question-pool | Edit question text, choices, correct answer, explanation, marks, difficulty and tags; view Question Usage List |
+| Question-pool overview | https://support.learnyst.com/overview-of-the-question-pool | Create/import/manual editing, reusable pool, grouping, usage and learner answer insights |
+| Import limits | https://support.learnyst.com/maximum-allowed-limits-in-products | Public maximums include 1,000 Excel/Word questions per Question Pool import and 550 questions per Mock Test; compare with Word guide's under-550 instruction |
+| Mock-test import | https://support.learnyst.com/import-quiz-questions-from-the-excel-for-mock-test | Excel mock-test import, error/missing-field review, correction, re-verification and publish |
+| Word mock-test import | https://support.learnyst.com/import-quiz-questions-from-the-word-document-for-mock-test | Word template import, review/editor, issue correction, re-verification and publish; troubleshooting notes the need to check test duration after import |
 | Question export | https://support.learnyst.com/export-mock-tests-questions-and-answers | Export fields: type, tags, marks, difficulty, explanation, options |
 | Result report | https://support.learnyst.com/understand-your-learners-mock-test-result-page | Question report, time/score analysis, topic/difficulty report and learner comparison |
 | Test analytics | https://support.learnyst.com/analyse-test-performance-with-quiz-insights | Answer distribution, section/learner reports, average time and correction use cases |
@@ -282,6 +296,9 @@ These community items are hypotheses for product discovery, not sufficient evide
 - Vendor pricing may depend on annual commitment, GST, transaction share, minimum fee, gateway charges, onboarding, app store or add-ons.
 - Public claims about number of learners, institutions, questions, uptime, security or AI quality were not independently audited.
 - The shortlist is selected for product relevance, not market-share ranking.
+- Learnyst import/editor observations are based on the linked public Help Center documentation accessed 28 December 2026. Documentation describes workflows and stated limits; it does not prove every tier/account has identical entitlements.
+- The Learnyst Word-import page and maximum-limits page present different Question Pool Word batch limits (under 550 versus 1,000). The proposal records this discrepancy instead of choosing one value without a live tenant check.
+- No public Learnyst source located in this review explicitly describes automatic security sanitisation of imported content; sanitisation in the KVR proposal is an independent requirement, not a claimed competitor feature.
 - The ELMS owner should conduct a scripted demo/POC of the exact high-risk flows: answer autosave/resume, duplicate submit, server timeout, test versioning, question import preview, question report, entitlement at bookmark/PDF open, refund/chargeback, role scope, CSV export and account/attempt deletion.
 
 **Recommended POC scoring:** correctness and reliability 35%; exam/test features 25%; learner analytics and revision 15%; security/governance/data portability 15%; cost/support/integration 10%. The owner should adjust weights based on the first target buyer and exam catalogue.

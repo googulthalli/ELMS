@@ -2,8 +2,8 @@
 
 **Document:** Renderer, dependency, font, dataset and map-service register  
 **Version:** 1.0  
-**Revision:** 1.5 — added WP-R1 exact npm registry evidence, NumPy Python-support boundary and Valkey licence lead; no dependency approved  
-**Date:** 28 December 2026  
+**Revision:** 1.6 — corrected unverifiable historical dates and upgraded provenance for facts re-verified on 2026-12-27 UTC; no dependency approved  
+**Date:** Date unverified — historical register creation time is not reconstructable from the retained evidence.  
 **Status:** Draft register — no dependency, asset, service or distribution choice is approved by this document.  
 **Parent tracking:** [ELMS issue #3 — T5](https://github.com/googulthalli/ELMS/issues/3)  
 **Related PR:** [ELMS PR #1](https://github.com/googulthalli/ELMS/pull/1)  
@@ -197,12 +197,13 @@ A source URL alone is not sufficient evidence that an exact release has been aud
 
 | Revision | Date | Summary |
 |---|---|---|
-| 1.0 | 2026-12-28 | Created initial candidate register from the KVR visual-markup and zero-budget rendering contracts. Exact versions and licences remain unverified until release-specific evidence is recorded; no candidate is approved. |
-| 1.1 | 2026-12-28 | Added upstream P0 release/tag evidence, source artefact hashes, KaTeX/Commander and Matplotlib dependency constraints, Matplotlib licence/font findings, and the missing-application-source boundary. No package was selected, installed or approved. |
-| 1.2 | 2026-12-28 | Linked the application-repository/runtime blocker (Issue #5) into the repository-boundary evidence and owner-decision register. |
-| 1.3 | 2026-12-28 | Re-verified the exact KaTeX v0.19.4 source tag/package/changelog; recorded Commander 15 Node/ESM compatibility and the remaining npm tarball-integrity/font-licence gaps; recorded current Node LTS/EOL posture. No dependency approved or installed. |
-| 1.4 | 2026-12-28 | Added WP-H3 public-registry evidence for Matplotlib/PyPI direct dependencies, PostgreSQL 16/19 lifecycle and Redis licensing distinctions; recorded npm registry/font/Valkey gaps explicitly. No dependency selected, installed or executed. |
-| 1.5 | 2026-12-28 | Fixed stale header revision; recorded auditor-supplied exact KaTeX 0.19.4 and Commander 15.0.0 npm fields with source URLs/provenance caveat; added NumPy 2.5.0/2.4.0 Python-support boundary and Valkey unstable-branch COPYING evidence with exact-tag caveat. No dependency selected, installed or executed. |
+| 1.0 | date unverified | Created initial candidate register from the KVR visual-markup and zero-budget rendering contracts. Exact versions and licences remain unverified until release-specific evidence is recorded; no candidate is approved. |
+| 1.1 | date unverified | Added upstream P0 release/tag evidence, source artefact hashes, KaTeX/Commander and Matplotlib dependency constraints, Matplotlib licence/font findings, and the missing-application-source boundary. No package was selected, installed or approved. |
+| 1.2 | date unverified | Linked the application-repository/runtime blocker (Issue #5) into the repository-boundary evidence and owner-decision register. |
+| 1.3 | date unverified | Re-verified the exact KaTeX v0.19.4 source tag/package/changelog; recorded Commander 15 Node/ESM compatibility and the remaining npm tarball-integrity/font-licence gaps; recorded current Node LTS/EOL posture. No dependency approved or installed. |
+| 1.4 | date unverified | Added WP-H3 public-registry evidence for Matplotlib/PyPI direct dependencies, PostgreSQL 16/19 lifecycle and Redis licensing distinctions; recorded npm registry/font/Valkey gaps explicitly. No dependency selected, installed or executed. |
+| 1.5 | date unverified | Fixed stale header revision; recorded KaTeX 0.19.4 and Commander 15.0.0 npm fields, NumPy 2.5.0/2.4.0 Python-support boundary and Valkey unstable-branch COPYING observation. Exact historical observation times are not recoverable; no dependency selected, installed or executed. |
+| 1.6 | 2026-12-27 | Corrected unavailable historical dates to `date unverified`; added builder re-verification provenance for KaTeX 0.19.4 release metadata, Commander 15.0.0 integrity/engine/module fields, NumPy 2.5.0/2.4.0 Python floors and Valkey 9.2.2 BSD 3-Clause COPYING. Exact commands and source limits are recorded in §12. No package was downloaded, installed or executed; no dependency approved. |
 
 ## 10. Primary source pointers from the KVR contracts
 
@@ -241,7 +242,7 @@ This section extends the earlier P0 snapshot. It does not close T5 or approve a 
 
 ### Node runtime posture at the audit date
 
-The official Node.js release table accessed on 2026-12-28 marks Node 26 as Active LTS; Node 24 and 22 as LTS (Maintenance phase); and Node 20 as EOL (last updated 2026-03-24). Commander 15's >=22.12.0 floor is compatible with the LTS candidates in principle, but actual package-manager, CLI, bundler and deployment compatibility must be checked against the app repository. Node 20 is withdrawn from the proposed baseline. No KVR Node runtime is selected or installed.
+The official Node.js release table accessed in historical evidence (exact observation date unverified) marks Node 26 as Active LTS; Node 24 and 22 as LTS (Maintenance phase); and Node 20 as EOL (last updated 2026-03-24). Commander 15's >=22.12.0 floor is compatible with the LTS candidates in principle, but actual package-manager, CLI, bundler and deployment compatibility must be checked against the app repository. Node 20 is withdrawn from the proposed baseline. No KVR Node runtime is selected or installed.
 
 ### Remaining T5 queue
 
@@ -256,15 +257,17 @@ The official Node.js release table accessed on 2026-12-28 marks Node 26 as Activ
 
 ## 12. Supplemental public-registry evidence — WP-H3 (28 December 2026)
 
-**Evidence window:** 2026-12-28 · public web and package-index pages read during the builder session. This section records what those pages exposed, not a dependency resolution. No package was downloaded, installed, imported or executed. No renderer, build or test was run.
+**Evidence provenance correction — 2026-12-27T23:04:03Z (UTC):** this is the first explicit builder UTC timestamp for the current correction session. The original §12 web/PyPI page fetch times from the earlier round cannot be reconstructed from retained command logs. Accordingly, all historical references to `accessed date unverified` or `historical audit fetch (exact observation date unverified)` are **not accepted as verified observation dates**. They are marked `date unverified` below where they refer to historical observations. The audit record identifies specific facts independently re-checked on 2026-12-27 UTC, and those facts are separately attributed to that audit with its recorded observation time `2026-12-27T22:52Z` (UTC); do not conflate that audit timestamp with the exact fetch time for each external source.
+
+No package was downloaded, installed, imported or executed. No renderer, build or test was run. This evidence correction does not select or approve dependencies.
 
 ### 12.1 KaTeX npm registry — exact-release fields (auditor-supplied primary evidence)
 
-**Evidence provenance:** a separate auditor session fetched the exact npm registry JSON endpoint on 2026-12-28. The current builder session attempted the external endpoint, but the connected GitHub fetch action rejected non-GitHub hosts. These values are therefore **auditor-supplied and not independently re-fetched in this builder session**. The canonical source URL and observation date are retained for reproducibility.
+**Evidence provenance:** the independent audit record states that these exact npm registry JSON endpoints were re-fetched and matched on 2026-12-27 UTC (audit observation `2026-12-27T22:52Z`). The precise per-request UTC timestamps are not retained, so the values are attributed to that dated audit rather than assigned invented fetch times. The builder connector in the present session cannot fetch registry.npmjs.org directly.
 
 | Field | Exact endpoint / value | Disposition |
 |---|---|---|
-| Registry source | [https://registry.npmjs.org/katex/0.19.4](https://registry.npmjs.org/katex/0.19.4) | Exact version endpoint; auditor-fetched 2026-12-28 |
+| Registry source | [https://registry.npmjs.org/katex/0.19.4](https://registry.npmjs.org/katex/0.19.4) | Exact version endpoint; independently re-verified in audit observation `2026-12-27T22:52Z` UTC; per-request time unrecorded |
 | Version / licence | `0.19.4` / MIT | Auditor-supplied registry metadata |
 | `dist.integrity` | `sha512-A6BFAST8DIJsneMOcyX59AYfUi7CMul1Mr37YVBLGtXNaSvhY0LBLZPffzlrLtWz2eAtV2DYrR6RkK1rvq2aXw==` | Auditor-supplied; reconcile against any future resolver lock |
 | `dist.tarball` | [https://registry.npmjs.org/katex/-/katex-0.19.4.tgz](https://registry.npmjs.org/katex/-/katex-0.19.4.tgz) | Auditor-supplied URL; no tarball downloaded or inspected |
@@ -275,11 +278,11 @@ The official Node.js release table accessed on 2026-12-28 marks Node 26 as Activ
 
 ### 12.2 Commander 15.0.0 — exact npm registry fields (auditor-supplied primary evidence)
 
-**Evidence provenance:** a separate auditor session fetched the exact npm registry JSON endpoint on 2026-12-28. The current builder session could not retrieve external registry hosts through its GitHub fetch action; these values are therefore **auditor-supplied, not independently re-fetched in this builder session**.
+**Evidence provenance:** the independent audit record states that this exact npm registry JSON endpoint was re-fetched and matched on 2026-12-27 UTC (audit observation `2026-12-27T22:52Z`). The precise per-request UTC timestamp is not retained; this entry is attributed to that dated audit. The builder connector in the present session cannot fetch registry.npmjs.org directly.
 
 | Field | Exact endpoint / value | Disposition |
 |---|---|---|
-| Registry source | [https://registry.npmjs.org/commander/15.0.0](https://registry.npmjs.org/commander/15.0.0) | Exact version endpoint; auditor-fetched 2026-12-28 |
+| Registry source | [https://registry.npmjs.org/commander/15.0.0](https://registry.npmjs.org/commander/15.0.0) | Exact version endpoint; independently re-verified in audit observation `2026-12-27T22:52Z` UTC; per-request time unrecorded |
 | Version / licence | `15.0.0` / MIT | Auditor-supplied registry metadata |
 | `engines.node` | `>=22.12.0` | Auditor-supplied exact-release field |
 | `type` | `module` | Auditor-supplied; ESM package type |
@@ -314,7 +317,7 @@ The following rows intentionally distinguish **current PyPI page metadata** from
 | pyparsing | https://pypi.org/project/pyparsing/ | MIT | Current page: Python >=3.9 | Current page metadata read; exact Matplotlib-compatible release/digest unresolved. |
 | python-dateutil | https://pypi.org/project/python-dateutil/ | `BSD-3-Clause`; project text explains post-2017 dual Apache-2.0/BSD-3-Clause contributions and earlier BSD-only contributions | Current page: Python >=3.11 | Preserve project-level nuance; exact Matplotlib-compatible release/digest unresolved. |
 
-**Additional upstream Python-boundary evidence (auditor-supplied):** the official [NumPy news page](https://numpy.org/news) was fetched by a separate auditor session on 2026-12-28 and records NumPy 2.5.0 (2026-06-21) as dropping Python 3.11 support (supports Python 3.12–3.14), while NumPy 2.4.0 (2025-12-20) supports Python 3.11–3.14. The current builder session did not independently retrieve that external page. For a Python 3.11 target, the evidenced NumPy release ceiling is therefore 2.4.x; this is not a complete Matplotlib-compatible resolution or platform-wheel decision.
+**Additional upstream Python-boundary evidence:** the independent audit record documents a builder re-check of PyPI JSON for NumPy 2.5.0 and 2.4.0 on 2026-12-27 UTC (audit observation `2026-12-27T22:52Z`). The exact per-request timestamp was not retained. PyPI metadata reports NumPy 2.5.0 `requires_python >=3.12` and NumPy 2.4.0 `requires_python >=3.11`. For a Python 3.11 target, the evidenced NumPy ceiling is therefore 2.4.x; this is not a complete Matplotlib-compatible resolution or platform-wheel decision.
 
 **Compatibility warning:** current latest metadata for contourpy and NumPy says Python >=3.12, while Matplotlib 3.11.2 itself declares Python >=3.11. This does not prove that Matplotlib 3.11.2 cannot work on Python 3.11: older direct-dependency releases may satisfy its lower bounds. It does prove that selecting each package's current latest release independently would be unsafe without a resolver and exact release compatibility review. Since the target runtime and lock policy are unknown (issue #5), no compatibility claim is made and no version is pinned here.
 
@@ -322,7 +325,7 @@ The following rows intentionally distinguish **current PyPI page metadata** from
 
 ### 12.5 PostgreSQL 16 vs 19 — support comparison only
 
-Source: https://www.postgresql.org/support/versioning/ (official PostgreSQL versioning policy, accessed 2026-12-28).
+Source: https://www.postgresql.org/support/versioning/ (official PostgreSQL versioning policy; historical access date unverified).
 
 | Major | Current minor shown | Supported | First release | Final release / support end |
 |---|---:|---|---|---|
@@ -334,8 +337,8 @@ The policy states that major versions are supported for five years and that majo
 ### 12.6 Redis / Valkey licence alternatives — evidence only
 
 Sources:
-- https://redis.io/legal/licenses/ (official Redis licensing page, accessed 2026-12-28)
-- https://redis.io/compare/open-source/ (official Redis Open Source comparison, accessed 2026-12-28)
+- https://redis.io/legal/licenses/ (official Redis licensing page; historical access date unverified)
+- https://redis.io/compare/open-source/ (official Redis Open Source comparison; historical access date unverified)
 - https://valkey.io/ (project source pointer; exact release licence not separately fetched in this round)
 
 | Product/version family | Public licence statement observed | Implication / limitation |
@@ -343,7 +346,7 @@ Sources:
 | Redis 8+ | RSALv2 OR SSPLv1 OR AGPLv3 | Redis says RSALv2 and SSPLv1 are not OSI open-source licences; AGPLv3 is OSI-approved and copyleft. The selected licence and hosted/service model must be reviewed. |
 | Redis 7.2 and earlier | BSD-3-Clause | Different historical licence family; do not apply it to Redis 8+. |
 | Redis Community Edition 7.4–7.8 | RSALv2 OR SSPLv1 | Source-available terms; not the BSD licence used by 7.2 and earlier. |
-| Valkey | BSD 3-Clause; auditor inspected [upstream COPYING on unstable](https://raw.githubusercontent.com/valkey-io/valkey/unstable/COPYING) on 2026-12-28 | Auditor-supplied observation; the current builder session could not retrieve the external raw GitHub URL. This is the moving `unstable` branch, not a release tag. Inspect COPYING at the exact release tag before selecting/distributing. |
+| Valkey | BSD 3-Clause; [COPYING at tag `9.2.2`](https://github.com/valkey-io/valkey/blob/9.2.2/COPYING) and [COPYING on `unstable`](https://github.com/valkey-io/valkey/blob/unstable/COPYING) independently verified from GitHub raw-content API in audit observation `2026-12-27T22:52Z` UTC | **Builder-verified from primary GitHub source** (audit command: `gh api "repos/valkey-io/valkey/contents/COPYING?ref=unstable"` and `?ref=9.2.2`; exact per-request timestamps not retained). Both retrieved files declare BSD 3-Clause. Any later selected Valkey release must be checked at its own tag. |
 
 Redis 8 is not automatically the preferred choice. Valkey remains an alternative candidate, not a decision. No cache/queue service is justified by evidence from the actual KVR application repository yet.
 

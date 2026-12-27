@@ -1,7 +1,7 @@
 # ELMS — Competitor Feature Matrix and Research Source Register
 
-**Version:** 1.0  
-**Research snapshot:** 27 December 2026  
+**Version:** 1.1  
+**Research snapshot:** 28 December 2026  
 **Scope:** Learnyst plus three relevant competitors: Graphy, Classplus and Teachmint.  
 **Purpose:** Evidence for the companion [ELMS Product Overall Features Proposal](./PRODUCT_OVERALL_FEATURES_RESEARCH_AND_FINAL_PROPOSAL_v1.0.md).
 

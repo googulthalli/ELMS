@@ -82,19 +82,19 @@ The existing MVP v3.0 remains the approved scope document until the owner accept
 ### Learner
 Discovers a free or paid exam product; registers; selects preferred language; starts a practice or scheduled attempt; saves and resumes safely; submits; receives a transparent result; studies explanations; reviews weak topics; bookmarks questions; and purchases relevant next practice.
 
-### Content Admin / Question Editor
+### Content Admin / Question Editor ((CONTENT DRIPPING - IT MEANS WITHOUT UPLOADING REAL EXAMS IN ONE DAY JUST CREATING EXAMS AND PUT INTO BUNDLES LOCKING FOR WHILE TO DO TIME MANAGEMENT - HOPE YOU GOT MY POINT..)) ((ADDING INDIVUDUAL SUBJECT WISE PACKS/BUNDLES INTO ONE MEGA BUNDLE AND SET DISCOUNT PRICE)) ((TEST TAKING LIMITING CONTROLS))
 Imports, creates, tags, validates, translates, reviews and versions questions; assembles tests; previews candidate experience; schedules and publishes content; examines defective items and question usage.
 
-### Commerce Admin
+### Commerce Admin ((IMPLIMENT ALL ADVANCED SELLING METHODS I HAVE ONE EXAMPLE UPSELLING)) ((LEARNER DATA COLLECTION WHATSAPP MOBILE NO, EMAIL FOR LATER MARKETING TARGETS....)) ((IN APP MARKETINGS...))
 Creates products and pricing plans; configures payment methods, coupons and bundles; reviews orders, refunds and payment reconciliation; inspects entitlement failures and sales reports.
 
 ### Support Agent
 Finds a learner and their order/attempt history within a limited scope; views the support issue; performs specifically permitted support actions; and records what was changed.
 
-### Owner / Super Admin
+### Owner / Super Admin ((SUB ADMIN CREATION WITH ASSIGNING ROLES))
 Sees operational decisions: sales, learner activation, test health, content quality, cohort outcomes, support backlog, privacy/export events, staff activity and platform reliability.
 
-### Affiliate
+### Affiliate ((MOSTLY YOUTUBERS, WHATSAPP GROUP ADMINS, TELEGRAM GROUP ADMINS, SOCIAL MEDIA INFUENCERS, COUPON CODE GENERATION AND ASKING FOR APROVALS, MAY BE ITS BETTER TO IMPLIMENTING ANY PROOVEN METHOD TO ENCOURAGE THEM TO STANDOUT WITH US IN LONGTERM BY SHOWING OTHER AFFLIATE EARNINGS, SETTING DAILY ACTIVITES, GOALS, IN SOCIAL MEDIA BRAND PROMOTION TO INCREASE THEIR REVENUE PERCENTILE BY REWARD SYSTEMS DESIGN INDEPTH STRATAGIES, TRACKING SYSTEM WITH IN OWN ADMIN, SUBADMIN, OWNER DASHBOARDS))
 Sees only their assigned referral link/code, attributed sales, approved commission, reversal/hold state and payout history.
 
 ---

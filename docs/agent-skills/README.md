@@ -30,8 +30,8 @@ Use agent-runtime-discovery at the beginning of a new environment or after switc
 ## Layer separation
 Model ≠ inference provider/gateway ≠ agent runtime/harness ≠ IDE/interface ≠ execution environment ≠ tools/connectors. Each layer is replaceable and must be discovered independently.
 
-## Compatibility
-The directory format is a distribution convention, not a guarantee of host support. The current runtime must discover or be given the skill content. See HOST_COMPATIBILITY.md for optional environment-specific adapter notes. The core instructions remain independent of those adapters.
+## Architecture and portability tests
+See UNIVERSAL_RUNTIME_ARCHITECTURE.md for the adapter boundary and PORTABILITY_ACCEPTANCE.md for practical switch/fallback scenarios. HOST_COMPATIBILITY.md records principles for optional adapters; product-specific details must stay outside core skills.
 
 ## Safety
 Project instructions take precedence. Preserve user changes; use least privilege; protect secrets; require explicit authorization for irreversible operations; record evidence honestly.

@@ -3,7 +3,7 @@
 **Document:** Product-owner direction and immediate release boundary  
 **Version:** 1.0  
 **Date captured:** 27 December 2026  
-**Revision:** 1.1 — question import, sanitisation and manual correction requirements added  
+**Revision:** 1.2 — external LLM math equation content and rendering contract added  
 **Last revised:** 28 December 2026  
 **Status:** Owner direction captured; proposed MVP 0 baseline pending explicit scope freeze  
 **Customer-facing brand:** KVR Studies  
@@ -147,20 +147,22 @@ Official references (accessed 27 December 2026):
 
 - One central question bank reusable across tests and test series.
 - Minimum metadata: exam, subject, topic, language, difficulty, question type, source/reference and status.
-- Question statement, answer options, correct answer, explanation, marks and negative marks where relevant.
+- Question statement, answer options, correct answer, explanation, marks and negative marks where relevant. Mathematical content uses the shared TeX-based equation contract for stems, options, stimuli and explanations.
 - Start with the question types required by the first launch products; single-correct MCQ is the default starting point unless the selected exam requires another type.
-- P0 Excel/CSV import using a published, versioned canonical template. Include a field-mapping step for recognised header aliases; require explicit mapping for ambiguous or unknown columns.
+- P0 Excel/CSV import using a published, versioned canonical template that external LLMs can populate without direct website/app/API/database access. Include field mapping for recognised header aliases; require explicit mapping for ambiguous or unknown columns. Use \\(...\\) for inline equations and \\[...\\] for display equations in text cells; dollar delimiters are not canonical.
 - Safe upload intake: verify file signature, extension, size, workbook structure and row count; reject malformed/encrypted/unsupported files and macro-enabled workbooks. Never execute workbook macros, formulas, external links or embedded scripts. Parse in an isolated worker with resource/time limits.
 - Preserve the original uploaded file unchanged as a private, immutable import artefact with a content hash, actor, timestamp, template version and parser version. Create a separate typed working copy for sanitisation, validation and correction.
 - Automatic safe sanitisation before preview: normalise line endings and safe outer whitespace; use Unicode NFC only where verified; preserve Telugu combining marks, ZWJ/ZWNJ, mathematics, LaTeX and meaningful spacing; allow-list supported rich-text formatting; remove executable markup, event-handler attributes and unsafe URL schemes; validate media using actual file type, dimensions and size. Never auto-correct semantic question content, answer keys, option order, marks, negative marks, language or exam rules.
 - Import-time schema and type-specific validation at row and field level: required question/option fields, question type, correct answer mapping, marks, negative marks, difficulty, subject/topic tags, language, groups/references, media and duplicates. Show blocking Errors, reviewable Warnings and informational notices with row/field location and correction guidance. Never silently delete or merge duplicates.
-- A professional correction workspace with a spreadsheet-style batch view and a full manual question editor. Allow authorised staff to edit the stem/instruction, choices, correct answer(s), explanation, question type, marks, negative marks, tags, difficulty, language, answer-time hint and media/alt text; add a missing question; exclude a row from the current batch; and apply safe bulk metadata edits. Preview the learner-facing question, including Telugu/English, equations and formatting.
+- A professional correction workspace with a spreadsheet-style batch view and a full manual question editor. Allow authorised staff to edit the stem/instruction, choices, correct answer(s), explanation, question type, marks, negative marks, tags, difficulty, language, answer-time hint and media/alt text; add a missing question; exclude a row from the current batch; and apply safe bulk metadata edits. Preview the learner-facing question, including Telugu/English and validated inline/block equations through the shared rendering contract. Preserve TeX source; renderer parse success must not be treated as mathematical correctness.
 - Re-verify all changed rows and cross-row relationships after edits. Errors block commit. Warnings require explicit authorised review/acceptance with a reason. Show imported, valid, corrected, excluded, duplicate, warning and blocked counts.
 - Commit only selected validated rows as Draft/Needs Review through an auditable, idempotent operation; publishing to the reusable question pool or a live test is a separate authorised action. Generate a downloadable row/field error and correction report. Failed jobs can resume without duplicate records.
 - Manual creation/editing uses the same canonical question editor and validation rules as imported questions. A later correction to a published/used question creates a new version; it never rewrites completed attempts or historical answer keys.
 - Version published questions and answer keys so a later correction does not silently change an already completed learner attempt.
 - Manual test assembly and preview before publication.
 - Telugu and English content may be offered where it is actually prepared. The learner explicitly chooses the preferred language; do not silently switch language based on location or device.
+
+**Mathematical content and external LLM boundary — P0:** external LLMs deliver versioned XLSX/CSV files only; they have no KVR login, app integration, API credential or direct database write. Store TeX source in the question version and parse it to a shared structured content model. Use **\(...\)** for inline math and **\[...\]** for display equations. Validate each expression during import, block malformed/unsupported/unsafe TeX, and preview the same validated equation content in the website and Android app using one pinned renderer configuration. The recommended renderer is KaTeX with HTML+MathML output; exact package/version and target clients require implementation verification. Human review must independently check the mathematics, derivation, units and answer key. Full details: [KVR Math Equation Content Contract v1.0](./KVR_MATH_EQUATION_CONTENT_CONTRACT_v1.0.md).
 
 **Outside MVP 0:** DOCX/Word bulk import is a later P1 capability and must use the same safe staging, validation, sanitisation and correction workflow as Excel/CSV. PDF/OCR extraction, automatic AI question generation, automatic translation, autonomous publishing and elaborate multi-stage content workflows remain later capabilities. AI-assisted extraction, if introduced, must create drafts for human review.
 
@@ -298,6 +300,8 @@ Core invariants:
 10. Import retries and commits are idempotent; a retry cannot create duplicate questions or silently overwrite existing questions.
 11. No imported row with a blocking validation error can be committed; warnings require explicit authorised acceptance and an audit reason.
 12. Question-level AnswerTimeSeconds is an optional guidance value only. TestDurationSeconds belongs to the test/exam-template configuration and alone controls the authoritative exam timer; it is never inferred by summing question hints.
+13. External LLMs are untrusted file authors; they cannot bypass operator-authorised staging, math validation, human review, draft commit or separate publication.
+14. TeX source is preserved in the immutable question version. Equation rendering output is derived data, and a successful parse never proves mathematical correctness.
 
 ## 8. MVP 0 release acceptance gate
 
@@ -313,6 +317,7 @@ MVP 0 is not ready merely because pages render or a test can be opened. The foll
 8. The learner can review permitted explanations and use bookmarks/revision.
 9. The owner can trace the order, payment, entitlement and attempt, correct content safely and see basic sales/usage reports.
 10. A representative Excel/CSV import can be uploaded, mapped, safely sanitised, validated, corrected manually, re-verified and committed to Draft/Needs Review without altering the original source or creating duplicates. Invalid answers, malformed data and ambiguous time values are blocked with actionable diagnostics.
+11. An externally generated XLSX/CSV file containing inline and display TeX is imported without external LLM access to KVR services; valid formulas render in web and Android previews, invalid/unsafe formulas are blocked with row/field diagnostics, and the original TeX is preserved. Human reviewers independently verify representative calculations, units and answer keys; mobile, MathML and TalkBack checks are recorded.
 11. Backup restore, security checks, privacy/support information and the Android distribution/payment-policy review have evidence before public release.
 
 A failed payment, lost answer, duplicate attempt, incorrect score, unauthorised content access or untraceable refund is a release blocker.
@@ -372,6 +377,7 @@ These are bounded launch decisions, not a reason to turn MVP 0 into a broad disc
 - [MVP 01 Full Scope Definition v3.0](../MVP%2001%20Full%20Scope%20Definition.md) remains preserved as the earlier broad requirements baseline. It is **not** a requirement to ship every listed P0 item in MVP 0. The MVP 0 exclusions and reductions in this document govern immediate planning where the documents differ.
 - [Product Overall Features Research and Final Proposal v1.0](./PRODUCT_OVERALL_FEATURES_RESEARCH_AND_FINAL_PROPOSAL_v1.0.md) remains the broad feature and strategic research inventory. This document resolves its business-model question as one owner-operated KVR Studies academy and defines the smaller MVP 0 release boundary.
 - [Competitor Feature Matrix and Source Register v1.0](./COMPETITOR_FEATURE_MATRIX_AND_SOURCE_REGISTER_v1.0.md) remains a reference for market expectations, not a mandate to copy competitors.
+- [KVR Math Equation Content Contract v1.0](./KVR_MATH_EQUATION_CONTENT_CONTRACT_v1.0.md) is the normative hand-off and rendering contract for mathematics produced by external LLM authors.
 - No document in this change authorises a production deployment, irreversible platform choice, paid vendor commitment, or merge to the protected/default branch.
 
 ## 14. Repository skills used
@@ -384,18 +390,18 @@ The following repository skills were read and applied to this product-direction 
 | `.agents/skills/repository-discovery` | Rechecked repository, branch, authority documents, skills and current PR before editing. |
 | `.agents/skills/product-discovery` | Separated owner direction, learner market, commercial outcome, assumptions, constraints and non-goals. |
 | `.agents/skills/research-source-verification` | Reused the competitor source register and verified current Google Play billing guidance from official sources. |
-| `.agents/skills/specification-contracts` | Defined MVP 0 scope, invariants and observable end-to-end release criteria. |
-| `.agents/skills/domain-modeling` | Defined the shared exam, question, test, product, order, entitlement and attempt vocabulary. |
+| `.agents/skills/specification-contracts` | Defined MVP 0 scope, external LLM file hand-off, TeX content/rendering contract, invariants and observable release criteria. |
+| `.agents/skills/domain-modeling` | Defined shared exam/question vocabulary plus source TeX, structured math-content nodes and derived render-cache ownership. |
 | `.agents/skills/architecture-decisions` | Compared one shared backend with separate client logic; kept framework/vendor choices open pending repository evidence. |
 | `.agents/skills/task-planning` | Sequenced offer readiness, shared foundation, web revenue journey, Android client and pilot. |
-| `.agents/skills/accessibility-localization` | Included responsive mobile use, manual language choice and real Telugu/English rendering checks. |
-| `.agents/skills/security-privacy-review` | Included server-side access, payment verification, data minimisation, privacy, backups and Play policy controls. |
+| `.agents/skills/accessibility-localization` | Included responsive mobile use, manual language choice, MathML/screen-reader/TalkBack checks and Telugu text around rendered equations. |
+| `.agents/skills/security-privacy-review` | Included server-side access, no direct external-LLM write access, untrusted-TeX restrictions, safe WebView asset loading, payment verification and privacy controls. |
 | `.agents/skills/data-migration-safety` | Defined immutable source preservation, staged import, idempotent commit/retry, reconciliation and recovery requirements. |
 | `.agents/skills/simplify-change` | Removed premature SaaS, enterprise, automation and analytics complexity from MVP 0. |
 | `.agents/skills/documentation-adr-maintenance` | Recorded decision rationale, alternatives and the conditions for revisiting choices. |
 | `.agents/skills/source-control-governance` | Preserved the default branch and kept the work on the existing review branch; host-only protections remain unverified. |
 | `.agents/skills/change-request-workflow` | Updated the existing draft PR for owner review; did not merge it. |
-| `.agents/skills/verification-loop` | Verified file content, links/sections, changed paths and PR state. No application build or runtime tests were claimed because this is a documentation-only change. |
+| `.agents/skills/verification-loop` | Added math parser/render/accessibility parity acceptance evidence requirements; verified document links/sections and PR state. No application build or runtime tests are claimed because this is a documentation-only change. |
 
 **Additional external guidance:** The `karpathy-guidelines` skill from [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills/tree/main/skills/karpathy-guidelines) was applied to keep assumptions visible, avoid overengineering and make the repository edit surgical. It is separate from the ELMS repository's `.agents/skills/` catalogue.
 

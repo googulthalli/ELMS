@@ -6,9 +6,9 @@
   "subject": "Physics",
   "visualType": "composite-chart-and-geometry-figure",
   "contractTraceability": [
-    "KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md#5.1",
-    "KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md#5.2",
-    "KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md#5.7"
+    "../KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md#5.1",
+    "../KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md#5.2",
+    "../KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md#5.7"
   ],
   "provenance": {
     "kind": "synthetic",

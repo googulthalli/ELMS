@@ -13,6 +13,16 @@
 
 ---
 
+## Revision history
+
+| Revision | Date | Summary |
+|---|---|---|
+| 1.0 | 2026-12-27 | Captured the owner-directed single-academy model and initial first-revenue MVP 0 boundary. |
+| 1.1 | 2026-12-28 | Added controlled question import, validation, sanitisation and manual correction/editor requirements. |
+| 1.2 | 2026-12-28 | Added external-LLM mathematical authoring and equation-rendering requirements. |
+| 1.3 | 2026-12-28 | Added semantic KVR visual markup, typed diagrams and the near-zero-budget rendering workflow. |
+| 1.4 | 2026-12-28 | Added subject-wise visual coverage and staged specialist Python renderers. |
+
 ## 1. Executive decision
 
 Build **one KVR Studies exam-preparation business delivered through one website application and one Android application**. The owner operates the business and sells learning products directly to competitive-exam aspirants in Andhra Pradesh and Telangana.

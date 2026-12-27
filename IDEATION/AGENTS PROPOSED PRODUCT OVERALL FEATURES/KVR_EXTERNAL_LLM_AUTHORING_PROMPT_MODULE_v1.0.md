@@ -9,6 +9,13 @@
 
 ---
 
+## Revision history
+
+| Revision | Date | Summary |
+|---|---|---|
+| 1.0 | 2026-12-28 | Created the reusable external-LLM authoring module for KVR educational content, visuals and mathematical notation. |
+| 1.1 | 2026-12-28 | Expanded authoring instructions to Biology, Physics, Geography, History and Polity, with subject-specific visual and source-discipline rules. |
+
 ## Operator note
 
 Copy the prompt module below into the main authoring prompt. Supply the current KVR question-import workbook/template and the applicable exam/syllabus/source instructions. External models are file-based content authors only; they must not assume access to the KVR website, Android app, APIs, database or administrative workspace.

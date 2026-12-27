@@ -9,6 +9,13 @@
 
 ---
 
+## Revision history
+
+| Revision | Date | Summary |
+|---|---|---|
+| 1.0 | 2026-12-28 | Established the staged open-source rendering strategy, offline/batch workflow and OCI Always Free assessment. |
+| 1.1 | 2026-12-28 | Expanded the ecosystem by subject and documented renderer/data-library roles, licence considerations and map-data constraints. |
+
 ## 1. Executive recommendation
 
 For the initial near-zero-budget stage:

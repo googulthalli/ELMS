@@ -13,6 +13,18 @@
 
 ---
 
+## Revision history
+
+| Revision | Date | Summary |
+|---|---|---|
+| 1.0 | 2026-12-27 | Created the research-backed product feature proposal and initial source-linked product baseline. |
+| 1.1 | 2026-12-27 | Integrated owner annotations, priority corrections and authority clarifications. |
+| 1.2 | 2026-12-27 | Confirmed independently saleable subject-wise packages and the optional flat Mega Bundle. |
+| 1.3 | 2026-12-28 | Added the controlled import, sanitisation, validation and manual-edit workflow. |
+| 1.4 | 2026-12-28 | Integrated the external-LLM mathematical content and equation-rendering contract. |
+| 1.5 | 2026-12-28 | Integrated semantic visual markup, typed visual capabilities and the zero-budget rendering strategy. |
+| 1.6 | 2026-12-28 | Added subject-wise Biology, Physics, Geography, History and Polity renderer coverage. |
+
 ## 1. Executive decision
 
 KVR Studies should be built as an **exam-first assessment, test-series commerce and learner-improvement platform**. It should not attempt to become a generic video-course LMS in its first release.

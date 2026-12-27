@@ -10,6 +10,13 @@
 
 ---
 
+## Revision history
+
+| Revision | Date | Summary |
+|---|---|---|
+| 1.0 | 2026-12-28 | Established the portable TeX authoring, import validation, storage, KaTeX rendering and accessibility contract. |
+| 1.1 | 2026-12-28 | Clarified integration with the approved KVR rich-content markup layer while retaining the TeX and untrusted-input boundaries. |
+
 ## 1. Decision
 
 KVR Studies should use **LaTeX-compatible TeX as the authored equation source** and **KaTeX as the initial mathematical rendering engine**.

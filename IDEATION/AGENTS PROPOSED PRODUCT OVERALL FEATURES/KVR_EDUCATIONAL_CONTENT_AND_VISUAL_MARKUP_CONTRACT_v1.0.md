@@ -10,6 +10,13 @@
 
 ---
 
+## Revision history
+
+| Revision | Date | Summary |
+|---|---|---|
+| 1.0 | 2026-12-28 | Established the semantic educational markup, canonical content representation and typed visual-renderer contract. |
+| 1.1 | 2026-12-28 | Added subject-wise Biology, Physics, Geography, History and Polity coverage, factual provenance requirements and dependency/licence gates. |
+
 ## 1. Decision
 
 KVR Studies will support **LLM-authored structured educational content with controlled visual markup and typed visual objects**.

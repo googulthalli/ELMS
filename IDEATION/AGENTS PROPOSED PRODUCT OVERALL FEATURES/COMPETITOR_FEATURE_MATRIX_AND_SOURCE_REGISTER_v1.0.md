@@ -7,6 +7,13 @@
 
 ---
 
+## Revision history
+
+| Revision | Date | Summary |
+|---|---|---|
+| 1.0 | 2026-12-27 | Initial competitor comparison and research source register. |
+| 1.1 | 2026-12-28 | Updated the Learnyst import benchmark with current official evidence for validation, manual editing and re-verification. |
+
 ## 1. Research scope and method
 
 The four products were selected for different dimensions of ELMS's competitive environment:

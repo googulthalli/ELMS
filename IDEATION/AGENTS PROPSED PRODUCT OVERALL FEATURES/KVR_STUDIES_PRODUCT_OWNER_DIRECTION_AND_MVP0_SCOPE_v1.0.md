@@ -181,7 +181,8 @@ Start with a small catalogue that can be sold and supported reliably:
 - Paid standalone mock test.
 - Paid test series.
 - Paid digital PDF/eBook or current-affairs study pack when ready.
-- Optional flat bundle only when it materially simplifies the first offer.
+- **Paid subject-wise packages, each independently listed and purchasable** (for example, a package for one subject with its own included tests/materials, price, validity, access conditions and support description). A learner must be able to buy only the subject they need; these packages must not be available exclusively through a combined bundle.
+- An optional **flat multi-subject Mega Bundle** may combine selected subject-wise packages into one separately purchasable discounted offer. It is an additional choice, not a replacement for standalone subject packages. Keep the MVP 0 implementation one level deep: no nested bundles, bundle-of-bundles, complex coupon stacking or dynamic price optimiser.
 
 Commercial rules:
 - One-time payments first, with clear price, validity, included content and refund terms.

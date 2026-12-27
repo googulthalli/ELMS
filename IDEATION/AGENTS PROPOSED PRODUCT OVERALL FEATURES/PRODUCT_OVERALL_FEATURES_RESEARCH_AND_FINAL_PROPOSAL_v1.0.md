@@ -4,7 +4,7 @@
 **Revision:** 1.6 — full Biology, Physics, Geography, History and Polity renderer coverage  
 **Version:** 1.0  
 **Research snapshot:** 27 December 2026  
-**Requirement revision:** 28 December 2026  
+**Requirement revision:** date unverified  
 **Status:** Proposed — requires product-owner approval before it becomes the implementation contract  
 **Authority input:** [IDEATION/MVP 01 Full Scope Definition.md](../MVP%2001%20Full%20Scope%20Definition.md) — LMS Grade App, MVP 01 Final Scope Definition v3.0  
 **Companion:** [Competitor Feature Matrix and Source Register](./COMPETITOR_FEATURE_MATRIX_AND_SOURCE_REGISTER_v1.0.md)
@@ -20,10 +20,10 @@
 | 1.0 | 2026-12-27 | Created the research-backed product feature proposal and initial source-linked product baseline. |
 | 1.1 | 2026-12-27 | Integrated owner annotations, priority corrections and authority clarifications. |
 | 1.2 | 2026-12-27 | Confirmed independently saleable subject-wise packages and the optional flat Mega Bundle. |
-| 1.3 | 2026-12-28 | Added the controlled import, sanitisation, validation and manual-edit workflow. |
-| 1.4 | 2026-12-28 | Integrated the external-LLM mathematical content and equation-rendering contract. |
-| 1.5 | 2026-12-28 | Integrated semantic visual markup, typed visual capabilities and the zero-budget rendering strategy. |
-| 1.6 | 2026-12-28 | Added subject-wise Biology, Physics, Geography, History and Polity renderer coverage. |
+| 1.3 | date unverified | Added the controlled import, sanitisation, validation and manual-edit workflow. |
+| 1.4 | date unverified | Integrated the external-LLM mathematical content and equation-rendering contract. |
+| 1.5 | date unverified | Integrated semantic visual markup, typed visual capabilities and the zero-budget rendering strategy. |
+| 1.6 | date unverified | Added subject-wise Biology, Physics, Geography, History and Polity renderer coverage. |
 
 ## 1. Executive decision
 

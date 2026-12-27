@@ -9,6 +9,26 @@ You are the builder for the KVR documentation and, later, the application. This 
 
 ---
 
+## Live repository checkpoint — Round-8 follow-up (2026-12-28 UTC)
+
+This section supersedes only the live-state numbers in the historical Round-7 snapshot below; it does not rewrite that snapshot.
+
+- Repository: `googulthalli/ELMS`
+- Current PR #7 working branch: `arena/round8-date-provenance-2026-12-27`
+- PR #7 base branch: `research/learnyst-competitor-product-features-2026-12-27`
+- PR #7 base SHA: `0dbba5eeb1cf17bda5a773d70a1a245a24192e29`
+- PR #7 current head at this checkpoint: `0cf00685bef0f7a8679cb7dfaa8da7bf5cf8fdcc`
+- PR #7: OPEN / DRAFT / UNMERGED; 29 commits; 21 files; +134 / -78; mergeable at last metadata read.
+- `main`: unchanged at `7bc6daeea484d91a2ad0d8eb0d171aac1a7f08af`.
+- The Round-7 audit working branch was `arena/8a269268-elms`; do not conflate it with the PR #7 builder branch.
+- The stale PR #7 head reference `67af3c3456b9fbdbd1497cd1b589287c08317aef` in the audit has been labelled as a historical checkpoint. The follow-up records inspected parent `0f9888029d571d6ff8dacdbdf246bfe41ad57a8f`; the update commit's resulting SHA must be read from live PR metadata, not pre-written into its own audit row.
+- T5 remains NOT COMPLETE. D-01 / Issue #5 remains OPEN and blocks application source/runtime implementation. T6 Phase B remains blocked until the exact authorization phrase recorded in the project context is supplied.
+- No CI, workflow, branch-protection, CODEOWNERS, skills, application, package, or cloud changes are authorized by this checkpoint. PR #1 remains outside this branch and must stay owner-controlled.
+
+When reporting later work, always state the working branch, base branch, audited branch/HEAD, and full changed paths. Treat values above as a timestamped checkpoint, not as timeless live state.
+
+---
+
 ## 1. Read these before doing anything
 
 1. `AGENT_SKILLS_GUIDE.md` and `.agents/skills/` — start with `source-control-governance`, `research-source-verification`, `dependency-evaluation`, `documentation-maintenance`, `documentation-adr-maintenance`, `verification-loop`.

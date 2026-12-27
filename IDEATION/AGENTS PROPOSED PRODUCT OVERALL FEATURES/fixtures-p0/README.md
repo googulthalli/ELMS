@@ -5,7 +5,7 @@
 **Contract:** [KVR Educational Content and Visual Markup Contract](../KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md)  
 **Math contract:** [KVR Math Equation Content Contract](../KVR_MATH_EQUATION_CONTENT_CONTRACT_v1.0.md)  
 **T5 register:** [Renderer/dependency/data licence register](../KVR_RENDERER_DEPENDENCY_AND_MAP_DATA_LICENCE_REGISTER_v1.0.md)  
-**Date:** 2026-12-28
+**Date:** date unverified — fixture pack authoring timestamp not reconstructable
 
 ## 1. Authorisation boundary
 
@@ -37,7 +37,7 @@ The six inputs are now committed as individual, fixture-local JSON files, with a
 | HIS-001 | [HIS-001.json](./HIS-001.json) | Exact-year and approximate-range chronology |
 | POL-001 | [POL-001.json](./POL-001.json) | Synthetic process flowchart, directed edges, node/edge identity |
 
-Each file declares `kvr-p0-visual-fixture/1.0`, synthetic provenance, required output assertions and negative cases. This fixture-local envelope is not a claim that the production KVR visual schema is implemented or frozen.
+Each file declares `kvr-p0-visual-fixture/1.0`, synthetic provenance, required output assertions and negative cases. This fixture-local envelope is not a claim that the production KVR visual schema is implemented or frozen. Fixture authoring dates in the JSON files are marked `date unverified` because the original timestamps cannot be substantiated from retained history.
 
 ## 3. Determinism and provenance
 
@@ -93,7 +93,7 @@ No executable command is prescribed yet because the repository's actual implemen
 
 | Revision | Date | Summary |
 |---|---|---|
-| 1.0 | 2026-12-28 | Created Phase A fixture inventory, synthetic input descriptions, expected-output checklist and source-only smoke-test plan. No rendering or tests executed. |
-| 1.1 | 2026-12-28 | Added six deterministic, fixture-local JSON inputs and a manifest with expected-output assertions, negative cases and explicit NOT RUN status; no renderer or smoke execution performed. |
-| 1.2 | 2026-12-28 | Corrected a Biology negative-case mutation to match primitive IDs and made Geography choropleth class boundaries contiguous and unambiguous. No rendering or tests executed. |
-| 1.3 | 2026-12-28 | Corrected fixture-to-contract and manifest-to-contract relative paths from fixtures-p0/ so every trace reference resolves to its parent-directory source document. No validation or rendering suite executed. |
+| 1.0 | date unverified | Created Phase A fixture inventory, synthetic input descriptions, expected-output checklist and source-only smoke-test plan. No rendering or tests executed. |
+| 1.1 | date unverified | Added six deterministic, fixture-local JSON inputs and a manifest with expected-output assertions, negative cases and explicit NOT RUN status; no renderer or smoke execution performed. |
+| 1.2 | date unverified | Corrected a Biology negative-case mutation to match primitive IDs and made Geography choropleth class boundaries contiguous and unambiguous. No rendering or tests executed. |
+| 1.3 | date unverified | Corrected fixture-to-contract and manifest-to-contract relative paths from fixtures-p0/ so every trace reference resolves to its parent-directory source document. No validation or rendering suite executed. |

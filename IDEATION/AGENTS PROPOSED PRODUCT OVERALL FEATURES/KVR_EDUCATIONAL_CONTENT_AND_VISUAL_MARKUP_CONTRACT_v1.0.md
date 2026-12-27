@@ -3,7 +3,7 @@
 **Document:** Structured educational authoring, visual language and rendering contract  
 **Version:** 1.0  
 **Revision:** 1.1 — complete subject-wise biology, physics, geography, history and polity renderer coverage  
-**Date:** 28 December 2026  
+**Date:** date unverified  
 **Status:** Proposed; owner approval and implementation verification required  
 **Applies to:** External LLM authoring, XLSX/CSV imports, question bank, web learner experience, Android learner app and future print/PDF output  
 **Related contracts:** [KVR Math Equation Content Contract](./KVR_MATH_EQUATION_CONTENT_CONTRACT_v1.0.md) · [KVR External LLM Authoring Prompt Module](./KVR_EXTERNAL_LLM_AUTHORING_PROMPT_MODULE_v1.0.md) · [KVR Zero-Budget Rendering and Hosting Strategy](./KVR_ZERO_BUDGET_RENDERING_AND_HOSTING_STRATEGY_v1.0.md)
@@ -14,9 +14,9 @@
 
 | Revision | Date | Summary |
 |---|---|---|
-| 1.0 | 2026-12-28 | Established the semantic educational markup, canonical content representation and typed visual-renderer contract. |
-| 1.1 | 2026-12-28 | Added subject-wise Biology, Physics, Geography, History and Polity coverage, factual provenance requirements and dependency/licence gates. |
-| 1.2 | 2026-12-28 | Linked the T5 renderer/dependency/map-data licence register as the authoritative candidate-evidence and owner-decision record. |
+| 1.0 | date unverified | Established the semantic educational markup, canonical content representation and typed visual-renderer contract. |
+| 1.1 | date unverified | Added subject-wise Biology, Physics, Geography, History and Polity coverage, factual provenance requirements and dependency/licence gates. |
+| 1.2 | date unverified | Linked the T5 renderer/dependency/map-data licence register as the authoritative candidate-evidence and owner-decision record. |
 
 ## Dependency and data-governance register
 

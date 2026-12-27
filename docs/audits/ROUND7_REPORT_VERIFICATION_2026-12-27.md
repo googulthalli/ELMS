@@ -188,3 +188,41 @@ python3 -c "import json; json.load(open(...))"    # 7 P0 fixture JSON files: all
 ---
 
 *Status: T5 remains NOT COMPLETE. This document is evidence and recommendation, not an approval of any dependency, font, service, or runtime.*
+
+## Round-8 follow-up — date provenance scope correction (PR #7)
+
+**Repository:** `googulthalli/ELMS`  
+**Round-7 audit working branch:** `arena/8a269268-elms`  
+**Round-7 audited branch:** `research/learnyst-competitor-product-features-2026-12-27`  
+**PR #7 working branch:** `arena/round8-date-provenance-2026-12-27`  
+**PR #7 base branch:** `research/learnyst-competitor-product-features-2026-12-27`  
+**PR #7 base SHA:** `0dbba5eeb1cf17bda5a773d70a1a245a24192e29`  
+**PR #7 historical head at the previous verification checkpoint:** `67af3c3456b9fbdbd1497cd1b589287c08317aef` (27 commits ahead / 0 behind base at that checkpoint; this is not the current PR head).
+
+The original Round-7 report's finding that unsupported `2026-12-28` dates were not limited to the T5 register and ADR is correct. A follow-up scan of the PR #7 tree found unsupported date assertions in the other product/specification documents, `requirements-p0.txt`, the fixture README/manifest, and six fixture JSON `createdDate` fields.
+
+The following additional files are corrected on PR #7's working branch: competitor feature/source register; educational content/visual markup contract; external LLM authoring prompt module; math equation content contract; proposed stack/toolchain requirements; requirements traceability draft; product owner direction/MVP0 scope; zero-budget rendering/hosting strategy; product overall features research proposal; `requirements-p0.txt`; and fixture-p0 README, manifest, and six subject fixtures.
+
+For historical document revision/header dates and source-access dates, the exact original observation timestamps could not be reconstructed; those claims are marked `date unverified`. The requirements comment no longer claims current candidates were observed “as of 2026-12-28”. The fixture metadata `authoredDate` / `createdDate` values now say `date unverified`; synthetic fixture dates inside the History sample (years 1000, 1020–1025 and 1040) are fictional sample data and remain unchanged. No fixture renderer, test, or schema validator was run; no JSON shape beyond the date string value was modified.
+
+**Timestamp reconciliation:** GitHub's PR #6 `merged_at` is `2026-12-27T22:55:14Z`. The merge commit object's committer timestamp is `2026-12-27T22:55:13Z`; the one-second difference is retained as separate event/commit metadata, and the ADR uses the PR event time for the merge event.
+
+The Round-7 audit's own recorded observation date/time `2026-12-27T22:52:35Z` and its working branch remain historical facts; PR #7 uses a separate working branch. No changes were made to `main`, PR #1, CI/workflows, branch rules, CODEOWNERS, skills, app code, packages or cloud infrastructure. T5 remains NOT COMPLETE and PR #7 remains draft pending owner review.
+
+
+## Round-8 final review follow-up — 2026-12-28T00:00:00Z (UTC)
+
+**Repository:** `googulthalli/ELMS`  
+**Working branch:** `arena/round8-date-provenance-2026-12-27`  
+**Base branch:** `research/learnyst-competitor-product-features-2026-12-27`  
+**Base SHA:** `0dbba5eeb1cf17bda5a773d70a1a245a24192e29`  
+**Inspected PR head / parent for this documentation update:** `0f9888029d571d6ff8dacdbdf246bfe41ad57a8f`  
+**Changed by this follow-up:** this report only.
+
+The prior `67af3c3456b9fbdbd1497cd1b589287c08317aef` value above is explicitly historical. At this follow-up inspection, GitHub reports PR #7 at `0f9888029d571d6ff8dacdbdf246bfe41ad57a8f`, OPEN / DRAFT / UNMERGED, 28 commits, 21 changed files, +116 / -78, with the base branch unchanged at `0dbba5eeb1cf17bda5a773d70a1a245a24192e29`. The PR body and changed-file list were read from live PR metadata. The audit report does not attempt to embed the SHA of the commit that will result from this update; the inspected head above is the parent snapshot.
+
+A second reviewer reported a scan of all tracked files at PR head `0f9888029d571d6ff8dacdbdf246bfe41ad57a8f`: remaining `2026-12-28` strings were classified as correction notes, descriptions of the original date problem, or the ADR's correction statement, not as unsupported observation-date assertions. This report records that as **reviewer-reported, not independently re-run by this session**. The earlier builder limitation about an incomplete 59-file scan remains historically accurate for that earlier session and is not silently rewritten as though that scan had been completed then.
+
+The PR #6 merge metadata remains distinct: GitHub `merged_at` is `2026-12-27T22:55:14Z`; merge commit object committer timestamp is `2026-12-27T22:55:13Z`. The two values describe different events and are not a one-second inconsistency to normalize.
+
+No other branch was written. `main` and PR #1 remain outside this change. PR #7 remains a draft proposal for owner review; this follow-up does not approve or merge it. T5 remains NOT COMPLETE; D-01 / Issue #5 remains the application-source/runtime blocker; T6 Phase B remains authorization-gated.

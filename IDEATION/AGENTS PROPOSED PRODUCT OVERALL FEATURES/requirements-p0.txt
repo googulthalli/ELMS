@@ -19,7 +19,7 @@ matplotlib==3.11.2
 # KaTeX 0.19.4 is an npm dependency, NOT pip. It resolves commander ^15.0.0
 # upstream; Commander 15 is ESM-only and requires Node >=22.12.0.
 # Node 20 is withdrawn (EOL). Node 26 Active LTS / 24 and 22 Maintenance LTS
-# are current candidates as of 2026-12-28, but no Node runtime is selected.
+# are proposed candidates; the exact evidence observation date is unverified, and no Node runtime is selected.
 # Resolve the actual CLI/package requirement after issue #5 identifies the app repo.
 #
 # A full Python lock must be generated for the actual target OS/architecture/interpreter,

@@ -3,7 +3,7 @@
 **Document:** External authoring, import, storage and rendering contract  
 **Version:** 1.0  
 **Revision:** 1.1 — clarified the approved KVR rich-content markup layer  
-**Date:** 28 December 2026  
+**Date:** date unverified  
 **Status:** Proposed P0 content contract; implementation approval and runtime verification are still required  
 **Applies to:** KVR Studies website, Android learner app, question-import pipeline, question bank and future question-derived exports  
 **Authority:** Read with the [KVR Studies Product Owner Direction and MVP 0 Scope](./KVR_STUDIES_PRODUCT_OWNER_DIRECTION_AND_MVP0_SCOPE_v1.0.md), the [Product Overall Features Research and Final Proposal](./PRODUCT_OVERALL_FEATURES_RESEARCH_AND_FINAL_PROPOSAL_v1.0.md), and the [KVR Educational Content and Visual Markup Contract](./KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md).
@@ -14,8 +14,8 @@
 
 | Revision | Date | Summary |
 |---|---|---|
-| 1.0 | 2026-12-28 | Established the portable TeX authoring, import validation, storage, KaTeX rendering and accessibility contract. |
-| 1.1 | 2026-12-28 | Clarified integration with the approved KVR rich-content markup layer while retaining the TeX and untrusted-input boundaries. |
+| 1.0 | date unverified | Established the portable TeX authoring, import validation, storage, KaTeX rendering and accessibility contract. |
+| 1.1 | date unverified | Clarified integration with the approved KVR rich-content markup layer while retaining the TeX and untrusted-input boundaries. |
 
 ## 1. Decision
 

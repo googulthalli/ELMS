@@ -3,7 +3,7 @@
 **Document:** Low-cost rendering architecture, open-source library shortlist and OCI Always Free assessment  
 **Version:** 1.0  
 **Revision:** 1.1 — subject-wise renderer and data-library coverage for Biology, Physics, Geography, History and Polity  
-**Research date:** 28 December 2026  
+**Research date:** date unverified  
 **Status:** Proposed architecture guidance; no cloud account, service, dependency or production topology is selected or provisioned  
 **Scope:** Educational content authoring and render pipeline for one KVR Studies website, one Android app and their shared backend
 
@@ -13,9 +13,9 @@
 
 | Revision | Date | Summary |
 |---|---|---|
-| 1.0 | 2026-12-28 | Established the staged open-source rendering strategy, offline/batch workflow and OCI Always Free assessment. |
-| 1.1 | 2026-12-28 | Expanded the ecosystem by subject and documented renderer/data-library roles, licence considerations and map-data constraints. |
-| 1.2 | 2026-12-28 | Added the T5 renderer/dependency/map-data licence register link and clarified that the register is not a lockfile or approval to install or execute dependencies; candidate versions and licences remain unapproved pending exact-release evidence. |
+| 1.0 | date unverified | Established the staged open-source rendering strategy, offline/batch workflow and OCI Always Free assessment. |
+| 1.1 | date unverified | Expanded the ecosystem by subject and documented renderer/data-library roles, licence considerations and map-data constraints. |
+| 1.2 | date unverified | Added the T5 renderer/dependency/map-data licence register link and clarified that the register is not a lockfile or approval to install or execute dependencies; candidate versions and licences remain unapproved pending exact-release evidence. |
 
 ## Related dependency and map-data licence register
 

@@ -6,7 +6,7 @@
 **Base / audited branch:** research/learnyst-competitor-product-features-2026-12-27  
 **Base SHA:** 9f6be54bdeb803cec3a6b59dff63e53e2fbe0dc8  
 **Default branch:** main @ 7bc6daeea484d91a2ad0d8eb0d171aac1a7f08af  
-**Status:** First exact-head CI passed; CI-generated lock committed; second exact-head CI pending.
+**Status:** S1a backend checks and committed lock verified by two successful exact-head CI runs; owner review remains pending.
 
 ## Owner authorization
 
@@ -39,9 +39,9 @@ The assistant container cannot resolve github.com and has no ELMS checkout. No l
 S1a closes only after:
 1. First CI run passes system checks and all tests — COMPLETE (run 52211080994, head f6a680423b06195fe44adb1e9ed7b1d1d167433b).
 2. Generated uv.lock is downloaded, reviewed and committed — COMPLETE.
-3. Second CI run passes uv lock --check, uv sync --locked, Django checks and tests on the exact new head — PENDING.
-4. Diff and dependency lock receive review — PENDING.
-5. The PR remains unmerged until owner review and explicit integration approval.
+3. Second CI run passes uv lock --check, uv sync --locked, Django checks and tests on code head 551c3a35bcac5170e1338cfd898dd63579cc2caf — COMPLETE (run 52211258025).
+4. Diff and dependency lock receive review — PENDING; sqlparse residual risk is tracked in Issue #17.
+5. The PR remains DRAFT and unmerged until owner review and explicit integration approval.
 
 ## Next increments
 

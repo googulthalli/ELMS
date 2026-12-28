@@ -18,6 +18,12 @@ Priority labels: **P0** first-revenue essential; **P1** post-launch expansion; *
 
 The product proposal's standalone subject-package and optional flat Mega Bundle rules include an owner-merged change: [PR #2](https://github.com/googulthalli/ELMS/pull/2), merged into this research branch at **2026-12-27T18:29:43Z**, merge commit `2508a8940a1686fd7d12e1f4a818858cac2cd68f`. This is the controlling source for the package/bundle clarification. The requirements in Domain 1 and Domain 13 and conflict C-04 reflect that change; it does not resolve other owner decisions.
 
+
+
+## D-01 repository-purpose resolution — owner-merged PR #9
+
+The owner confirmed that `googulthalli/ELMS` is the canonical engineering repository for the KVR Studies web and Android applications. PR #9 merged at `2026-12-28T00:36:23Z`, with merge commit `f37035f65bb99df96fcf5224f7084278cc1cdb03`. The repository-identity portion of D-01 is RESOLVED. Issue #5 now tracks only the remaining S0 technical implementation baseline inside ELMS. Do not ask for a second repository or imply that creating one is still a pending choice. Runtime/framework/package-manager decisions remain separate and unapproved until recorded and accepted.
+
 ## 1. Twenty-six-domain source traceability
 
 | # | Requirement domain | Existing ELMS sources | Coverage and remaining work | Proposed band / gate |
@@ -64,7 +70,7 @@ The product proposal's standalone subject-package and optional flat Mega Bundle 
 | C-09 | Stack proposal still mentions Node 20. | Uploaded stack proposal v1.0 and requirements-p0 comment | Withdraw Node 20. Node 26 is Active LTS access date unverified; Node 22/24 are Maintenance LTS. Commander 15 needs Node >=22.12.0. Actual selection waits for issue #5. |
 | C-10 | PostgreSQL 16 was stated as preferred default despite PostgreSQL 19 now supported. | PostgreSQL official versioning page; stack proposal | No major pin. Compare provider, extensions, backup/upgrade tooling and supported minor versions. |
 | C-11 | Redis was treated as a default free/open-source queue/cache. | Redis official licensing page; stack proposal | Conditional only. Redis 8 has AGPLv3/RSALv2/SSPLv1; establish need and selected distribution/licence. |
-| C-12 | A candidate stack is mistaken for an implementation decision. | Issue #5; ELMS tree audit; stack proposal | No final stack or lockfile until canonical application repo/runtime is identified. Prefer a modular monolith and avoid speculative infrastructure. |
+| C-12 | A candidate stack is mistaken for an implementation decision; older text also treats repository identity as open. | Owner-merged PR #9; Issue #5; ELMS tree audit; stack proposal | ELMS is the confirmed canonical repo. Issue #5 now tracks the S0 implementation/runtime baseline. No stack or lockfile is approved until technical decisions are evidenced and accepted. Prefer a modular-monolith-first evaluation and avoid speculative infrastructure. |
 | C-13 | Authored fixtures are sometimes described as executed tests. | T6 issue #4; fixture README and manifest | Preserve Phase A authored status. Only report schema validation/renderer/smoke after actual authorized execution. |
 | C-14 | Protected main and research branch contain different KVR corpus states. This row is a frozen historical snapshot; observation date unverified, not a live commit counter. | Snapshot: main @ `7bc6daee`; research branch @ parent `24ce7980` (66 ahead / 0 behind at that observation). The live verification procedure and current SHA must be recorded in ADR-0001 with an as-of UTC timestamp. | Report per-branch state; never reuse this historical count as current. Owner alone decides PR #1 integration. |
 | C-15 | Earlier round-4 handoff reported GitHub App 403, but this session can read issues and PR and successfully post comments. | Live issue/PR fetches; comment IDs recorded in handoff | Mark access working in this session; do not repeat stale 403 diagnosis unless it recurs. |
@@ -76,7 +82,7 @@ The following decisions are copied from the 26-domain synthesis and remain open.
 
 | ID | Decision | Why it is needed | Gate / owner |
 |---|---|---|---|
-| D-01 | Canonical KVR app repository and default branch | Enables real stack discovery and implementation | Issue #5; owner |
+| D-01 | Canonical KVR app repository and default branch | Enables real stack discovery and implementation | **RESOLVED:** owner-merged PR #9 confirms ELMS at `f37035f65bb99df96fcf5224f7084278cc1cdb03`. Issue #5 remains open for S0 technical baseline, not repository identity. |
 | D-02 | First 1–3 launch exam streams and supported question types | Bounds design, content and tests | Product scope freeze; owner |
 | D-03 | First-release language(s) and bilingual requirements | Drives UI, fonts, content QA and testing | Product/design freeze; owner |
 | D-04 | Website and Android implementation technologies | Determines platform tools and build/test strategy | After repo discovery; technical owner |

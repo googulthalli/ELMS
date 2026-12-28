@@ -29,9 +29,9 @@ Django 5.2 LTS has extended support through April 2028, but mainstream support e
 
 ### Resolved S1a dependency graph
 
-The CI-generated lock resolves these packages only: Django 6.1.4, djangorestframework 3.18.3, asgiref 3.14.0, sqlparse 0.6.1 and tzdata 2026.6. All distributions in uv.lock have SHA-256 hashes. The CI artifact ZIP SHA-256 was 7b436cff5944689c8746e255d4f4d8b4331e778b0603aff28745cea78e3c8a27; the extracted uv.lock SHA-256 is d2a17dbce8579d8f37b653c5cafc487b67316fc4c90af215f302e5a02c0ed440.
+The CI-generated lock resolves these packages only: Django 6.1.4, djangorestframework 3.18.3, asgiref 3.14.0, sqlparse 0.6.1 and tzdata 2026.6. All distributions in uv.lock have SHA-256 hashes. The CI artifact ZIP SHA-256 was 7b436cff5944689c8746e255d4f4d8b4331e778b0603aff28745cea78e3c8a27; the extracted and committed uv.lock SHA-256 is d2a17dbce8579d8f37b653c5cafc487b67316fc4c90af215f302e5a02c0ed440. The second exact-head CI run 52211258025 succeeded at code head 551c3a35bcac5170e1338cfd898dd63579cc2caf.
 
-**Accepted dependency risk — sqlparse:** Django requires sqlparse. The locked 0.6.1 release is the final release and its maintainer has ended active maintenance. It fixes the known 2026 advisories affecting versions through 0.6.0, including CVE-2026-112307; however, no future fixes are planned. S1a does not expose SQL parsing/formatting to user-controlled input and application SQL must use Django ORM/parameterized queries. Reassess this transitive dependency at each Django upgrade and before any feature that parses or formats untrusted SQL. This is a documented residual risk, not a claim that the dependency is actively maintained.
+**Residual dependency risk — sqlparse (tracked in [Issue #17](https://github.com/googulthalli/ELMS/issues/17); owner/security review required before production):** Django requires sqlparse. The locked 0.6.1 release is the final release and its maintainer has ended active maintenance. It fixes the known 2026 advisories affecting versions through 0.6.0, including CVE-2026-112307; however, no future fixes are planned. S1a does not expose SQL parsing/formatting to user-controlled input and application SQL must use Django ORM/parameterized queries. Reassess this transitive dependency at each Django upgrade and before any feature that parses or formats untrusted SQL. This is a documented residual risk, not a claim that the dependency is actively maintained.
 
 
 - Django and DRF are BSD-3-Clause; uv is MIT OR Apache-2.0.
@@ -56,7 +56,7 @@ No learner identity, catalogue, question bank, entitlement, attempt, answer, sco
 | actions/checkout | v7.0.1 | 3d3c42e5aac5ba805825da76410c181273ba90b1 |
 | actions/setup-python | v7.1.0 | 6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 |
 | astral-sh/setup-uv | v10.4.2 | 36300bab3f61b84e19f32b6bd26b7897f3c7e951 |
-| actions/upload-artifact | v7.0.2 | cf430e030ddbb5b0abf93d22962f4752f3646cd9 |
+| actions/upload-artifact | v7.0.2 | cf430e030ddbb5b0abf93d22962f4752f3646cd9 (bootstrap artifact run only; no longer in persistent workflow) |
 
 ## S1a acceptance
 

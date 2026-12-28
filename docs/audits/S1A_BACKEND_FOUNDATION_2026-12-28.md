@@ -19,10 +19,12 @@ On 2026-12-28 the product owner approved ADR-0002's architecture direction and i
 - GET /health/live: process-only liveness, no database dependency.
 - GET /health/ready: database readiness, generic 503 on failure, no exception/connection leakage.
 - Four tests cover liveness independence, ready success, database-unavailable behavior and method rejection.
-- CI is pull-request-only, read-only (contents: read), uses full-SHA-pinned actions, installs only backend dependencies, generates a lock artifact, and runs Django checks/tests. It uses pull_request, never pull_request_target, and no application secrets.
+- CI is pull-request-only, read-only (contents: read), uses full-SHA-pinned actions, verifies the committed lock, installs only backend dependencies, and runs Django checks/tests. It uses pull_request, never pull_request_target, and no application secrets.
 - First CI run 52211080994 completed SUCCESS against PR head f6a680423b06195fe44adb1e9ed7b1d1d167433b. Python setup, checksum-verified uv setup, lock resolution, sync, lock validation, Django system checks, four tests and artifact upload all passed.
 - Artifact ID 18016342507, name backend-uv-lock-a50f6342334b7642861c7d5739722928e7e41fef. Artifact ZIP SHA-256: 7b436cff5944689c8746e255d4f4d8b4331e778b0603aff28745cea78e3c8a27. Extracted uv.lock SHA-256: d2a17dbce8579d8f37b653c5cafc487b67316fc4c90af215f302e5a02c0ed440.
-- The generated uv.lock has now been committed. The workflow has been changed to validate the committed lock rather than regenerate it. A second exact-head CI run is required before S1a can be called reproducible.
+- The generated uv.lock was committed. Second CI run 52211258025 completed SUCCESS at code head 551c3a35bcac5170e1338cfd898dd63579cc2caf: uv lock --check, uv sync --locked, Django system checks and all four tests passed.
+- Final CI run 52211406065 completed SUCCESS on the current PR head 5766d6861fd9ee13245b0faff290a646a2339664: the committed lock, sync, system checks and all four tests passed again. Run: https://github.com/googulthalli/ELMS/actions/runs/52211406065.
+- Residual sqlparse 0.6.1 end-of-maintenance risk is tracked in Issue #17; no untrusted SQL parsing/formatting is exposed.
 
 ## Explicit non-goals
 
@@ -32,20 +34,21 @@ T5 and T6 Phase B are unaffected. No action authorizes renderer installation or 
 
 ## Verification
 
-The assistant container cannot resolve github.com and has no ELMS checkout. No local Python/Django tests or build are claimed. The new GitHub Actions workflow is the intended execution environment; results must be read from the exact PR head. The first workflow run generates uv.lock as a 7-day artifact. No passing result is claimed until that run completes.
+The assistant container cannot resolve github.com and has no ELMS checkout. No local Python/Django tests or build are claimed. GitHub Actions is the execution environment. Initial lock-generation run 52211080994 passed; committed-lock run 52211258025 passed; final exact-current-head run 52211406065 passed at 5766d6861fd9ee13245b0faff290a646a2339664. The committed lock was extracted, hash-checked and validated by subsequent locked sync.
 
 ## Acceptance
 
 S1a closes only after:
 1. First CI run passes system checks and all tests — COMPLETE (run 52211080994, head f6a680423b06195fe44adb1e9ed7b1d1d167433b).
 2. Generated uv.lock is downloaded, reviewed and committed — COMPLETE.
-3. Second CI run passes uv lock --check, uv sync --locked, Django checks and tests on code head 551c3a35bcac5170e1338cfd898dd63579cc2caf — COMPLETE (run 52211258025).
-4. Diff and dependency lock receive review — PENDING; sqlparse residual risk is tracked in Issue #17.
-5. The PR remains DRAFT and unmerged until owner review and explicit integration approval.
+3. Second CI run passes uv lock --check, uv sync --locked, Django checks and tests — COMPLETE (run 52211258025).
+4. Final CI run passes on current PR head 5766d6861fd9ee13245b0faff290a646a2339664 — COMPLETE (run 52211406065).
+5. Diff and dependency lock receive independent/owner review — PENDING; sqlparse residual risk is tracked in Issue #17.
+6. The PR remains DRAFT and unmerged until owner review and explicit integration approval.
 
 ## Next increments
 
-- S1a.1: collect and commit CI-generated lockfile; rerun exact-head CI.
+- S1a.1: CI-generated lock committed and exact-head CI passed; awaiting review.
 - S1b: Android Gradle/Kotlin/Compose compatibility matrix, minSdk/device decision, then a minimal native app shell.
 - S2: identity/authentication design and object-level authorization contract.
 - S3: synthetic catalogue/content.

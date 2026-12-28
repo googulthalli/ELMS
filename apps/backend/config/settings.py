@@ -44,6 +44,10 @@ ALLOWED_HOSTS = [
     ).split(",")
     if host.strip()
 ]
+if not ALLOWED_HOSTS:
+    raise ImproperlyConfigured(
+        "DJANGO_ALLOWED_HOSTS must contain at least one host."
+    )
 
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()

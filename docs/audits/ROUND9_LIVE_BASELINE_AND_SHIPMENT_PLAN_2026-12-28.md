@@ -1,6 +1,6 @@
 # Round-9 — Live repository baseline and incremental shipment plan
 
-**Observation timestamp:** 2026-12-28 (UTC; exact API observation time is not exposed by the connector).
+**Observation timestamp:** 2026-12-28 (UTC; exact API observation time is not exposed by the connector).\n**Owner decision:** PR #9 merged at `2026-12-28T00:36:23Z`; D-01 repository-purpose decision is recorded and Issue #5 is now the remaining S0 implementation-baseline tracker.
 **Repository:** `googulthalli/ELMS`
 **Repository purpose:** Canonical engineering repository for the KVR Studies web and Android applications (owner-confirmed in Issue #5 and prior conversation).
 **Product:** KVR Studies.
@@ -28,7 +28,7 @@ No package installs, renderer execution, app builds, smoke tests, accessibility 
 |---|---|---|
 | Default/integration baseline | `main` | `7bc6daeea484d91a2ad0d8eb0d171aac1a7f08af` |
 | Audited product-spec branch | `research/learnyst-competitor-product-features-2026-12-27` | `f37035f65bb99df96fcf5224f7084278cc1cdb03` |
-| This audit working branch | `audit/round9-live-baseline-and-shipment-plan-2026-12-28` | branched directly from the audited research HEAD above; resulting branch head to be read from GitHub after commit |
+| This audit working branch | `audit/round9-live-baseline-and-shipment-plan-2026-12-28` | latest PR #10 head is read from live metadata; branch is 6 commits ahead / 0 behind the base at the latest comparison |
 | Existing Round-8 audit correction PR | PR #8; branch `audit/round8-post-merge-state-correction-2026-12-28` | `7462b12f85a203d92c3c82d0be1244a51f279aae`; PR #8 remains OPEN / DRAFT / UNMERGED |
 | Existing Round-7 branch | `arena/8a269268-elms` | `00acfda68cdf9a139abceba73a5940d12f343f68` at branch listing |
 | Existing date-provenance branch | `arena/round8-date-provenance-2026-12-27` | `95e253287ef9650b573903f40a047ba00e60fa86` at branch listing |
@@ -54,7 +54,7 @@ PR metadata and branch heads are time-sensitive; always reread live before any i
 ### Issues / work gates
 - **Issue #3 / T5:** renderer, dependency and map-data licence register. Remains open; exact release, transitive dependency, font and map-data evidence/owner decisions are incomplete. Do not install or approve candidate dependencies.
 - **Issue #4 / T6:** P0 fixture pack and smoke-test work. Phase-A inputs exist; Phase-B renderer/smoke execution remains authorization-gated. A later narrow static JSON Schema authorization request appears in the issue comments; no matching owner authorization was established by this audit.
-- **Issue #5 / D-01:** title asks to establish KVR implementation baseline. The owner-confirmed canonical repository and product identity are satisfied, so its old alternative asking for a separate application repository is superseded. The issue remains useful as an implementation-baseline decision/closure checklist; update it to reflect the owner-confirmed ELMS purpose rather than asking for a second repo.
+- **Issue #5 / D-01:** retitled and updated to `[D-01] Complete KVR Studies implementation baseline inside ELMS`. Owner-confirmed repository purpose is satisfied by merged PR #9; Issue #5 remains OPEN for S0 technical baseline, implementation inventory and owner-approved stack/runtime decisions.
 
 ## 4. Findings — facts, interpretation and unknowns
 
@@ -67,7 +67,7 @@ PR metadata and branch heads are time-sensitive; always reread live before any i
    - `observability-incident-response` uses `## Observability Procedure` / `## Incident Procedure` and does not include a canonical accepted `## Procedure`, `## Process` or `## Workflow` heading.
    - `provider-switching-handoff` has a structured procedure but the validator's minimum body length is 120 words; current body text is shorter.
 6. The trigger-case JSON contains positive and negative examples for each skill, but structural examples are not behavioral-evaluation evidence.
-7. The repo’s skill pack documentation describes the pack as “Install-ready” and “complete”; these claims must be qualified while its validator is failing.
+7. The repo’s skill pack documentation describes the pack as “Install-ready” and “complete”; those claims should be qualified while its last verified validator run remains failed.
 8. The README and historical audit documents contain older branch/commit snapshots. They must be cited as historical, never substituted for live refs.
 
 ### 4.2 Not established by this audit
@@ -84,18 +84,18 @@ PR metadata and branch heads are time-sensitive; always reread live before any i
 
 **Severity: high for pack trustworthiness; low code risk to correct.**
 
-The validator is intentionally strict and should not be weakened to accommodate informal headings or short procedures. Recommended repair:
+The validator enforces a repository-local quality contract. It is not the official Agent Skills format's minimum required metadata, which is `name` and `description`. Whether ELMS should retain the additional procedure-heading and word-count gates is a SkillOps policy decision; the official spec must not be misrepresented as requiring them. Recommended repair:
 1. For `observability-incident-response`, preserve the two operational phases, but add one top-level `## Procedure` section containing the sequence and keep subheadings for Observability and Incident as useful anchors.
 2. For `provider-switching-handoff`, retain the same policy and steps while adding missing trigger inputs, exact evidence expectations, handoff acceptance criteria and explicit abort/rollback state. Do not pad with generic prose.
 3. Bump each skill’s semantic version (patch increment if behavior is unchanged; minor if procedure meaning changes), update pack changelog and catalogue/metadata if versioned there.
 4. Add deterministic structural regression coverage for each failure and maintain both positive and negative trigger cases.
 5. Run the validator, trigger-case structure validation and an independent content review in an isolated checkout. A structural pass alone does not prove agent behavior or host portability.
 
-No skills were modified in this PR because this report's task is the live product baseline and a focused repair should be its own reviewable change. The skill defects remain open.
+The prior validator execution (recorded in the Round-7 audit) exited 1 with two failures among 32 skills. This Round-9 session did not rerun it locally. The two findings remain: one skill lacks a validator-accepted procedure heading; the other is below the validator's 120-word floor. No skills were modified in this PR. Create a separate SkillOps PR after deciding whether to align local policy to the official minimum or improve the affected skill content.
 
 ## 6. CI and source-control governance
 
-The active repository ruleset list endpoint returned one active branch ruleset (`01`, id `30651503`). The `main` branch endpoint reports `protected: true`, but classic branch protection is disabled and required status checks are off/empty in that response. The exact ruleset body (rules, bypass actors and required approvals) was not fetched successfully, so detailed enforcement is **NOT VERIFIED**. The workflow-list endpoint did not return a usable response; CI status is **NOT VERIFIED** in this round. Do not claim checks passed or assume checks are required.
+The active repository ruleset list endpoint returned one active branch ruleset (`01`, id `30651503`). The `main` branch endpoint reports `protected: true`, but classic branch protection is disabled and required status checks are off/empty in that response. The exact ruleset body (rules, bypass actors and required approvals) was not fetched successfully, so detailed enforcement is **NOT VERIFIED**. GitHub's ruleset semantics mean a required-status-check rule with no named checks is not a usable CI gate, and bypass actors may override applicable rules. The workflow-list endpoint did not return a usable response; CI status is **NOT VERIFIED** in this round. Do not claim checks passed or assume checks are required.
 
 Proposal for the repository owner:
 - Add a read-only documentation validation workflow after confirming that the current ruleset and review policy support the chosen required-check model.
@@ -153,7 +153,7 @@ This audit does not need a decision about a second repository. ELMS is the canon
 | Recursive source tree | Git tree API at `f37035f65bb99df96fcf5224f7084278cc1cdb03` | PASS — not truncated; 97 blobs / 143 entries; 0 submodule entries | Binary LFS configuration not independently inspected |
 | Runtime/build manifests | Recursive tree path inventory | FINDING — only two `requirements-*.txt` draft files under `IDEATION`; no app runtime/lockfile/build manifest match | No claim about private/history/external artifacts |
 | Six Phase-A fixtures and manifest | File tree and fixture README/manifest inspection | PASS — authored inputs exist, declared NOT EXECUTED | No schema validation or renderer execution |
-| Skill validator logic | Read validator and two source skills | FINDING — two structural failures inferred | Validator not executed in a local checkout in this session |
+| Skill validator | Prior Round-7 recorded execution | FAIL — exit 1, two of 32 skills | Not rerun in this Round-9 session; current source reviewed only |
 | Repository rulesets | Ruleset list endpoint | PARTIAL — one active ruleset id `30651503`; exact rules not fetched | Do not infer required approvals/checks without ruleset detail |
 | Workflows | Workflow-list endpoint | NOT VERIFIED — response unavailable | Do not claim CI is configured or checks pass |
 | Runtime/build/tests/deploy | No source/runtime evidence and intentionally not executed | NOT RUN / NOT VERIFIED | No implementation readiness claim |
@@ -164,7 +164,7 @@ This audit does not need a decision about a second repository. ELMS is the canon
 - **T5:** NOT COMPLETE. Exact dependency, transitive, font and map-data provenance/licence approvals outstanding.
 - **T6 Phase A:** inputs authored. Independent review and schema contract remain.
 - **T6 Phase B:** NOT AUTHORIZED / NOT RUN. No renderer or smoke test.
-- **D-01:** repository identity/purpose accepted by owner. Implementation baseline and technical decisions remain open; revise issue language accordingly.
+- **D-01:** PARTIALLY RESOLVED. PR #9 merged the repository identity/purpose decision; Issue #5 remains OPEN with the S0 technical implementation baseline and explicit decisions unresolved.
 - **Application implementation:** BLOCKED pending S0 and explicit technical-owner decisions.
 - **CI / branch protection / CODEOWNERS:** not changed; current exact controls not verified in this session.
 - **Production deployment / release:** NOT AUTHORIZED / NOT RUN.
@@ -216,3 +216,31 @@ An active repository ruleset `30651503` exists. The public `main` branch endpoin
 - [Agent Skills specification](https://agentskills.io/specification)
 - [GitHub rulesets documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
 
+
+
+## Round-9 review reconciliation — after PR #10 non-approving review
+
+### Owner decision and PR #9
+PR #9 ([D-01] Confirm ELMS as KVR Studies engineering repo and define implementation baseline) is CLOSED / MERGED by `googulthalli` at `2026-12-28T00:36:23Z`. Its head was `f9b93f0a3fad9cefd3e666b97632ab22b207d884`; merge commit and new research HEAD are `f37035f65bb99df96fcf5224f7084278cc1cdb03`. It formally confirms ELMS as the canonical engineering repository for KVR Studies web and Android. The previous D-01 "identify/create another app repository" request is withdrawn.
+
+### Issue #5
+Issue #5 remains OPEN and has been retitled **[D-01] Complete KVR Studies implementation baseline inside ELMS**. Its body now records the merged PR #9 decision, exact source tree evidence, the remaining S0 technical decisions, the acceptance criteria for closure, the historical validator failure, and the distinction between local skill-pack requirements and official Agent Skills minimum fields. D-01 is PARTIALLY RESOLVED, not complete.
+
+### Tree count
+The recursive tree response at `f37035f65bb99df96fcf5224f7084278cc1cdb03` has 97 blobs, 46 subtrees, zero submodule entries and 143 total entries. The review's claim of 47 subtrees / 144 total entries is not supported by the exact tree response.
+
+### Validator / standards
+Round-7 records a prior validator execution: exit 1, two failures of 32 skills. Round-9 itself did not rerun it. The `Procedure/Process/Workflow` heading rule and 120-word floor are ELMS validator policy, not official Agent Skills format requirements. Official required frontmatter fields are `name` and `description`; any stricter local policy must be consciously maintained and tested as local policy. Current source conditions reviewed: `observability-incident-response` uses separate Observability/Incident Procedure headings; `provider-switching-handoff` body remains below 120 words.
+
+### PR #10 review state
+PR #10 remains OPEN / DRAFT / UNMERGED. Review `6524770509` is COMMENTED / non-approving, not an approval. The review was not dismissed or overwritten; its material corrections are incorporated in this addendum.
+
+### Governance evidence
+Ruleset list exposes one active ruleset id `30651503`; the full ruleset body was not retrieved in this round. Main branch metadata reports protected=true, but classic protection status reports disabled and required checks off/empty. Therefore current required approval/bypass enforcement is not fully established from this session. A required-status-check rule with zero named checks does not provide a meaningful automated check gate, and bypass actors need explicit assessment. No settings were changed.
+
+### Links
+- [Merged owner decision PR #9](https://github.com/googulthalli/ELMS/pull/9)
+- [PR #10 non-approving review](https://github.com/googulthalli/ELMS/pull/10#pullrequestreview-6524770509)
+- [Issue #5 updated S0 baseline](https://github.com/googulthalli/ELMS/issues/5)
+- [Official Agent Skills specification](https://agentskills.io/specification)
+- [GitHub rulesets documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)

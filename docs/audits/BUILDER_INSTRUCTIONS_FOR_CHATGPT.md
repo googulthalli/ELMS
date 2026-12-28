@@ -224,3 +224,25 @@ Stop and report to the owner, without taking further action, if:
 - T-3 to T-5 **proposed**, with owner answers recorded.
 - T-6 answered by the owner, or still explicitly open.
 - T5 stays **NOT COMPLETE** until the register has no open blocker that depends only on the owner. Do not mark T5 complete on your own.
+
+
+## Current live status — post-PR #7 merge (2026-12-28 UTC)
+
+This section supersedes the historical Round-7 live-state table and the pre-merge Round-8 checkpoint above. Those values remain useful as historical observations and are not current branch state.
+
+- Repository: `googulthalli/ELMS`
+- Working branch for this correction: `audit/round8-post-merge-state-correction-2026-12-28`
+- Base branch: `research/learnyst-competitor-product-features-2026-12-27`
+- Audited research HEAD / correction parent: `e61a911fc5d2315ec1b666043341b72eaad8ae9f`
+- PR #7: MERGED by `googulthalli` at `2026-12-27T23:59:08Z`; merge commit `e61a911fc5d2315ec1b666043341b72eaad8ae9f`; PR head `95e253287ef9650b573903f40a047ba00e60fa86`.
+- Research branch head: `e61a911fc5d2315ec1b666043341b72eaad8ae9f`.
+- `main` head: `7bc6daeea484d91a2ad0d8eb0d171aac1a7f08af` (unchanged).
+- PR #1: OPEN / DRAFT / UNMERGED; research head → main; 105 commits / 25 changed files at latest metadata read.
+- PR #7 correction issue comment already exists: Issue #3 comment `8133803362`; do not create a duplicate.
+- D-01 / Issue #5 remains OPEN and blocks application-source/runtime work.
+- T6 Phase B remains blocked until exact authorization phrase `AUTHORIZE T6 STATIC JSON-SCHEMA VALIDATION`.
+- T5 remains NOT COMPLETE.
+- Round-7 reported skill validator: 2 of 32 skills failed; not re-run in this correction.
+- CI and research branch protection remain unverified in this correction; prior audit reported no CI and no research branch protection. No settings changed.
+
+Always identify both the branch being changed and the branch/commit being audited. For PR work, name the PR head branch, target branch and exact base/head SHAs. Never state an earlier PR state as current after a merge or close event.

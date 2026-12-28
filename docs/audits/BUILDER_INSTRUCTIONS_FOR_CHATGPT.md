@@ -1,22 +1,25 @@
 # Builder instructions — for ChatGPT (repository developer/builder)
 
-## Current owner-confirmed checkpoint — Round-10 / S0 (2026-12-28 UTC)
+## Current owner-confirmed checkpoint — Round-11 live state (2026-12-28 UTC)
 
-This checkpoint supersedes conflicting repository-identity assumptions and task instructions in the historical Round-7/Round-8 material below. Preserve the historical text as an audit trail; do not apply superseded instructions as live tasks.
+This checkpoint supersedes the live-state numbers and PR statuses in the historical Round-7 through Round-10 snapshots below. Preserve those snapshots as audit history; do not apply their superseded live statuses as current facts.
 
-- Repository: `googulthalli/ELMS`; product: KVR Studies web + Android.
-- **Owner-merged PR #9** confirms ELMS as the canonical engineering repository (merged `2026-12-28T00:36:23Z`; merge commit `f37035f65bb99df96fcf5224f7084278cc1cdb03`). Do not ask the owner to identify or create another application repository.
-- Current audited research branch: `research/learnyst-competitor-product-features-2026-12-27` @ `f37035f65bb99df96fcf5224f7084278cc1cdb03`.
-- Current default branch snapshot: `main` @ `7bc6daeea484d91a2ad0d8eb0d171aac1a7f08af`.
-- Issue #5 remains OPEN for the S0 technical implementation baseline (web/API/Android stack, schema/rendering boundaries, toolchain, builds, operations and decision owners). Repository identity is resolved; the technical baseline is not.
-- Current open audit proposals include PR #10 (Round-9) and PR #11 (Round-10). Refresh metadata before acting. PR #11 is OPEN / DRAFT / UNMERGED and has a non-approving `COMMENTED` review.
-- Builder may inspect and reconcile records and create isolated draft PRs into the research branch. Never merge PR #1 or change `main`.
-- Obtain explicit owner approval before changing CI/workflows, branch protection/rulesets, CODEOWNERS, skill-pack/validator content, dependencies or runtime/framework choices.
-- T5 remains NOT COMPLETE. T6 Phase A inputs are authored. T6 static JSON Schema validation requires exact owner phrase `AUTHORIZE T6 STATIC JSON-SCHEMA VALIDATION` and T5 evidence for the selected validator before installation/execution. That authorization does not include renderers, asset generation, smoke tests, CI, cloud or app builds.
-- Do not run app builds/tests/renderers or install packages unless the exact applicable owner gate is satisfied. Do not report tests/CI as passing without exact-SHA evidence.
-- Before calculating commit counts from any local clone, run `git rev-parse --is-shallow-repository`; if true, unshallow first. If no local clone exists, report the check as NOT RUN and use GitHub refs/compare rather than a local count.
-- Every report names the working branch, base branch, audited branch/HEAD and default branch, with full SHAs and exact changed paths.
+- Repository: `googulthalli/ELMS`; product: **KVR Studies** web + Android.
+- Canonical engineering repository: owner-confirmed by merged PR #9. Do not ask the owner to identify or create another application repository.
+- Current audited/integration branch: `research/learnyst-competitor-product-features-2026-12-27` @ `8950221ce6678e612112261c69ebd0e9aa5404ca`.
+- Default branch: `main` @ `7bc6daeea484d91a2ad0d8eb0d171aac1a7f08af` (unchanged in this audit).
+- Current compare: research is 135 commits ahead / 0 behind main; 34 changed paths in the GitHub compare result. The recursive research tree is 151 entries: 104 blobs, 47 tree entries, zero submodules; `truncated=false`.
+- Owner-merged research PRs: #8, #10, #11, #12 and #13. PR #13 is merged at `8950221ce6678e612112261c69ebd0e9aa5404ca`; the v1.0 attempt contract and v1.1 hardening addendum are now in research.
+- PR #1 remains OPEN / DRAFT / UNMERGED, base `main`, head `research/learnyst-competitor-product-features-2026-12-27`. Do not merge, close or mark ready without an explicit integration decision.
+- Issue #5 remains OPEN. Repository identity is resolved; the S0 technical baseline, approved stack/toolchain, schema/rendering ownership, reproducible commands and delivery/operations evidence are not.
+- Current source-tree search found no app package manifest/lockfile, Android Gradle project/wrapper, API/web runtime entry point, Dockerfile, `.github/workflows` tree or CODEOWNERS file. Only the two candidate `requirements-*.txt` files under IDEATION were found; they are draft inputs, not installable locks. This is a bounded tracked-tree finding, not proof about unlisted private/external artifacts.
+- Active ruleset #30651503 targets `~DEFAULT_BRANCH` (the default branch only): PR required but 0 approving reviews, no required status checks, review-thread resolution enabled, deletion/non-fast-forward blocked, and multiple always-bypass entries. The research branch endpoint reports unprotected. No governance setting was changed. Exact bypass actor identities should be reviewed by the owner in GitHub settings.
+- No CI workflow is present in the tracked research tree. No build/test/runtime result exists. The skills validator's 2/32 failure is historical; it was not rerun in this audit.
+- T5 / Issue #3 remains NOT COMPLETE. T6 Phase A fixture authoring exists; Phase B remains blocked until the exact phrase `AUTHORIZE T6 STATIC JSON-SCHEMA VALIDATION` and the applicable T5 evidence are present.
+- The owner has authorized safe, incremental GitHub work and documentation proposals. This does not authorize merging PR #1, writing to `main`, deploying, using production data, making paid commitments, or bypassing human architecture/security/release decisions.
+- Latest audit/ADR/handoff: `docs/audits/ROUND11_LIVE_STATE_AND_ARCHITECTURE_DECISION_REPORT_2026-12-28.md`, `docs/adr/ADR-0002-proposed-kvr-studies-application-architecture.md` (PROPOSED, not approved), and `docs/audits/ROUND11_SESSION_HANDOFF_2026-12-28.md`.
 
+Before every action, refresh the live refs and PR state. Every report must state the working branch, base branch, audited branch/HEAD, default branch/HEAD, full SHAs, exact changed paths, compare counts and verification boundaries.
 ---
 
 

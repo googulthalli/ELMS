@@ -10,7 +10,7 @@
 **Related decisions:** PR #9 (owner-merged canonical-repository decision), Issue #5 (D-01/S0), Issue #3 (T5), Issue #4 (T6)
 **Status:** Evidence-backed source baseline; architecture/runtime decisions remain PROPOSED or DEFERRED. This document does not approve implementation technology or dependencies.
 
-> Snapshot discipline: source facts are tied to the audited branch and full SHA above. This is not a local Git-clone audit. No local commit counts were calculated; the `git rev-parse --is-shallow-repository` check is NOT RUN because no local clone/terminal checkout was available through the GitHub connection.
+> Snapshot discipline: source facts are tied to the audited branch and full SHA above. The repository owner reports that their local clone returned `false` for `git rev-parse --is-shallow-repository`. The local clone is not mounted in this assistant execution environment, so this result is owner-reported and not independently reproduced here. Commit counts in this audit use GitHub's compare API, not local `git rev-list` output.
 
 ## 1. Executive result
 
@@ -68,6 +68,23 @@ Labels used in this ledger:
 | Purchase model | **PROPOSED:** one-time purchases and free/sample products before subscriptions | Owner Direction §2.2 and §6 |
 | Android billing | **OPEN:** consumption-only website-purchase access is an option to evaluate; Play Billing / India programme requires current policy, legal and commercial review before shipping | Owner Direction §5.2 |
 
+### 3.1.1 Current external platform and security baselines (source-verified; decisions remain owner-controlled)
+
+| Area | Evidence-backed current baseline | S0 disposition |
+|---|---|---|
+| Web/API security verification | OWASP ASVS 5.0.0 defines three risk-based verification levels. OWASP guidance says Level 2 is appropriate for most applications; Level 3 is intended for highest-assurance/high-value systems. KVR handles learner accounts, personal learning records, access entitlements, exam integrity and planned payments. | **PROPOSED:** adopt ASVS 5.0.0 Level 2 as the baseline for the web application and APIs, with a documented risk review identifying any Level 3 controls to elevate for payment, privileged administration, account recovery, and exam integrity. This is a recommendation, not an owner-approved security policy or a claim of compliance. Product/security owner must ratify the target and tailored applicability profile before S0 acceptance. |
+| Google Play target API | Google Play's official target API requirement states that, starting 31 August 2026, new apps and app updates must target Android 16 (API 36) or higher (with stated platform-specific exceptions not relevant to a standard phone/tablet app). | **REQUIRED for a new standard Android Play submission on the stated date:** plan for target API 36 or higher. This is a store submission target, not a minSdk decision and not a selected Android framework/toolchain. Recheck immediately before release. |
+| Noto Sans Telugu font licence | Google's official Google Fonts repository metadata for `ofl/notosanstelugu` declares `license: "OFL"`; the official `OFL.txt` identifies SIL Open Font License 1.1. The licence permits bundling/embedding/redistribution with software subject to its conditions, including retaining the copyright notice and licence with distributed copies. | **SOURCE VERIFIED:** SIL OFL 1.1. Before distribution, pin the exact font release/commit and retain its corresponding OFL and copyright notice. This verifies the upstream licence, not the suitability of a particular font binary/version or permission to bundle a different font build. |
+
+Primary references:
+- OWASP Developer Guide, ASVS levels and selection guidance: https://devguide.owasp.org/en/08-culture-process/04-asvs/
+- OWASP ASVS 5.0.0 official project repository: https://github.com/OWASP/ASVS/tree/v5.0.0
+- Google Play target API requirement: https://developer.android.com/google/play/requirements/target-sdk
+- Google Fonts official Noto Sans Telugu metadata: https://github.com/google/fonts/blob/main/ofl/notosanstelugu/METADATA.pb
+- Google Fonts official Noto Sans Telugu SIL OFL 1.1 text: https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstelugu/OFL.txt
+
+**Security owner decision still open:** approve or replace the proposed ASVS Level 2 baseline and approve the targeted Level 3 elevation profile. Do not describe KVR Studies as ASVS-compliant until scoped requirements have been implemented and independently evidenced.
+
 ### 3.2 MVP 0 user outcome
 
 MVP 0 is not a generic video-course LMS. Its central outcome is:
@@ -92,7 +109,7 @@ The requirements traceability matrix covers 26 domains. This section records the
 | 2 | User research/personas/journeys | Personas/journeys described; research not evidenced | No validated usability baseline | Learner/operator interviews, task flows and first usability acceptance |
 | 3 | UX/UI system | Design capabilities and workflows proposed | No IA, screen inventory, tokens, wireframes, prototype or component library found | Approve design owner, prototype scope and acceptance |
 | 4 | Public website/learner web | Detailed P0 page/flow requirements | No frontend source, app manifest or build entry point found | Route/page inventory, error/loading/empty states, SEO and mobile acceptance |
-| 5 | Android learner app | Learner capabilities and shared-backend direction | No Android project/Gradle wrapper/signing configuration found | Native/cross-platform decision, API/device matrix, distribution and billing policy review |
+| 5 | Android learner app | Learner capabilities and shared-backend direction | No Android project/Gradle wrapper/signing configuration found | Native/cross-platform decision, API/device matrix, distribution and billing policy review; Google Play new-app target API 36+ from 31 Aug 2026 is a current submission requirement |
 | 6 | Identity/authz | Shared learner identity and scoped staff access required | No auth implementation or role matrix tests found | Threat model, role × action × resource matrix, session/recovery rules |
 | 7 | Question bank/content governance | Reusable bank, versions, editorial states and provenance specified | No canonical machine-readable production schema or persistence implementation found | Data dictionary, versioning and approval contract |
 | 8 | Import/editorial workspace | Secure XLSX/CSV import, staged correction and re-verification required | No upload/parser/editor implementation found | Import state machine, file safety contract, field mapping and idempotent commit schema |
@@ -154,7 +171,7 @@ The two `requirements-*.txt` files are under `IDEATION/AGENTS PROPOSED PRODUCT O
 
 ### 5.4 What this audit does not prove
 
-This tree audit does not establish the absence of unlisted private remotes, external services, historical commits not reachable from the inspected ref, local ignored files, generated artifacts, or external LFS objects/configuration. The source connection did not provide a local checkout, so no `git rev-parse --is-shallow-repository`, local `git status`, build, test or package command was run.
+This tree audit does not establish the absence of unlisted private remotes, external services, historical commits not reachable from the inspected ref, local ignored files, generated artifacts, or external LFS objects/configuration. The owner reports that the local checkout returned `false` for `git rev-parse --is-shallow-repository`; this assistant environment cannot access that checkout to independently reproduce the command. No local `git status`, build, test or package command was run here.
 
 ## 6. Shared domain and system invariants to preserve
 
@@ -243,6 +260,7 @@ Out of scope for this first proof: real payment gateway, production learner data
 |---|---|---|
 | D-01 repository identity | RESOLVED | ELMS confirmed by PR #9. Do not ask for another repo. |
 | D-01 technical implementation baseline / Issue #5 | OPEN | Approve S0 baseline and name technical decision owners; choose web/API/Android stack as separate decisions. |
+| D-17 application security verification target | OPEN — recommendation recorded | Proposed ASVS 5.0.0 Level 2 baseline plus risk-justified Level 3 elevations; product/security owner must ratify the target and applicability profile. |
 | D-02 first 1–3 exam streams and question types | OPEN | Product owner selects from content readiness and demand. |
 | D-03 launch languages and bilingual content | OPEN | Product owner freezes the languages/content actually prepared; language remains learner-selectable. |
 | D-04 web and Android technologies | OPEN | Technical owner compares candidates and records ADR; no package/SDK work before acceptance. |
@@ -289,6 +307,9 @@ No tracked workflow files were found in the audited research tree; PR #11 head r
 S0 can be marked complete only when the following are documented and owner-reviewed:
 
 - [ ] Repository source inventory at a current exact research SHA, with refs/tree/submodule/LFS caveats and local clone shallow-state either verified or explicitly marked not available.
+- [ ] Product/security owner ratifies the ASVS 5.0.0 target level and risk-based applicability/elevation profile; current recommendation is Level 2 baseline with selected Level 3 controls subject to documented threat/risk review.
+- [ ] Android delivery plan records Google Play target API 36+ as the minimum for new standard phone/tablet app submissions from 31 August 2026; revalidate at release.
+- [ ] Font asset decision records the exact Noto Sans Telugu upstream revision and includes the official SIL OFL 1.1 text and copyright notice if bundled.
 - [ ] Approved or explicitly deferred architecture decisions for web, API/backend, Android, database, rendering, data storage and hosting.
 - [ ] Named decision owners and dates for all open D-02…D-16 decisions.
 - [ ] One versioned domain/data dictionary and an ERD or equivalent contract for the learner practice journey.
@@ -328,7 +349,7 @@ All source files below were fetched from research branch `research/learnyst-comp
 | Recursive tree | Git Trees API, recursive | `truncated=false`; 97 blobs, 46 trees, 143 entries, 0 submodules |
 | Tracked path inventory | Recursive tree path list | No app runtime/lock/build/workflow/Android/renderer entry point found |
 | Source reads | GitHub file API | Product owner direction, traceability matrix, stack proposal, content/math contracts, fixture plan and decision/guardrail documents read |
-| Local clone shallow check | `git rev-parse --is-shallow-repository` | NOT RUN — no local clone/terminal checkout in this connection |
+| Local clone shallow check | Owner-reported `git rev-parse --is-shallow-repository` | `false` per owner verification; not independently reproduced because local checkout is not mounted in this assistant environment |
 | Local validator/JSON schema check | Python execution | NOT RUN |
 | App build/tests/renderer/visual/accessibility/security scans | Runtime execution | NOT RUN |
 | CI/workflow runs | PR head metadata/status query | No workflow runs and no combined statuses returned for PR #11's audited head; not a CI pass |

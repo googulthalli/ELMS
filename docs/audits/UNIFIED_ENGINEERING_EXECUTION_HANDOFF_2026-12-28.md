@@ -7,7 +7,8 @@
 - **Base / audited branch:** `research/learnyst-competitor-product-features-2026-12-27`
 - **Base SHA:** `77137c7e632845768aaa449bc85141cea4a14049`
 - **Learnyst benchmark commit:** `8b5854cd01c93e9ba8e2d52d9fa6c62c9148bd43`.
-- **Current Round-18 branch HEAD:** `bb33753b24a2df7ba8c27dd0b3487d129cb75907` (includes the benchmark and this handoff update).
+- **Handoff checkpoint commit:** `bb33753b24a2df7ba8c27dd0b3487d129cb75907`.
+- **Live Round-18 branch head:** use PR #27's current head SHA; this document is a snapshot and deliberately avoids self-referential commit metadata.
 - **Default branch:** `main` @ `743d48e23d3725dcc33f38c6cfd8a79208ab07f1` (protected; unchanged by Round 18).
 - **Base divergence at checkpoint:** research was 45 commits ahead / 1 behind main; merge base `9f6be54bdeb803cec3a6b59dff63e53e2fbe0dc8`. Recompute before integration.
 - **Branch permissions:** current research branch reports unprotected. Governance remains owner/admin work under Issue #14. No ruleset, branch protection, CODEOWNERS, secret or CI policy was changed by Round 18.

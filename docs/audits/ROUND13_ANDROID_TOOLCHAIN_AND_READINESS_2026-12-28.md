@@ -221,3 +221,22 @@ Official source facts above should be rechecked before implementation because An
 - No Android build, test, emulator, device, accessibility or Play submission was run.
 - This is a planning and compatibility evidence document, not implementation evidence.
 - Android project implementation is blocked on exact toolchain approval and a defensible minSdk/device decision.
+
+
+## Addendum — refreshed live CI and PR state (2026-12-28 UTC)
+
+A subsequent live GitHub refresh found workflow run **52211610285** on the current S1a PR #16 head `35bfeea85270eee5dcb2e666fa55ba2e01fd6280`. The run completed successfully. Its single job `Django checks and tests` completed these steps successfully:
+
+1. Checkout source without persisting credentials.
+2. Set up pinned Python.
+3. Set up checksum-verified uv.
+4. Verify committed lockfile.
+5. Install exactly the resolved dependencies.
+6. Run Django system checks.
+7. Run backend tests.
+
+This closes the earlier evidence gap about the later S1a docs-only branch head: the current PR #16 head now has a successful run. It still verifies only the Django foundation workflow and four backend tests; it does not establish PostgreSQL integration, Android, learner features, renderer, security scanning, accessibility, production build, deployment or release readiness.
+
+Live PR refresh: PR #1, #16, #18 and #19 all remain OPEN / DRAFT / UNMERGED and were reported mergeable by GitHub at the time of this addendum. The research integration branch remains 147 commits ahead / 0 behind `main` at `7bc6daeea484d91a2ad0d8eb0d171aac1a7f08af`.
+
+No Android project or Android workflow was created; S1b remains a documentation/research stage pending exact Kotlin/Compose compatibility verification and an owner-approved device/minimum-API decision.

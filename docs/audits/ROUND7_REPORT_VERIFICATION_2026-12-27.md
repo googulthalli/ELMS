@@ -226,3 +226,48 @@ A second reviewer reported a scan of all tracked files at PR head `0f9888029d571
 The PR #6 merge metadata remains distinct: GitHub `merged_at` is `2026-12-27T22:55:14Z`; merge commit object committer timestamp is `2026-12-27T22:55:13Z`. The two values describe different events and are not a one-second inconsistency to normalize.
 
 No other branch was written. `main` and PR #1 remain outside this change. PR #7 remains a draft proposal for owner review; this follow-up does not approve or merge it. T5 remains NOT COMPLETE; D-01 / Issue #5 remains the application-source/runtime blocker; T6 Phase B remains authorization-gated.
+
+
+## Round-8 post-merge state correction — 2026-12-28 (UTC)
+
+**Repository:** `googulthalli/ELMS`  
+**Working branch:** `audit/round8-post-merge-state-correction-2026-12-28`  
+**Base branch:** `research/learnyst-competitor-product-features-2026-12-27`  
+**Base / audited HEAD at branch creation:** `e61a911fc5d2315ec1b666043341b72eaad8ae9f`  
+**Parent snapshot:** `e61a911fc5d2315ec1b666043341b72eaad8ae9f`  
+**Changed in this correction:** audit report and builder instructions only.
+
+### Verified repository transition
+
+The live GitHub PR metadata and branch refs supersede the earlier Round-8 statement that PR #7 remained OPEN / DRAFT / UNMERGED.
+
+- PR #7 is **MERGED**. GitHub reports `merged_at = 2026-12-27T23:59:08Z`, `closed_at = 2026-12-27T23:59:09Z`, and merger `googulthalli`.
+- PR #7 head: `95e253287ef9650b573903f40a047ba00e60fa86`.
+- Merge commit: `e61a911fc5d2315ec1b666043341b72eaad8ae9f`.
+- Merge commit has two parents: PR #7 base `0dbba5eeb1cf17bda5a773d70a1a245a24192e29` and PR #7 head `95e253287ef9650b573903f40a047ba00e60fa86`. GitHub reports both signature verification as valid and the merge event at `2026-12-27T23:59:08Z`.
+- The live `research/learnyst-competitor-product-features-2026-12-27` branch points to `e61a911fc5d2315ec1b666043341b72eaad8ae9f`; comparing that commit with the branch returned identical (0 ahead / 0 behind).
+- The live `main` branch remains at `7bc6daeea484d91a2ad0d8eb0d171aac1a7f08af`.
+- PR #1 remains OPEN / DRAFT / UNMERGED, with research as its head and main as its base. At this verification PR #1 reports 105 commits and 25 changed files. Its current mergeability metadata is not evidence of approval or CI.
+
+### Corrections to historical wording
+
+The previous paragraph ending “PR #7 remains a draft proposal for owner review” and the earlier live-state row in the builder instructions were accurate only before the merge event. They are superseded by this addendum. Earlier review snapshots, commit counts and branch identities remain historical records and must not be rewritten as if they were observed after merge.
+
+Issue #3 comment `8133803362` already records the merge event and the reviewer’s clock note; this update does not create a duplicate correction comment.
+
+### Outstanding delivery gates
+
+- **D-01 / Issue #5:** OPEN; the canonical application repository and runtime remain unidentified in ELMS. Do not create app/runtime files or a new app repository until the owner resolves the issue.
+- **T6 Phase B:** not authorized. Do not run schema validation, renderers, fixtures or smoke tests. The required exact authorization phrase remains `AUTHORIZE T6 STATIC JSON-SCHEMA VALIDATION`.
+- **T5:** NOT COMPLETE. Dependency and renderer evidence is not dependency approval and no runtime-specific resolution can be closed without D-01.
+- **Skills validator:** the previous Round-7 audit reported 2 of 32 skills failing. This correction did not run the validator; current pass/fail state is not re-verified.
+- **CI:** previous audit found no workflows. This correction did not introduce or execute CI.
+- **Research branch protection / CODEOWNERS / approval policy:** unchanged by this correction. Research branch protection was reported absent; main's ruleset was reported as requiring PRs but 0 approving reviews and no required check names. No governance setting was changed.
+
+No code, dependency, fixture, CI, policy, skill, application, or cloud changes are included. No write was made to `main`, PR #1, or the merged PR #7 branch.
+
+### Verification provenance and limits
+
+**Verified by live GitHub connector reads:** PR #7 metadata; PR #1 metadata; research and main branch refs; PR #7 merge commit metadata and parent list; comparison of research branch with merge commit; existing Issue #3 comment history; ruleset 30651503; six required repository skill files read from the research tree before preparing this correction.
+
+**Not verified in this correction:** local shallow-clone status, skill validator execution, JSON schema validation, renderer/build/test status, Actions workflow count via a fresh successful listing, current protection rules beyond the ruleset read, and a new full-tree scan for date strings. No claim of these checks passing is made.

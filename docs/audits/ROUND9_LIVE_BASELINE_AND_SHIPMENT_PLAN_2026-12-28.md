@@ -152,7 +152,8 @@ This audit does not need a decision about a second repository. ELMS is the canon
 | PR #1 state | GitHub PR fetch | PASS — open/draft/unmerged, base main, head research | Exact current metadata should be refreshed before integration |
 | Six Phase-A fixtures and manifest | File tree and fixture README/manifest inspection | PASS — authored inputs exist, declared NOT EXECUTED | No schema validation or renderer execution |
 | Skill validator logic | Read validator and two source skills | FINDING — two structural failures inferred | Validator not executed in a local checkout in this session |
-| Repository rulesets | Ruleset list endpoint | PARTIAL — one active ruleset id `30651503`; exact rules not fetched | Do not infer required approvals/checks without ruleset detail |\n| Workflows | Workflow-list endpoint | NOT VERIFIED — response unavailable | Do not claim CI is configured or checks pass |
+| Repository rulesets | Ruleset list endpoint | PARTIAL — one active ruleset id `30651503`; exact rules not fetched | Do not infer required approvals/checks without ruleset detail |
+| Workflows | Workflow-list endpoint | NOT VERIFIED — response unavailable | Do not claim CI is configured or checks pass |
 | Runtime/build/tests/deploy | No source/runtime evidence and intentionally not executed | NOT RUN / NOT VERIFIED | No implementation readiness claim |
 | Full repo tree, submodules and LFS | Not fully enumerated in this report | NOT VERIFIED | Required in S0 |
 

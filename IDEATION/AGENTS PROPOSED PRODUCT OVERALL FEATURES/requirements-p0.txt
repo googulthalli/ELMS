@@ -1,0 +1,26 @@
+# KVR P0 pipeline requirements — DRAFT, NOT APPROVED, NOT INSTALLED
+# Status: proposal only. Requires (a) T5 evidence for direct/transitive dependencies,
+# (b) owner approval of the exact P0 dependency set, and (c) issue #5 resolution.
+# DO NOT pip install. Phase B requires separate written owner authorization.
+#
+# Evidence-recorded candidate only; this file is NOT a lockfile:
+matplotlib==3.11.2
+#
+# Matplotlib direct runtime dependencies (exact versions deliberately not pinned):
+#   contourpy, cycler, fonttools, kiwisolver, numpy, packaging,
+#   pyparsing, pillow, python-dateutil
+# Each requires exact-release integrity/licence evidence and platform resolution in T5.
+#
+# Fixture-manifest validation:
+# jsonschema==<TBD>
+# T6 issue #4 requests written owner authorization for one isolated static validation.
+# No validator version has been selected, evidenced, installed or executed.
+#
+# KaTeX 0.19.4 is an npm dependency, NOT pip. It resolves commander ^15.0.0
+# upstream; Commander 15 is ESM-only and requires Node >=22.12.0.
+# Node 20 is withdrawn (EOL). Node 26 Active LTS / 24 and 22 Maintenance LTS
+# are proposed candidates; the exact evidence observation date is unverified, and no Node runtime is selected.
+# Resolve the actual CLI/package requirement after issue #5 identifies the app repo.
+#
+# A full Python lock must be generated for the actual target OS/architecture/interpreter,
+# with resolved hashes, licence review and owner approval. Do not use this file as one.

@@ -1,0 +1,170 @@
+{
+  "fixtureId": "GEO-001",
+  "fixtureSpecVersion": "kvr-p0-visual-fixture/1.0",
+  "createdDate": "date unverified",
+  "status": "PHASE_A_INPUT_ONLY_NOT_EXECUTED",
+  "subject": "Geography",
+  "visualType": "choropleth",
+  "contractTraceability": [
+    "../KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md#5.5",
+    "../KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md#5.7",
+    "../KVR_ZERO_BUDGET_RENDERING_AND_HOSTING_STRATEGY_v1.0.md#3"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "description": "Two simple artificial rectangular regions with invented values, solely for offline geometry and legend checks; they do not represent real places or administrative boundaries.",
+    "licence": "Original synthetic GeoJSON fixture; no external map data.",
+    "networkRequired": false
+  },
+  "input": {
+    "dataFormat": "GeoJSON FeatureCollection (RFC 7946 coordinate order; artificial fixture coordinates only)",
+    "crs": "OGC:CRS84 / WGS84 longitude-latitude coordinate order",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "SYN-REGION-A",
+        "properties": {
+          "regionId": "SYN-REGION-A",
+          "regionName": "Synthetic Region A",
+          "value": 10
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "SYN-REGION-B",
+        "properties": {
+          "regionId": "SYN-REGION-B",
+          "regionName": "Synthetic Region B",
+          "value": 20
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          ]
+        }
+      }
+    ],
+    "choropleth": {
+      "valueProperty": "value",
+      "legendTitle": "Synthetic index",
+      "classes": [
+        {
+          "label": "Lower",
+          "minimum": 0,
+          "maximum": 15,
+          "includeMinimum": true,
+          "includeMaximum": true
+        },
+        {
+          "label": "Higher",
+          "minimum": 15,
+          "maximum": 25,
+          "includeMinimum": false,
+          "includeMaximum": true
+        }
+      ]
+    },
+    "mapProfile": {
+      "projection": "equirectangular fixture view for coordinate demonstration only",
+      "basemap": "none",
+      "networkTiles": false,
+      "attributionText": "Synthetic data created for this fixture."
+    }
+  },
+  "expectedOutput": {
+    "rendererProfile": "Offline static map using bundled GeoJSON and the approved P0 renderer path; no public tile server.",
+    "format": "SVG preferred",
+    "referenceViewBox": "0 0 800 450",
+    "requiredRegionIds": [
+      "SYN-REGION-A",
+      "SYN-REGION-B"
+    ],
+    "requiredLegendLabels": [
+      "Lower",
+      "Higher"
+    ],
+    "requiredFeatureCount": 2,
+    "geometryAssertions": [
+      "Both polygon rings are closed.",
+      "Each polygon has non-zero area.",
+      "No self-intersections.",
+      "Region IDs are unique."
+    ],
+    "requiredCRS": "OGC:CRS84/WGS84 longitude-latitude order",
+    "nonBlank": true,
+    "networkRequests": 0,
+    "proposedMaxOutputBytes": 262144,
+    "outputLimitStatus": "Proposed fixture ceiling; confirm against approved renderer profile before Phase B."
+  },
+  "negativeCases": [
+    {
+      "caseId": "GEO-001-N1",
+      "inputMutation": "Remove the repeated closing coordinate from a polygon ring.",
+      "expectedDisposition": "Blocking GeoJSON ring-closure validation failure."
+    },
+    {
+      "caseId": "GEO-001-N2",
+      "inputMutation": "Duplicate a regionId value.",
+      "expectedDisposition": "Blocking uniqueness/feature-identity failure."
+    },
+    {
+      "caseId": "GEO-001-N3",
+      "inputMutation": "Replace one coordinate pair with a non-numeric value.",
+      "expectedDisposition": "Blocking coordinate type/range validation failure."
+    }
+  ],
+  "notes": [
+    "The fixture is local-only and must not retrieve OSM tiles, basemap images or remote GeoJSON.",
+    "Artificial coordinates are not geographic claims, and no attribution to OSM or Natural Earth is required for this original fixture.",
+    "Choropleth intervals are contiguous and non-overlapping; the boundary value 15 belongs to the Lower class."
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "fixturePackVersion": "1.0",
+  "fixtureSpecVersion": "kvr-p0-visual-fixture/1.0",
+  "authoredDate": "date unverified",
+  "status": "PHASE_A_INPUT_ONLY_NOT_EXECUTED",
+  "contractReferences": [
+    "../KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md",
+    "../KVR_MATH_EQUATION_CONTENT_CONTRACT_v1.0.md",
+    "../KVR_ZERO_BUDGET_RENDERING_AND_HOSTING_STRATEGY_v1.0.md",
+    "../KVR_RENDERER_DEPENDENCY_AND_MAP_DATA_LICENCE_REGISTER_v1.0.md"
+  ],
+  "hardConstraints": {
+    "offline": true,
+    "networkCalls": 0,
+    "paidApis": 0,
+    "learnerData": false,
+    "dependencyInstallation": false,
+    "rendererExecution": false,
+    "smokeExecution": false,
+    "outputGeneration": false,
+    "ciChanges": false,
+    "cloudProvisioning": false,
+    "phaseBRequiresExplicitWrittenOwnerApproval": true
+  },
+  "outputProfile": {
+    "visualFormat": "SVG preferred",
+    "referenceViewBox": "0 0 800 450",
+    "proposedMaxOutputBytes": 262144,
+    "limitsStatus": "Proposed fixture contract only; confirm dimensions and size ceiling against the eventual approved renderer/profile before Phase B. No output has been generated or measured.",
+    "mathFormat": "HTML plus semantic MathML under the approved KaTeX configuration."
+  },
+  "fixtureFiles": [
+    {
+      "fixtureId": "MATH-001",
+      "path": "MATH-001.json"
+    },
+    {
+      "fixtureId": "BIO-001",
+      "path": "BIO-001.json"
+    },
+    {
+      "fixtureId": "PHY-001",
+      "path": "PHY-001.json"
+    },
+    {
+      "fixtureId": "GEO-001",
+      "path": "GEO-001.json"
+    },
+    {
+      "fixtureId": "HIS-001",
+      "path": "HIS-001.json"
+    },
+    {
+      "fixtureId": "POL-001",
+      "path": "POL-001.json"
+    }
+  ],
+  "checkStatus": {
+    "inputFiles": "AUTHORED_NOT_EXECUTED",
+    "rendererChecks": "NOT RUN",
+    "smokeTests": "NOT RUN",
+    "visualEvidence": "NOT AVAILABLE"
+  },
+  "reviewerChecklist": [
+    "Verify fixture ID and fixture-spec version.",
+    "Verify provenance is synthetic or the exact licence and source are recorded.",
+    "Verify no network URL, remote asset or learner data is present.",
+    "Verify subject-specific inputs, labels, units, geometry, chronology or graph relations match their expected assertions.",
+    "Verify negative cases fail in the specified blocking/review manner once Phase B is authorised.",
+    "Record renderer/version/configuration, output dimensions, output hash and evidence only after authorised execution.",
+    "Classify each fixture PASS, FAIL, BLOCKED or NOT RUN; never treat NOT RUN as PASS."
+  ],
+  "notes": [
+    "kvr-p0-visual-fixture/1.0 is a fixture-pack envelope, not a claim that the production KVR visual schema has been implemented or frozen.",
+    "All samples are fictional and intended for renderer contract testing only."
+  ]
+}

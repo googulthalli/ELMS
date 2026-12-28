@@ -1,0 +1,106 @@
+{
+  "fixtureId": "HIS-001",
+  "fixtureSpecVersion": "kvr-p0-visual-fixture/1.0",
+  "createdDate": "date unverified",
+  "status": "PHASE_A_INPUT_ONLY_NOT_EXECUTED",
+  "subject": "History",
+  "visualType": "timeline",
+  "contractTraceability": [
+    "../KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md#5.5",
+    "../KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md#5.6",
+    "../KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md#5.7"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "description": "Invented event labels and dates solely to test chronological ordering and approximate-date representation; not historical facts.",
+    "licence": "Original synthetic event records.",
+    "networkRequired": false
+  },
+  "input": {
+    "timelineId": "SYNTHETIC-TIMELINE-01",
+    "title": "Synthetic chronology fixture",
+    "timeScale": "CE year",
+    "events": [
+      {
+        "eventId": "EVT-A",
+        "label": "Synthetic Event A",
+        "dateStart": "1000",
+        "dateEnd": "1000",
+        "datePrecision": "exact-year",
+        "displayDate": "1000 CE"
+      },
+      {
+        "eventId": "EVT-B",
+        "label": "Synthetic Event B",
+        "dateStart": "1020",
+        "dateEnd": "1025",
+        "datePrecision": "approximate-range",
+        "displayDate": "c. 1020–1025 CE"
+      },
+      {
+        "eventId": "EVT-C",
+        "label": "Synthetic Event C",
+        "dateStart": "1040",
+        "dateEnd": "1040",
+        "datePrecision": "exact-year",
+        "displayDate": "1040 CE"
+      }
+    ],
+    "expectedChronologicalOrder": [
+      "EVT-A",
+      "EVT-B",
+      "EVT-C"
+    ],
+    "dateSemantics": "An approximate range remains a range; it must not be reduced to a falsely precise single date."
+  },
+  "expectedOutput": {
+    "rendererProfile": "KVR timeline schema with Matplotlib or approved KVR SVG primitives; exact renderer choice pending T5.",
+    "format": "SVG preferred",
+    "referenceViewBox": "0 0 800 450",
+    "requiredEventIds": [
+      "EVT-A",
+      "EVT-B",
+      "EVT-C"
+    ],
+    "requiredLabels": [
+      "Synthetic Event A",
+      "Synthetic Event B",
+      "Synthetic Event C"
+    ],
+    "requiredDisplayDates": [
+      "1000 CE",
+      "c. 1020–1025 CE",
+      "1040 CE"
+    ],
+    "chronologicalOrder": [
+      "EVT-A",
+      "EVT-B",
+      "EVT-C"
+    ],
+    "approximateRangePreserved": true,
+    "nonBlank": true,
+    "proposedMaxOutputBytes": 262144,
+    "outputLimitStatus": "Proposed fixture ceiling; confirm against approved renderer profile before Phase B."
+  },
+  "negativeCases": [
+    {
+      "caseId": "HIS-001-N1",
+      "inputMutation": "Swap EVT-A and EVT-C in the rendered order.",
+      "expectedDisposition": "Chronology/order assertion fails."
+    },
+    {
+      "caseId": "HIS-001-N2",
+      "inputMutation": "Replace EVT-B approximate range with one exact day not present in the source.",
+      "expectedDisposition": "Blocking date-precision/provenance violation."
+    },
+    {
+      "caseId": "HIS-001-N3",
+      "inputMutation": "Set EVT-B dateEnd earlier than dateStart.",
+      "expectedDisposition": "Blocking invalid date interval."
+    }
+  ],
+  "notes": [
+    "All dates and event labels are deliberately fictional.",
+    "Do not add real historical names, dates or interpretations to this fixture."
+  ]
+}

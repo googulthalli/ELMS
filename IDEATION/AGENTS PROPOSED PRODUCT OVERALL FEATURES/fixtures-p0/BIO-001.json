@@ -1,0 +1,147 @@
+{
+  "fixtureId": "BIO-001",
+  "fixtureSpecVersion": "kvr-p0-visual-fixture/1.0",
+  "createdDate": "date unverified",
+  "status": "PHASE_A_INPUT_ONLY_NOT_EXECUTED",
+  "subject": "Biology",
+  "visualType": "geometry-figure",
+  "contractTraceability": [
+    "../KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md#5.2",
+    "../KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md#5.5",
+    "../KVR_EDUCATIONAL_CONTENT_AND_VISUAL_MARKUP_CONTRACT_v1.0.md#5.7"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "description": "Simplified illustrative eukaryotic-cell schematic authored only to exercise primitive rendering and labels; it is not a scale-accurate biological plate.",
+    "licence": "Original fixture primitives and labels; no third-party image, model or dataset.",
+    "networkRequired": false
+  },
+  "input": {
+    "schemaStatus": "Fixture-local primitive envelope; the production visual schema remains to be formally versioned.",
+    "coordinateSpace": {
+      "width": 800,
+      "height": 450,
+      "origin": "top-left",
+      "units": "fixture coordinates"
+    },
+    "altText": "A simplified cell outline containing cytoplasm, a nucleus and a nucleolus.",
+    "primitives": [
+      {
+        "id": "CELL-OUTLINE",
+        "shape": "ellipse",
+        "cx": 280,
+        "cy": 220,
+        "rx": 155,
+        "ry": 115,
+        "role": "container",
+        "label": "Cell boundary"
+      },
+      {
+        "id": "CYTOPLASM-LABEL",
+        "shape": "text",
+        "x": 250,
+        "y": 95,
+        "text": "Cytoplasm",
+        "role": "label"
+      },
+      {
+        "id": "NUCLEUS",
+        "shape": "circle",
+        "cx": 275,
+        "cy": 220,
+        "r": 55,
+        "role": "structure",
+        "label": "Nucleus"
+      },
+      {
+        "id": "NUCLEOLUS",
+        "shape": "circle",
+        "cx": 292,
+        "cy": 228,
+        "r": 17,
+        "role": "structure",
+        "label": "Nucleolus"
+      },
+      {
+        "id": "NUCLEUS-CALLOUT",
+        "shape": "line",
+        "x1": 330,
+        "y1": 205,
+        "x2": 485,
+        "y2": 150,
+        "role": "leader"
+      },
+      {
+        "id": "NUCLEUS-TEXT",
+        "shape": "text",
+        "x": 495,
+        "y": 145,
+        "text": "Nucleus",
+        "role": "label"
+      },
+      {
+        "id": "MEMBRANE-CALLOUT",
+        "shape": "line",
+        "x1": 410,
+        "y1": 255,
+        "x2": 510,
+        "y2": 300,
+        "role": "leader"
+      },
+      {
+        "id": "MEMBRANE-TEXT",
+        "shape": "text",
+        "x": 520,
+        "y": 305,
+        "text": "Cell boundary",
+        "role": "label"
+      }
+    ]
+  },
+  "expectedOutput": {
+    "rendererProfile": "KVR-controlled SVG primitive path; do not use Biopython as an anatomy renderer.",
+    "format": "SVG preferred; raster output may be a separately approved derived format.",
+    "referenceViewBox": "0 0 800 450",
+    "requiredLabels": [
+      "Cytoplasm",
+      "Nucleus",
+      "Nucleolus",
+      "Cell boundary"
+    ],
+    "requiredPrimitiveIds": [
+      "CELL-OUTLINE",
+      "NUCLEUS",
+      "NUCLEOLUS",
+      "NUCLEUS-CALLOUT",
+      "MEMBRANE-CALLOUT"
+    ],
+    "relationships": [
+      "NUCLEOLUS is contained by NUCLEUS",
+      "NUCLEUS is contained by the CELL-OUTLINE region"
+    ],
+    "nonBlank": true,
+    "proposedMaxOutputBytes": 262144,
+    "outputLimitStatus": "Proposed fixture ceiling; confirm against approved renderer profile before Phase B."
+  },
+  "negativeCases": [
+    {
+      "caseId": "BIO-001-N1",
+      "inputMutation": "Delete the NUCLEUS-TEXT primitive.",
+      "expectedDisposition": "Required-label assertion fails; do not silently omit label."
+    },
+    {
+      "caseId": "BIO-001-N2",
+      "inputMutation": "Replace the ID of NUCLEUS-TEXT with NUCLEUS, duplicating the existing primitive ID.",
+      "expectedDisposition": "Blocking duplicate primitive-ID validation error."
+    },
+    {
+      "caseId": "BIO-001-N3",
+      "inputMutation": "Set a circle radius to zero.",
+      "expectedDisposition": "Blocking invalid/non-visible geometry error."
+    }
+  ],
+  "notes": [
+    "Shapes are semantic primitives, not raw SVG path strings or executable drawing instructions.",
+    "The schematic intentionally omits organelles not required by the fixture; it must not be interpreted as a complete or universal cell diagram."
+  ]
+}

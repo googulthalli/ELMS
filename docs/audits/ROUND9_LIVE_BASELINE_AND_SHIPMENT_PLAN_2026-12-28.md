@@ -1,0 +1,171 @@
+# Round-9 — Live repository baseline and incremental shipment plan
+
+**Observation timestamp:** 2026-12-28 (UTC; exact API observation time is not exposed by the connector).
+**Repository:** `googulthalli/ELMS`
+**Repository purpose:** Canonical engineering repository for the KVR Studies web and Android applications (owner-confirmed in Issue #5 and prior conversation).
+**Product:** KVR Studies.
+**Working branch:** `audit/round9-live-baseline-and-shipment-plan-2026-12-28`
+**Base branch:** `research/learnyst-competitor-product-features-2026-12-27`
+**Base HEAD inspected:** `f37035f65bb99df96fcf5224f7084278cc1cdb03`
+**Protected integration branch:** `main` at `7bc6daeea484d91a2ad0d8eb0d171aac1a7f08af` at the latest repository metadata read.
+**Scope of this change:** Read-only evidence snapshot and delivery planning only. No runtime, dependency, CI, cloud, permission, branch-rule or application source changes.
+
+> This report is a new timestamped snapshot. It does not rewrite prior audit history. Values are tied to the exact branch/commit above, not treated as timeless repository facts.
+
+## 1. Executive disposition
+
+**Repository control: PASS for additive branch work. Product implementation readiness: BLOCKED. Release readiness: NOT ESTABLISHED.**
+
+The owner has now explicitly confirmed that ELMS is the canonical engineering repository for KVR Studies web and Android delivery. The previous D-01 question asking the owner to name a second application repository or approve creating one is therefore stale and must not be repeated. The unresolved issue is not repository identity; it is the current implementation baseline and the approved technology/build decisions inside ELMS.
+
+The live research HEAD inspected for this round contains the KVR requirements/specification corpus, fixtures and skills, but the source-tree evidence available to this audit did not establish a web app entry point, backend/API runtime, Android project, build configuration, renderer implementation or deployment path. This is a bounded inspection finding—not proof those capabilities cannot exist elsewhere in repository history or inaccessible submodules. The source baseline must be closed with an exact complete tree inventory and a decision record before runtime code is introduced.
+
+No package installs, renderer execution, app builds, smoke tests, accessibility runs, security scans, CI workflow runs or deployments were carried out in this audit.
+
+## 2. Repository and branch provenance
+
+| Role | Branch/ref | Commit |
+|---|---|---|
+| Default/integration baseline | `main` | `7bc6daeea484d91a2ad0d8eb0d171aac1a7f08af` |
+| Audited product-spec branch | `research/learnyst-competitor-product-features-2026-12-27` | `f37035f65bb99df96fcf5224f7084278cc1cdb03` |
+| This audit working branch | `audit/round9-live-baseline-and-shipment-plan-2026-12-28` | branched directly from the audited research HEAD above; resulting branch head to be read from GitHub after commit |
+| Existing historical audit branch | `audit/round8-post-merge-state-correction-2026-12-28` | `7462b12f85a203d92c3c82d0be1244a51f279aae` at branch listing |
+| Existing Round-7 branch | `arena/8a269268-elms` | `00acfda68cdf9a139abceba73a5940d12f343f68` at branch listing |
+| Existing date-provenance branch | `arena/round8-date-provenance-2026-12-27` | `95e253287ef9650b573903f40a047ba00e60fa86` at branch listing |
+
+**Branch discipline:** no commits or writes were made to `main`, the research branch, the Arena branches, or existing audit branches. This report is committed only on the new Round-9 audit branch. PRs are used to propose integration. A branch name is an attribution aid, not a substitute for review or required checks.
+
+## 3. Current GitHub control-plane state
+
+### Repository access
+- Repository visibility: public.
+- Connected GitHub account: `googulthalli`.
+- Effective repository permissions reported by GitHub: admin, maintain, push, pull, triage.
+- Default branch: `main`.
+- Repository is not archived.
+
+### Existing pull requests
+- **PR #1** — OPEN, DRAFT, UNMERGED; base `main`, head `research/learnyst-competitor-product-features-2026-12-27`; head SHA `f37035f65bb99df96fcf5224f7084278cc1cdb03`. This is the large KVR documentation/specification proposal. Do not merge it as part of this audit.
+- **PR #8** — OPEN, DRAFT, UNMERGED; base research branch, head `audit/round8-post-merge-state-correction-2026-12-28`. This is the post-merge audit correction. Keep separate.
+- PR #7 was merged by the owner; the audit branch `arena/round8-date-provenance-2026-12-27` now exists as historical branch state. Do not confuse PR #7’s merged state with the distinct current PR #8 or the working branch in this report.
+
+PR metadata and branch heads are time-sensitive; always reread live before any integration action.
+
+### Issues / work gates
+- **Issue #3 / T5:** renderer, dependency and map-data licence register. Remains open; exact release, transitive dependency, font and map-data evidence/owner decisions are incomplete. Do not install or approve candidate dependencies.
+- **Issue #4 / T6:** P0 fixture pack and smoke-test work. Phase-A inputs exist; Phase-B renderer/smoke execution remains authorization-gated. A later narrow static JSON Schema authorization request appears in the issue comments; no matching owner authorization was established by this audit.
+- **Issue #5 / D-01:** title asks to establish KVR implementation baseline. The owner-confirmed canonical repository and product identity are satisfied, so its old alternative asking for a separate application repository is superseded. The issue remains useful as an implementation-baseline decision/closure checklist; update it to reflect the owner-confirmed ELMS purpose rather than asking for a second repo.
+
+## 4. Findings — facts, interpretation and unknowns
+
+### 4.1 Confirmed
+1. ELMS is the owner-confirmed canonical engineering repository for KVR Studies web and Android.
+2. PR #1 is a documentation/specification proposal, not an app implementation.
+3. The current research branch includes the six Phase-A fixture input JSON files and manifest. Their declared status is input-only / NOT EXECUTED.
+4. The repo contains a 32-skill source pack and its parallel documentation/support layer, including a structural validator and trigger-case fixtures.
+5. The two known skill-validator defects are reproducible from source inspection:
+   - `observability-incident-response` uses `## Observability Procedure` / `## Incident Procedure` and does not include a canonical accepted `## Procedure`, `## Process` or `## Workflow` heading.
+   - `provider-switching-handoff` has a structured procedure but the validator's minimum body length is 120 words; current body text is shorter.
+6. The trigger-case JSON contains positive and negative examples for each skill, but structural examples are not behavioral-evaluation evidence.
+7. The repo’s skill pack documentation describes the pack as “Install-ready” and “complete”; these claims must be qualified while its validator is failing.
+8. The README and historical audit documents contain older branch/commit snapshots. They must be cited as historical, never substituted for live refs.
+
+### 4.2 Not established by this audit
+- Full all-branch/source inventory beyond the inspected research HEAD and the branches explicitly listed.
+- Whether Git submodules, Git LFS objects, or private packages hold further implementation material.
+- Approved web, API/backend, Android, database, rendering, storage, hosting and observability stack.
+- Reproducible setup/build/test/CI commands.
+- Actual app workflows, learner/admin experience, authentication, payments, content import and publishing runtime.
+- Exact current ruleset details, required review counts and required check names. The repository has a protected main branch, but the active policy details must be re-read through the ruleset API before making a governance claim.
+- Workflow execution status for this branch. A successful CI result cannot be claimed.
+- Validator execution on this remote branch in this session. The source-level failure modes above are inferred from validator logic plus skill contents; they have not been executed locally in this audit.
+
+## 5. Skill governance finding and repair proposal
+
+**Severity: high for pack trustworthiness; low code risk to correct.**
+
+The validator is intentionally strict and should not be weakened to accommodate informal headings or short procedures. Recommended repair:
+1. For `observability-incident-response`, preserve the two operational phases, but add one top-level `## Procedure` section containing the sequence and keep subheadings for Observability and Incident as useful anchors.
+2. For `provider-switching-handoff`, retain the same policy and steps while adding missing trigger inputs, exact evidence expectations, handoff acceptance criteria and explicit abort/rollback state. Do not pad with generic prose.
+3. Bump each skill’s semantic version (patch increment if behavior is unchanged; minor if procedure meaning changes), update pack changelog and catalogue/metadata if versioned there.
+4. Add deterministic structural regression coverage for each failure and maintain both positive and negative trigger cases.
+5. Run the validator, trigger-case structure validation and an independent content review in an isolated checkout. A structural pass alone does not prove agent behavior or host portability.
+
+No skills were modified in this PR because this report's task is the live product baseline and a focused repair should be its own reviewable change. The skill defects remain open.
+
+## 6. CI and source-control governance
+
+The previous Round-7 report documented no CI workflows and a weak required-check posture at its observation point. That statement is historical. For this round, workflow/ruleset endpoints did not return a usable response through the current GitHub connector call, so their exact current state is **NOT VERIFIED** here.
+
+Proposal for the repository owner:
+- Add a read-only documentation validation workflow after confirming that the current ruleset and review policy support the chosen required-check model.
+- Trigger on pull requests targeting the research/integration branch, with least-privilege read-only permissions.
+- Initially validate Markdown relative links in touched docs, JSON parsing of fixture files, and skill structural validation.
+- Do not make this new workflow a required check until it has run reliably on representative PRs and the exact check name is known.
+- Protect the research branch against deletion/force-push and require PR review; add CODEOWNERS only after owners are explicitly confirmed.
+- Keep secrets, cloud deployment credentials, write tokens and privileged actions out of documentation-validation jobs.
+
+No workflow, ruleset, CODEOWNERS, secret or environment was changed by this PR.
+
+## 7. Incremental shipment plan — KVR Studies
+
+The product requirement corpus is broad. Shipment must be organized around one verified learner outcome, not around installing every proposed dependency or completing every research document.
+
+| Slice | Outcome | Preconditions | Acceptance evidence | Gate |
+|---|---|---|---|---|
+| S0 — Repository baseline | One source-backed architecture/runtime decision ledger and exact project inventory | This audit and owner review | Complete file inventory, manifests/locks, submodules/LFS, toolchain and build map; ADR with approved/deferred decisions | Active |
+| S1 — Thin vertical skeleton | A reproducible web app shell and API health path inside ELMS | S0 architecture/runtime approval | Clean checkout setup; build/type/lint/test pass; health endpoint; basic CI proposal approved | Blocked |
+| S2 — Identity and roles | Owner/admin/content/editor/learner access boundary, safe session lifecycle | S1; auth design and privacy review | Permission matrix tests; unauthorized access tests; session lifecycle evidence | Blocked |
+| S3 — Content and exam core | Versioned question schema, topic taxonomy, test assembly, immutable published attempt snapshot | Schema contract and migration policy approved | Import validation, deterministic test composition, scoring/negative-mark handling tests | Blocked |
+| S4 — Practice attempt | Learner can start, resume, submit a practice exam and review result | S2/S3 | End-to-end test of start/answer/save/submit/score/review across supported browsers; attempt integrity | Blocked |
+| S5 — First paid product | Product catalogue, entitlement and payment confirmation path | S4; payment provider/legal/privacy review | Idempotent webhook tests, entitlement authorization, refund/cancel/expiry tests; no client-trusted payment status | Blocked |
+| S6 — Publication pipeline | Validated educational content rendered into accessible web/PDF outputs | Content contract, T5 closure, separately authorized T6 Phase B | Renderer golden fixtures; Telugu font embedding/glyph evidence; visual regression; accessibility tests | Blocked |
+| S7 — Android parity | Android app journey for login, catalogue, attempt and result | Stable API contracts and Android stack decision | Reproducible signed test build, device coverage, offline/poor-network behavior, accessibility | Blocked |
+| S8 — Launch readiness | Support, telemetry, privacy rights, backups, recovery, staged rollout | S1-S7 and launch owner approvals | Security/privacy/accessibility review, restore drill, SLO/alerts, rollback evidence, release authorization | Blocked |
+
+### First recommended slice
+Do not start with a broad LMS build. The first implementation slice should be **S0 repository/runtime baseline**, followed by a thin learner-facing vertical path (browse one sample practice package → start an attempt → submit → display result) using synthetic content. This tests the core value proposition and the most important domain boundaries without committing prematurely to a full LMS suite.
+
+### Product boundary
+Owner direction already in the repository: subject-wise practice packages are independently sellable; an optional flat multi-subject Mega Bundle may be offered. Do not invent nested bundles, subscriptions, affiliate systems, institutional tenancy, SSO or a large analytics platform as part of the first shipment slice unless explicitly reprioritized by the owner.
+
+## 8. Owner decision queue
+
+The next decisions are concrete and limited:
+
+1. Approve the **S0 architecture discovery scope** in ELMS. This is read-only; no framework or package decision is implied.
+2. Decide whether S0 may include an isolated local validation run of the existing skill validator and fixture JSON parser. This does not install dependencies or run renderers.
+3. After S0 evidence, approve or reject the proposed web/API/Android runtime via an ADR.
+4. Separately decide whether to authorize the requested T6 static JSON Schema validation; it is not the same as renderer Phase B.
+5. Keep T5 open until all exact dependency/font/map-data evidence and approval decisions are complete.
+
+This audit does not need a decision about a second repository. ELMS is the canonical repository.
+
+## 9. Verification and action ledger
+
+| Check/action | Method | Result | Scope limitation |
+|---|---|---|---|
+| Repository identity and permissions | GitHub repository metadata | PASS — `googulthalli/ELMS`, admin/push | Does not imply permission to change production settings outside this repository |
+| Default branch | Repository metadata | PASS — `main` | Snapshot only |
+| Research branch HEAD | GitHub PR metadata / branch listing | PASS — `f37035f65bb99df96fcf5224f7084278cc1cdb03` | Snapshot only |
+| Isolated branch creation | GitHub create branch | PASS — created `audit/round9-live-baseline-and-shipment-plan-2026-12-28` from the exact research HEAD | No existing branch changed |
+| PR #1 state | GitHub PR fetch | PASS — open/draft/unmerged, base main, head research | Exact current metadata should be refreshed before integration |
+| Six Phase-A fixtures and manifest | File tree and fixture README/manifest inspection | PASS — authored inputs exist, declared NOT EXECUTED | No schema validation or renderer execution |
+| Skill validator logic | Read validator and two source skills | FINDING — two structural failures inferred | Validator not executed in a local checkout in this session |
+| Workflows/rulesets | Connector API fetch attempted | NOT VERIFIED — response unavailable | Do not claim current CI or ruleset state |
+| Runtime/build/tests/deploy | No source/runtime evidence and intentionally not executed | NOT RUN / NOT VERIFIED | No implementation readiness claim |
+| Full repo tree, submodules and LFS | Not fully enumerated in this report | NOT VERIFIED | Required in S0 |
+
+## 10. Gate disposition
+
+- **T5:** NOT COMPLETE. Exact dependency, transitive, font and map-data provenance/licence approvals outstanding.
+- **T6 Phase A:** inputs authored. Independent review and schema contract remain.
+- **T6 Phase B:** NOT AUTHORIZED / NOT RUN. No renderer or smoke test.
+- **D-01:** repository identity/purpose accepted by owner. Implementation baseline and technical decisions remain open; revise issue language accordingly.
+- **Application implementation:** BLOCKED pending S0 and explicit technical-owner decisions.
+- **CI / branch protection / CODEOWNERS:** not changed; current exact controls not verified in this session.
+- **Production deployment / release:** NOT AUTHORIZED / NOT RUN.
+
+## 11. Next safe action
+
+Complete S0 by inventorying the complete current ELMS tree (including submodules and LFS metadata), existing project manifests and all workflows; then propose one evidence-backed architecture decision record for the first learner practice-attempt vertical slice. Do not create an app framework scaffold until the owner approves the runtime decision.

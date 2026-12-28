@@ -172,3 +172,47 @@ This audit does not need a decision about a second repository. ELMS is the canon
 ## 11. Next safe action
 
 Complete S0 by inventorying the complete current ELMS tree (including submodules and LFS metadata), existing project manifests and all workflows; then propose one evidence-backed architecture decision record for the first learner practice-attempt vertical slice. Do not create an app framework scaffold until the owner approves the runtime decision.
+
+
+## Round-9 review reconciliation — 2026-12-28 UTC
+
+This section reconciles PR #10's non-approving review with live GitHub evidence and the current audit branch. Earlier snapshot content is retained as historical context.
+
+### Verified D-01 decision
+- PR #9, **[D-01] Confirm ELMS as KVR Studies engineering repo and define implementation baseline**, is CLOSED / MERGED.
+- Merged by `googulthalli` at `2026-12-28T00:36:23Z`.
+- PR #9 head: `f9b93f0a3fad9cefd3e666b97632ab22b207d884`.
+- Merge commit: `f37035f65bb99df96fcf5224f7084278cc1cdb03`.
+- The decision confirms ELMS as the canonical engineering repository for KVR Studies Web and Android; the remaining task is the source-backed implementation baseline within ELMS. No second application repository is requested.
+
+### Issue #5 disposition
+Issue #5 remains OPEN. D-01 is PARTIALLY RESOLVED (repo/product/platform targets confirmed); S0 still needs to establish the web/backend/Android runtimes, package managers, schema/rendering ownership, CI, delivery and deployment baseline. The earlier builder comment 8134716866 records this accurately. Do not close Issue #5 until the S0 evidence and owner decisions are complete.
+
+### Validator provenance correction
+The structural validator was executed in an earlier audit and exited 1 with 2 failures out of 32 skills. The current Round-9 session did not rerun it locally; the current source review independently identifies the two corresponding conditions. The exact repo-local rules are:
+- one of `## Procedure`, `## Process` or `## Workflow` must appear;
+- body length must be at least 120 words.
+These are local pack-quality checks, not requirements of the public Agent Skills format. That format requires `name` and `description` in frontmatter; the pack may impose additional local conventions, but must label them as such. SkillOps must decide whether to keep the stricter quality contract (and improve the two skills) or adjust the validator. Do not characterize these failures as official-spec violations.
+
+### Tree arithmetic correction
+The recursive tree response for `f37035f65bb99df96fcf5224f7084278cc1cdb03` contains:
+- 97 blob/file entries;
+- 46 subtree entries;
+- 143 total tree entries;
+- zero submodule entries.
+The PR review's 47-subtree / 144-total count is not supported by this exact response. No Git LFS pointer was seen in the inspected tree response's available entry metadata; this does not independently establish the repository's LFS configuration.
+
+### PR #10 review disposition
+PR #10 remains OPEN / DRAFT / UNMERGED. Its review `6524770509` is COMMENTED (non-approving), not APPROVED. It has not been dismissed or overwritten. The review's valid findings are incorporated here; its 144-entry count is corrected against the exact tree response.
+
+### Governance
+An active repository ruleset `30651503` exists. The public `main` branch endpoint shows `protected: true`; classic protection details show required checks off/empty. The exact active ruleset body was not retrieved in this round. Accordingly, the claim that required checks or approvals are enforced is NOT VERIFIED. Do not change settings or claim compliance without reading the full ruleset. A required-status-check rule with an empty named-check list does not provide a passing CI gate; bypass actors must be considered when reviewing enforcement.
+
+### Source references
+- [PR #9 — owner-confirmed ELMS purpose](https://github.com/googulthalli/ELMS/pull/9)
+- [PR #10 — Round-9 audit](https://github.com/googulthalli/ELMS/pull/10)
+- [PR #10 non-approving review](https://github.com/googulthalli/ELMS/pull/10#pullrequestreview-6524770509)
+- [Issue #5 — implementation baseline](https://github.com/googulthalli/ELMS/issues/5)
+- [Agent Skills specification](https://agentskills.io/specification)
+- [GitHub rulesets documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
+

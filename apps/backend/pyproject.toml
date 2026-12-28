@@ -1,0 +1,13 @@
+[project]
+name = "kvr-studies-backend"
+version = "0.1.0"
+description = "KVR Studies shared web and mobile backend"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "Django==6.1.4",
+    "djangorestframework==3.18.3",
+]
+
+[tool.uv]
+required-version = "==0.13.12"
+package = false

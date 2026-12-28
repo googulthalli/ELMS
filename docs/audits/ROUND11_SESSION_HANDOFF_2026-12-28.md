@@ -13,7 +13,8 @@
 Documentation only:
 1. Updated the current checkpoint at the top of `docs/audits/BUILDER_INSTRUCTIONS_FOR_CHATGPT.md` to Round-11 live state. Historical Round-7 to Round-10 material remains intact below the checkpoint.
 2. Added `docs/audits/ROUND11_LIVE_STATE_AND_ARCHITECTURE_DECISION_REPORT_2026-12-28.md`.
-3. Added this handoff.
+3. Added [proposed ADR-0002](../adr/ADR-0002-proposed-kvr-studies-application-architecture.md), explicitly marked PROPOSED and not approved.
+4. Added this handoff.
 
 ## Why
 

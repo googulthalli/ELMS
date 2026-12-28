@@ -5,6 +5,8 @@
 **Observation date:** 2026-12-28 UTC  
 **Status:** DRAFT · TECHNOLOGY-NEUTRAL · OWNER REVIEW REQUIRED  
 **Product:** KVR Studies (web + Android)  
+
+> **Revision note (proposed v1.1):** Read this contract together with the [standards-backed hardening addendum](./KVR_MVP0_PRACTICE_ATTEMPT_CONTRACT_ADDENDUM_v1.1.md). The addendum clarifies start concurrency, idempotency atomicity/retention, deadline arbitration, deterministic scoring, API authorization/resource bounds and timed-test accessibility. Where more specific, the addendum controls pending owner and technical-owner review.
 **Repository:** googulthalli/ELMS
 
 > This contract defines observable behavior for the first synthetic learner journey. It selects no framework, runtime, database, API protocol, package manager, payment provider or hosting service. It is not implementation or test-execution evidence.

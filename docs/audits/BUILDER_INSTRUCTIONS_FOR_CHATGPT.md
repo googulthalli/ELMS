@@ -17,7 +17,7 @@ This checkpoint supersedes the live-state numbers and PR statuses in the histori
 - No CI workflow is present in the tracked research tree. No build/test/runtime result exists. The skills validator's 2/32 failure is historical; it was not rerun in this audit.
 - T5 / Issue #3 remains NOT COMPLETE. T6 Phase A fixture authoring exists; Phase B remains blocked until the exact phrase `AUTHORIZE T6 STATIC JSON-SCHEMA VALIDATION` and the applicable T5 evidence are present.
 - The owner has authorized safe, incremental GitHub work and documentation proposals. This does not authorize merging PR #1, writing to `main`, deploying, using production data, making paid commitments, or bypassing human architecture/security/release decisions.
-- Latest audit/handoff: `docs/audits/ROUND11_LIVE_STATE_AND_ARCHITECTURE_DECISION_REPORT_2026-12-28.md` and `docs/audits/ROUND11_SESSION_HANDOFF_2026-12-28.md`.
+- Latest audit/ADR/handoff: `docs/audits/ROUND11_LIVE_STATE_AND_ARCHITECTURE_DECISION_REPORT_2026-12-28.md`, `docs/adr/ADR-0002-proposed-kvr-studies-application-architecture.md` (PROPOSED, not approved), and `docs/audits/ROUND11_SESSION_HANDOFF_2026-12-28.md`.
 
 Before every action, refresh the live refs and PR state. Every report must state the working branch, base branch, audited branch/HEAD, default branch/HEAD, full SHAs, exact changed paths, compare counts and verification boundaries.
 ---

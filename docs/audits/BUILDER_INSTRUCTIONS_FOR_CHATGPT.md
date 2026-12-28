@@ -1,5 +1,28 @@
 # Builder instructions — for ChatGPT (repository developer/builder)
 
+## Current owner-approved implementation checkpoint — Round-12 (2026-12-28 UTC)
+
+This checkpoint supersedes earlier live-state and authorization statements where they conflict. Historical reports and prior checkpoint sections remain preserved as historical evidence.
+
+- Repository: googulthalli/ELMS; product: KVR Studies web + Android. ELMS remains the owner-confirmed canonical engineering repository.
+- Default branch: main @ 7bc6daeea484d91a2ad0d8eb0d171aac1a7f08af; no writes to main.
+- Current research branch at S1a start: research/learnyst-competitor-product-features-2026-12-27 @ 9f6be54bdeb803cec3a6b59dff63e53e2fbe0dc8.
+- PR #15 was owner-merged at 9f6be54bdeb803cec3a6b59dff63e53e2fbe0dc8.
+- Owner explicitly approved ADR-0002 architecture direction: Django/DRF modular monolith, server-rendered-first web, native Kotlin/Jetpack Compose Android, PostgreSQL 18 candidate.
+- Working branch for this increment: implementation/s1-backend-foundation-2026-12-28, created from the exact research SHA above.
+- S1a scope authorized: Django backend foundation, Python/Django/DRF/uv baseline, liveness/readiness endpoints, tests, and a read-only pull-request CI workflow with full-SHA-pinned actions. The workflow installs only S1a backend dependencies and runs only backend checks/tests.
+- Initial pins: CPython 3.14.11, Django 6.1.4, DRF 3.18.3, uv 0.13.12; SQLite is local/CI only; PostgreSQL 18.7 remains the production candidate. See ADR-0003.
+- This S1a authorization supersedes the older blanket “no CI/workflows” and “no application implementation before D-01” text only for this exact isolated increment. It does not authorize direct writes to main, merging PR #1, deployment, production data, hosting/payment provider selection, production credentials, renderer dependencies or T6 Phase B.
+- T5 / Issue #3 remains NOT COMPLETE. T6 Phase B remains blocked until the exact phrase AUTHORIZE T6 STATIC JSON-SCHEMA VALIDATION and applicable T5 evidence are present.
+- Issue #14 governance settings remain owner/admin actions; the GitHub integration has no ruleset-write capability. Do not claim protections were changed.
+- Local container has no GitHub network resolution and no ELMS checkout; no local tests/build were run. Exact-head CI is the required evidence source.
+- Latest implementation report: docs/audits/S1A_BACKEND_FOUNDATION_2026-12-28.md.
+
+Every report must include working branch, base/audited branch, full SHAs, changed paths, ahead/behind counts, PR state and exact verification evidence. Do not claim a check passes until the exact PR head's workflow run confirms it.
+
+---
+
+
 ## Current owner-confirmed checkpoint — Round-11 live state (2026-12-28 UTC)
 
 This checkpoint supersedes the live-state numbers and PR statuses in the historical Round-7 through Round-10 snapshots below. Preserve those snapshots as audit history; do not apply their superseded live statuses as current facts.

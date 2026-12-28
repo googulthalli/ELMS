@@ -18,7 +18,7 @@
 
 The owner has now explicitly confirmed that ELMS is the canonical engineering repository for KVR Studies web and Android delivery. The previous D-01 question asking the owner to name a second application repository or approve creating one is therefore stale and must not be repeated. The unresolved issue is not repository identity; it is the current implementation baseline and the approved technology/build decisions inside ELMS.
 
-The live research HEAD inspected for this round contains the KVR requirements/specification corpus, fixtures and skills, but the source-tree evidence available to this audit did not establish a web app entry point, backend/API runtime, Android project, build configuration, renderer implementation or deployment path. This is a bounded inspection finding—not proof those capabilities cannot exist elsewhere in repository history or inaccessible submodules. The source baseline must be closed with an exact complete tree inventory and a decision record before runtime code is introduced.
+The complete recursive Git tree at the audited research HEAD was enumerated: 97 blobs across 143 tree entries, with no submodule entries. The only package-style manifest matches were `IDEATION/AGENTS PROPOSED PRODUCT OVERALL FEATURES/requirements-dev.txt` and `requirements-p0.txt`; both are draft proposal inputs. No application manifest, lockfile, Android Gradle wrapper/project, Dockerfile, build entry point or renderer entry point was present in that tree. This is a bounded tree finding—not proof that no separate historical artifact, external LFS object, private package or unlisted remote exists. The source baseline must be closed with a decision record before runtime code is introduced.
 
 No package installs, renderer execution, app builds, smoke tests, accessibility runs, security scans, CI workflow runs or deployments were carried out in this audit.
 
@@ -72,7 +72,7 @@ PR metadata and branch heads are time-sensitive; always reread live before any i
 
 ### 4.2 Not established by this audit
 - Full all-branch/source inventory beyond the inspected research HEAD and the branches explicitly listed.
-- Whether Git submodules, Git LFS objects, or private packages hold further implementation material.
+- Git LFS pointers were not encountered in the complete tracked path inventory; binary asset coverage and external LFS configuration were not independently verified.
 - Approved web, API/backend, Android, database, rendering, storage, hosting and observability stack.
 - Reproducible setup/build/test/CI commands.
 - Actual app workflows, learner/admin experience, authentication, payments, content import and publishing runtime.
@@ -150,6 +150,8 @@ This audit does not need a decision about a second repository. ELMS is the canon
 | Research branch HEAD | GitHub PR metadata / branch listing | PASS — `f37035f65bb99df96fcf5224f7084278cc1cdb03` | Snapshot only |
 | Isolated branch creation | GitHub create branch | PASS — created `audit/round9-live-baseline-and-shipment-plan-2026-12-28` from the exact research HEAD | No existing branch changed |
 | PR #1 state | GitHub PR fetch | PASS — open/draft/unmerged, base main, head research | Exact current metadata should be refreshed before integration |
+| Recursive source tree | Git tree API at `f37035f65bb99df96fcf5224f7084278cc1cdb03` | PASS — not truncated; 97 blobs / 143 entries; 0 submodule entries | Binary LFS configuration not independently inspected |
+| Runtime/build manifests | Recursive tree path inventory | FINDING — only two `requirements-*.txt` draft files under `IDEATION`; no app runtime/lockfile/build manifest match | No claim about private/history/external artifacts |
 | Six Phase-A fixtures and manifest | File tree and fixture README/manifest inspection | PASS — authored inputs exist, declared NOT EXECUTED | No schema validation or renderer execution |
 | Skill validator logic | Read validator and two source skills | FINDING — two structural failures inferred | Validator not executed in a local checkout in this session |
 | Repository rulesets | Ruleset list endpoint | PARTIAL — one active ruleset id `30651503`; exact rules not fetched | Do not infer required approvals/checks without ruleset detail |

@@ -1,3 +1,57 @@
+# CURRENT LIVE STATE — ROUND 18 (2026-12-28 UTC)
+
+> This top-of-file checkpoint supersedes the historical Round-16/Round-17 PR and branch state below. Historical records are retained for provenance; do not treat them as current without rechecking live GitHub.
+
+- **Repository:** `googulthalli/ELMS` — canonical KVR Studies web + Android application repository.
+- **Working branch:** `execution/round18-learnyst-benchmark-and-s2-delivery-contract-2026-12-28`
+- **Base / audited branch:** `research/learnyst-competitor-product-features-2026-12-27`
+- **Base SHA:** `77137c7e632845768aaa449bc85141cea4a14049`
+- **Current Round-18 commit:** `8b5854cd01c93e9ba8e2d52d9fa6c62c9148bd43` (Learnyst benchmark / S2 delivery contract).
+- **Default branch:** `main` @ `743d48e23d3725dcc33f38c6cfd8a79208ab07f1` (protected; unchanged by Round 18).
+- **Base divergence at checkpoint:** research was 45 commits ahead / 1 behind main; merge base `9f6be54bdeb803cec3a6b59dff63e53e2fbe0dc8`. Recompute before integration.
+- **Branch permissions:** current research branch reports unprotected. Governance remains owner/admin work under Issue #14. No ruleset, branch protection, CODEOWNERS, secret or CI policy was changed by Round 18.
+
+## Current PR state correction
+
+- PR #25 is now **CLOSED / MERGED** to research at `77137c7e632845768aaa449bc85141cea4a14049`. The decision pack and handoff refresh merged. The decision pack's owner-response fields remain blank and the associated MVP / attempt / scoring / identity / privacy / accessibility / operations decisions remain **OPEN**. Merge of a decision form does not ratify the recommendations.
+- PR #16 (S1a backend foundation) and PR #23 (settings-safety hardening) are CLOSED / MERGED to research. Their CI evidence applies only to their respective exact heads/runs, not to learner features.
+- PR #24 remains OPEN / unmerged on an older research base at last live read; its handoff body is stale and superseded by this checkpoint. Do not integrate it independently.
+- PRs #18–#21 remain OPEN old-base audit PRs; #20 and #21 are stacked. Preserve them; no retarget/rebase/merge was attempted.
+- PR #1 is merged to main; this work does not alter that history.
+
+## Round-18 deliverable
+
+New file: `docs/research/LEARNYST_BENCHMARK_AND_S2_SHIPMENT_DELIVERY_CONTRACT_v1.0.md`.
+
+The report uses Learnyst official product/pricing pages and Help Center sources checked 28 December 2026. It documents the exam-like learner journey, resume/timer and attempt behaviour, reusable Question Pool, Excel/Word review and re-verification, Test Series → Set → Test, parent/child publication, scheduling/content drip, learner results/analytics and tier/pricing caveats. It distinguishes documented/advertised/plan-dependent/not-established capabilities, retains conflicting public import limits and pricing routes, and records 20 KVR acceptance scenarios plus S2 dependency ordering.
+
+The recommendations are subordinate to owner direction: one owner-operated KVR Studies academy, website + native Android clients sharing one backend. No Learnyst service was contacted, no tenant trial/API was used and no competitor feature was treated as owner-approved KVR policy.
+
+## Skills applied in Round 18
+
+Read from `main/.agents/skills` before this increment: `repository-discovery`, `agentic-engineering-orchestrator`, `product-discovery`, `specification-contracts`, `domain-modeling`, `task-planning`, `incremental-implementation`, `verification-loop`, `tdd-implementation`, `source-control-governance`, `security-privacy-review`, and `research-source-verification`. Skill SHAs remain recorded in the source directory/history; they are task guidance, not evidence that builds/tests executed.
+
+## Current blockers
+
+- PR #25 ratification rows still OPEN; do not implement policy-dependent identity, paid access, attempt concurrency/retake, timing/expiry, scoring/release, or data-retention behaviour by assumption.
+- Issue #26 remains the S2 execution tracker. Its end-to-end learner slice needs the relevant owner/technical contract decisions.
+- T5 / Issue #3 remains NOT COMPLETE; no renderer dependency is approved.
+- T6 Phase B / Issue #4 remains blocked by the exact authorization phrase and T5 evidence.
+- Governance / Issue #14 remains open; the available GitHub action surface cannot write rulesets.
+- sqlparse / Issue #17 remains an open residual dependency-maintenance risk to reassess before production.
+- PostgreSQL 18 is only a candidate; no production database, host, object store or backup/restore topology is selected.
+- Android project/toolchain and min-device matrix remain unimplemented/open.
+- Public deployment, production learner data and payment processing remain unauthorized.
+
+## Verification status for Round 18
+
+- GitHub commit creation and branch ancestry: recorded in live branch metadata.
+- Report read-back and structural link/source audit: to be confirmed in this PR.
+- Application build, backend test, Android build, linter, schema validation, T6, renderer, accessibility scan, security scan, CI and deployment: **NOT RUN** in Round 18.
+- Documentation PR is not software shipment evidence. Keep all PASS / FAIL / BLOCKED / NOT RUN labels tied to exact evidence and SHA.
+
+---
+
 # Unified Engineering Execution Handoff — KVR Studies
 
 **Observation date:** 2026-12-28 UTC  

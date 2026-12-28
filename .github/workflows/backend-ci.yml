@@ -1,0 +1,69 @@
+name: KVR backend foundation CI
+
+on:
+  pull_request:
+    branches:
+      - research/learnyst-competitor-product-features-2026-12-27
+    paths:
+      - "apps/backend/**"
+      - ".github/workflows/backend-ci.yml"
+      - "docs/adr/ADR-0003-python-backend-runtime-and-toolchain.md"
+      - "docs/audits/S1A_BACKEND_FOUNDATION_2026-12-28.md"
+      - "docs/audits/BUILDER_INSTRUCTIONS_FOR_CHATGPT.md"
+      - "README.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Django checks and tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out source without persisting credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up pinned Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: apps/backend/.python-version
+
+      - name: Set up checksum-verified uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.12"
+          require-checksums: true
+          enable-cache: true
+          cache-dependency-glob: |
+            apps/backend/pyproject.toml
+            apps/backend/uv.lock
+
+      - name: Verify committed lockfile
+        working-directory: apps/backend
+        run: uv lock --check
+
+      - name: Install exactly the resolved dependencies
+        working-directory: apps/backend
+        run: uv sync --locked --no-dev
+
+      - name: Run Django system checks
+        working-directory: apps/backend
+        env:
+          DJANGO_DEBUG: "true"
+          DJANGO_SECRET_KEY: "ci-only-not-a-secret"
+        run: uv run --no-sync python manage.py check
+
+      - name: Run backend tests
+        working-directory: apps/backend
+        env:
+          DJANGO_DEBUG: "true"
+          DJANGO_SECRET_KEY: "ci-only-not-a-secret"
+        run: uv run --no-sync python manage.py test --verbosity 2
+

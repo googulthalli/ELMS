@@ -1,6 +1,6 @@
-# ADR-0002 — Proposed KVR Studies application architecture
+# ADR-0002 — KVR Studies application architecture
 
-**Status:** PROPOSED — product owner and technical-owner approval required  
+**Status:** ACCEPTED — architecture direction approved by the product owner on 2026-12-28  
 **Date:** 2026-12-28 UTC  
 **Decision owner:** KVR Studies product owner  
 **Repository:** `googulthalli/ELMS`  
@@ -13,11 +13,11 @@ ELMS is the owner-confirmed engineering repository for the KVR Studies web and A
 
 The product direction is one owner-operated academy, not a default multi-tenant SaaS platform. The first proof is a synthetic learner journey: browse package → start/resume attempt → save answer → submit → deterministic result. Web and Android must use the same authoritative server-side identity, access, attempt and scoring rules. The owner has limited engineering capacity, so ongoing maintenance burden and operator workflow are primary constraints.
 
-The repository's stack proposal currently lists FastAPI, Django/DRF, React/Next.js, Kotlin/Compose and PostgreSQL as candidates. None is approved. This ADR records a preferred direction for review; it does not silently approve a runtime, dependency, host or vendor.
+The earlier stack proposal listed FastAPI, Django/DRF, React/Next.js, Kotlin/Compose and PostgreSQL as candidates. The product owner explicitly approved the direction below on 2026-12-28. Exact backend runtime pins are recorded in ADR-0003. Hosting, payment provider, object storage and deployment topology remain open.
 
-## Proposed decision
+## Accepted architecture direction
 
-Subject to owner/technical-owner approval:
+Owner approval was given in the commissioning conversation on 2026-12-28. The accepted choices are:
 
 1. Use a **modular monolith** with one authoritative backend and relational source of truth. Keep domain boundaries explicit; do not introduce microservices for the first shipment.
 2. Prefer **Django + Django REST Framework** as the backend candidate. Use Django's integrated authentication, permissions, ORM, migrations and admin capabilities to reduce bespoke operator/admin tooling. Keep domain invariants in service/domain modules and expose versioned API contracts for Android.
@@ -40,7 +40,7 @@ Subject to owner/technical-owner approval:
 
 ## Version and compatibility posture
 
-This ADR deliberately does not pin versions.
+This ADR leaves cross-platform and deployment pins to technical baseline records. Initial backend runtime pins are recorded in ADR-0003. Android toolchain versions and minimum SDK remain deferred until AGP/Kotlin/Compose compatibility and AP/TS device coverage are verified.
 
 - Django's official support table lists Django 5.2 LTS with extended support through April 2028, Django 6.1 with support through December 2027, and Django 6.2 LTS as a future April 2027 release. DRF currently documents support for Django 5.2, 6.0 and 6.1 and Python 3.11–3.15.
 - Python 3.14 is in bug-fix support through October 2030 and is supported by Django 5.2.8+. Python 3.13 remains supported through October 2029. Verify the exact wheels and native dependencies for the actual renderer/target OS before selecting.
@@ -65,7 +65,7 @@ Version sources are listed in the Round-11 audit report and must be rechecked at
 - A single backend is a critical service; backup/restore, observability, access controls and release discipline are mandatory before real learner data.
 - Rendering dependencies and assets have separate T5 evidence obligations; this ADR does not approve them.
 
-## Owner decisions required before acceptance
+## Remaining decisions outside this architecture approval
 
 1. Accept or reject Django + DRF as the backend direction.
 2. Accept or reject server-rendered-first web; identify any required SEO/interactive experience that changes this.
@@ -80,7 +80,7 @@ Version sources are listed in the Round-11 audit report and must be rechecked at
 
 ## Validation required after approval
 
-Before calling S1 complete:
+Before calling the backend S1a foundation complete:
 - fresh checkout can install from the approved lockfiles without undocumented steps;
 - formatter, linter, type/static checks, unit/integration tests and production build run successfully on an exact commit;
 - a health path is available with safe readiness/liveness semantics;
@@ -95,4 +95,9 @@ Before calling S1 complete:
 
 Revisit if the owner prioritizes a mobile-first experience, requires iOS, validates a need for a standalone SPA, chooses a hosting platform that materially changes the database/runtime options, or evidence demonstrates that the modular monolith cannot meet agreed scale/reliability targets.
 
-**No implementation or technology pin is authorized by this PROPOSED ADR.**
+**Approval boundary:** this ADR authorizes the architecture direction and the first isolated backend foundation increment. It does not authorize production deployment, paid services, production data, payment integration, hosting selection, an Android minimum-SDK choice or T6 Phase B. T5 renderer/font/map-data approval remains separate.
+
+
+## Approval record
+
+The product owner explicitly approved all recommendations on 2026-12-28 and directed implementation to proceed. This approval covers the architecture direction above and the isolated S1a backend foundation. It does not waive review, verification, T5/T6, privacy/security or release gates.

@@ -1,196 +1,182 @@
 # Unified Engineering Execution Handoff — KVR Studies
 
-**Observation date:** 2026-12-28 (UTC; exact per-call timestamp not exposed by connector)  
-**Repository:** `googulthalli/ELMS`  
-**Product:** KVR Studies — web + Android  
-**Working branch:** `execution/unified-engineering-handoff-2026-12-28`  
+**Observation date:** 2026-12-28 UTC  
+**Repository:** `googulthalli/ELMS` — canonical KVR Studies web + Android repository  
+**Working branch:** `execution/round17-mvp0-ratification-pack-2026-12-28`  
 **Base branch:** `research/learnyst-competitor-product-features-2026-12-27`  
-**Base SHA:** `a284b51bcef48b1cc8f4af376029d3d23ee20054`  
-**Audited branch:** `main` @ `743d48e23d3725dcc33f38c6cfd8a79208ab07f1`; research @ `a284b51bcef48b1cc8f4af376029d3d23ee20054`  
-**Status:** Execution handoff and live evidence reconciliation; no application code, CI, settings, or product policy changed.
+**Base / audited research SHA:** `cf7340f8104793d95a13ec3db13aeb9c6382b879`  
+**Default branch:** `main` @ `743d48e23d3725dcc33f38c6cfd8a79208ab07f1`  
+**Purpose:** Current continuation checkpoint and next-step contract. Not a release authorization.
 
-## 1. Executive disposition
+## 1. Current delivery disposition
 
-ELMS is the canonical engineering repository for KVR Studies web and Android. The product owner has approved the architecture direction and the S1a backend foundation has been implemented and merged into the research integration branch.
+KVR Studies has an owner-approved architecture direction and a merged Django backend foundation with settings-safety hardening. The repository is **not shipment-ready**: no learner identity/API, catalogue, content bank, entitlement, attempt/answer persistence, scoring, result, payments, web learner app or Android app is implemented. SQLite is development/CI only; PostgreSQL 18.7 is a candidate, not production-integrated.
 
-This does **not** mean the full application is implemented or shipment-ready. The current product attempt contract is still draft; T5 renderer/dependency evidence is incomplete; T6 execution remains explicitly authorization-gated; governance protections need owner/admin action; and the main/research branches contain different integration states.
+The next work is divided into (a) owner ratification of product rules, (b) technical contract freeze, (c) implementation slices with exact-head CI and review, and (d) separate renderer, governance and production gates.
 
-This handoff is the current, branch-aware source of truth for the next safe engineering increment. It supersedes only the live-state claims in earlier reports where the refs or PR states have since changed. It does not rewrite historical audit records.
+## 2. Current PRs and decision artefacts
 
-## 2. Live source-control state
-
-| Ref | Full SHA | Current meaning |
-|---|---|---|
-| `main` | `743d48e23d3725dcc33f38c6cfd8a79208ab07f1` | Owner-merged PR #1 specification/visual-contract baseline. |
-| `research/learnyst-competitor-product-features-2026-12-27` | `a284b51bcef48b1cc8f4af376029d3d23ee20054` | Current integration branch containing the owner-merged S1a backend foundation. |
-| `implementation/s1-backend-foundation-2026-12-28` | `35bfeea85270eee5dcb2e666fa55ba2e01fd6280` | S1a implementation head; merged into research as `a284b51bcef48b1cc8f4af376029d3d23ee20054`. |
-| `audit/round15-android-compatibility-correction-2026-12-28` | `bf3843b48018d2c0c1d81c296f0d3f030fd5b70a` | Latest Android toolchain audit branch; draft PR #21, stacked on PR #20/#19. |
-
-GitHub compare evidence:
-- `main` → research: **32 commits ahead / 1 behind**, merge base `9f6be54bdeb803cec3a6b59dff63e53e2fbe0dc8`. This is a divergent integration state, not a clean fast-forward.
-- research → Round-15 Android audit head: **3 commits ahead / 32 behind**, merge base `9f6be54bdeb803cec3a6b59dff63e53e2fbe0dc8`. The Android audit PR chain is stale relative to research.
-
-Do not rebase, force-push, delete or retarget historical branches as part of this handoff. Preserve PR ancestry and obtain a deliberate integration plan.
-
-## 3. Owner-merged implementation state
-
-### S1a — Django backend foundation
-
-PR #16 is **MERGED** into research. Merge commit: `a284b51bcef48b1cc8f4af376029d3d23ee20054`. Its implementation head was `35bfeea85270eee5dcb2e666fa55ba2e01fd6280`.
-
-Accepted S1a toolchain:
-- CPython 3.14.11
-- Django 6.1.4
-- Django REST Framework 3.18.3
-- uv 0.13.12 (checksum-verified in CI)
-- SQLite for development/CI bootstrap only
-- PostgreSQL 18.7 remains a production database candidate; no production driver/host/backup configuration is selected.
-
-Implemented in S1a:
-- Django backend skeleton and project settings.
-- `GET /health/live` and `GET /health/ready`.
-- Four health-probe tests.
-- Pinned `pyproject.toml` + committed `uv.lock`.
-- Read-only backend PR CI with full-SHA-pinned Actions, `contents: read`, `pull_request`, checkout credential persistence disabled, and no app secrets.
-
-Exact-head Actions evidence:
-- Run **52211610285**: SUCCESS on `35bfeea85270eee5dcb2e666fa55ba2e01fd6280`.
-- Job: `Django checks and tests` (job ID `161456610985`).
-- Successful steps include Python setup, checksum-verified uv setup, `uv lock --check`, `uv sync --locked --no-dev`, Django system checks and backend tests.
-- Run URL: https://github.com/googulthalli/ELMS/actions/runs/52211610285
-
-The passing run verifies only this foundation and these checks. It does not verify PostgreSQL production integration, learner features, Android, rendering, SCA/security scanning, accessibility, load, backup/restore or production readiness.
-
-### Explicitly not implemented by S1a
-
-No learner authentication API, catalogue, question bank, orders, entitlements, practice attempts, answer persistence, scoring, results, payments, renderer, Android project, production database or deployment.
-
-## 4. Current pull-request ledger
-
-| PR | Current state | Branch/base | Disposition |
+| PR | State | Working branch / head | Base |
 |---:|---|---|---|
-| #1 | MERGED | research → main | Owner merged specification/visual contracts to main at `743d48e...`. |
-| #16 | MERGED | S1a implementation → research | Backend foundation landed in research at `a284b51bcef48b1cc8f4af376029d3d23ee20054`. |
-| #18 | OPEN / DRAFT | Round-12 audit → research @ old base `9f6be54...` | One documentation path; mergeable, but behind/diverged from current integration. |
-| #19 | OPEN / DRAFT | Round-13 Android audit → research @ old base `9f6be54...` | Android toolchain/readiness documentation; stale base. |
-| #20 | OPEN / DRAFT | Round-14 addendum → PR #19 branch | Stacked child of #19; do not integrate independently. |
-| #21 | OPEN / DRAFT | Round-15 correction → PR #20 branch | Latest compatibility correction; stacked child of #20/#19. |
+| #24 | OPEN / DRAFT | `execution/round16-current-state-and-next-slice-2026-12-28` @ `dbc72551631b370cbe1eed49e966e0dd179c62f3` | research @ `cf7340f8104793d95a13ec3db13aeb9c6382b879` |
+| #25 | OPEN / DRAFT | `execution/round17-mvp0-ratification-pack-2026-12-28` @ `5c359fdc840026e4146fc307a73d51c6ad5aaf59` | research @ `cf7340f8104793d95a13ec3db13aeb9c6382b879` |
 
-No approval review was found for PR #16. PRs #18–#21 have no independent review threads in the refreshed evidence. The owner performed the #1/#16 merges. This handoff does not approve or merge any PR.
+PR #24 refreshes the live state/handoff. PR #25 adds the non-binding [MVP 0 Product and Engineering Ratification Pack](../decisions/KVR_MVP0_PRODUCT_AND_ENGINEERING_RATIFICATION_PACK_v1.0.md). PR #25 is mergeable in the latest metadata read, but remains a draft. Neither PR has been merged by this execution.
 
-## 5. Product contract / implementation blockers
+### Prior implementation state (live metadata)
 
-The MVP 0 practice-attempt contract v1.0 and v1.1 addendum remain **DRAFT / owner + technical review required**. The contract defines AT-001…AT-042 but these are requirements, not executed tests.
+- PR #1 MERGED to main @ `743d48e23d3725dcc33f38c6cfd8a79208ab07f1`.
+- PR #9 MERGED to research; confirms ELMS as the canonical repository.
+- PR #16 MERGED to research @ `a284b51bcef48b1cc8f4af376029d3d23ee20054`.
+- PR #22 MERGED to research.
+- PR #23 MERGED to research @ `cf7340f8104793d95a13ec3db13aeb9c6382b879`.
+- PRs #18–#21 remain OPEN / DRAFT, old-base historical audit chain. PR #20/#21 are stacked; do not integrate independently or rewrite history.
 
-Decisions still open before the attempt domain is frozen:
-1. First exam stream/package and initial question types.
-2. Active-attempt concurrency scope and retake policy.
-3. Timed/untimed rules, duration, expiry arbitration, accommodations and expiry result treatment.
-4. Marking values, negative-score floor, precision, rounding, accuracy denominator and release timing.
-5. Canonical data/API ownership, physical model, authentication mechanism and transaction/recovery mapping.
-6. WCAG 2.2 AA and ASVS 5.0.0 targets, privacy retention/deletion, and operational targets.
+## 3. Exact branches and divergence
 
-Do not invent defaults for these decisions. Do not implement an attempt state model until the product decisions and technical mapping are approved.
+| Ref | Full SHA |
+|---|---|
+| `main` | `743d48e23d3725dcc33f38c6cfd8a79208ab07f1` |
+| `research/learnyst-competitor-product-features-2026-12-27` | `cf7340f8104793d95a13ec3db13aeb9c6382b879` |
 
-## 6. Gate ledger
+Latest comparison at the Round-16 audit: research was 42 commits ahead / 1 behind main, merge base `9f6be54bdeb803cec3a6b59dff63e53e2fbe0dc8`. Recompute before every integration/write; do not use this count as an eternal value. No direct main writes, force pushes or history rewrites.
 
-| Gate | State | Required next evidence |
+## 4. Skill procedures read and applied
+
+The selected procedures were read from current `main/.agents/skills` with their exact SHAs. This session had no native repository skill-loader indication, so the files were explicitly read and applied as task instructions.
+
+Core:
+- `repository-discovery` — `b62e3ba2f30b44fdcb098545d0bdf9e7e1372478`
+- `agentic-engineering-orchestrator` — `56a07573ab1209db61be47073e0db4d595afa7ef`
+- `task-planning` — `299b1fd449a9067c681f153a76a1af9cb0e5668d`
+- `incremental-implementation` — `eba09c6bb0e949033214cabbf0b37f1a0de2d2cb`
+- `verification-loop` — `121871e0214fe505e1e4f0ac09970d51d368324a`
+- `tdd-implementation` — `b39d748d99bcbd2770813e9d0ab068f070af6c2a`
+- `source-control-governance` — `333d65ebdc03d9e75e1d4172b7c0be03b4996143`
+- `change-request-workflow` — `18e4e8e082d86c7209c7b3077eea3f0a71036e42`
+
+Specialist:
+- `product-discovery` — `3776f109e5216130e1968cbd4d3c4db5666946e3`
+- `specification-contracts` — `9797c46dabdacb28eb4e86b2bb11bdabd9158f19`
+- `domain-modeling` — `4a27aa80260bd1bf2ab2479570f9f28dc0b7f587`
+- `architecture-decisions` — `2325c1c888900036bbbeeb8b32789b5f763c0e44`
+- `security-privacy-review` — `fef9b4897c3cd96199e5be84b7520376a0edab3e`
+- `accessibility-localization` — `ea1c9d85f5e988442dd246081ec655be26560502`
+- `dependency-evaluation` — `0ef165fe419ada980fccb986238a34293b8cfcad`
+- `environment-setup` — `6f5c46cae76fae94aefdd9d934b0480670789f5e`
+- `research-source-verification` — `c7b451dd9ac381c0dce83e8acd05c139fb2e038e`
+- `code-review` — `ebb4c5610835d5746e612026bc509a019d94a045`
+- `documentation-adr-maintenance` — `f704b045fab2f940de9256a3ea421cc833d67f80`
+- `documentation-maintenance` — `ab0f6479d9389c6c74b73660a4ddf9ddd8136e92`
+- `agent-runtime-discovery` — `ddefc42f1ddc17a0191802ecdde6d3b48d9319ab`
+- `model-tool-routing` — `786709851deec7542ea84f00e77dbb96c59fc779`
+- `provider-switching-handoff` — `2ddc5dfe9443f6320e90bb4affc466ec510a906b`
+- `release-operations` — `74f4f05272c2845af9f23c8a1f2b19be06b29c1b`
+- `observability-incident-response` — `9228fd0a87444fafdc3212b03253bbab25f85df0`
+- `data-migration-safety` — `1a4026cd68ad9a6a2fa5de2f383e455fd4e1e04a`
+- `skillops` — `9cd901c367a77e7d086a67776cbcaeded0b9df1b`
+
+Skills are process guidance, not permissions or proof that another IDE/harness loaded them. This session has GitHub source-control access but no local ELMS checkout or shell/terminal for backend tests/builds.
+
+## 5. Backend implementation and existing CI evidence
+
+S1a code includes:
+- CPython 3.14.11, Django 6.1.4, DRF 3.18.3, uv 0.13.12.
+- `GET /health/live` and `GET /health/ready`.
+- Development-first settings, strict boolean parsing, secret requirement when DEBUG=false, non-empty allowed-host enforcement and HSTS non-negative integer validation.
+- SQLite local/CI only; PostgreSQL not integrated.
+
+PR #23 was tested at exact head `ad6deebc6eb0d511bfec13d5f038a5a68f5a3e33` by Actions run **52230582488**, job `Django checks and tests`, with 12 tests. This proves only the merged backend/settings scope. No workflow run exists for PR #24 or #25 docs-only commits. No local test/build was run in this environment.
+
+## 6. MVP0 ratification blockers
+
+The Practice Attempt Contract v1.0 and addendum v1.1 remain DRAFT. The new PR #25 decision pack consolidates:
+
+- First launch exam streams/products, question types, initial languages and content readiness.
+- User journey inclusion/exclusion.
+- Active attempt concurrency, retake policy, timed/untimed, deadline, expiry, pause/accommodation and result release.
+- Correct marks, negative marks, score floor, precision, rounding, accuracy denominator and result contents.
+- Identity and recovery, payment/refund/entitlement rules, Android commerce and minSdk/device matrix.
+- Age/minor policy, privacy/retention/deletion, accessibility/localization, support, RPO/RTO, incident ownership and release approval.
+- Technical-owner API, data model, evaluator, idempotency, Postgres, Android build, content schema, hosting, dependency and operations evidence.
+
+**Do not implement learner identity, catalogue, entitlement, attempt, answer, submit, scoring or result behavior until the relevant policy rows are accepted and technical contracts frozen.** A recommendation in PR #25 is non-binding until the owner records it.
+
+## 7. Gate ledger
+
+| Gate | State | Constraint |
 |---|---|---|
-| D-01 / Issue #5 | OPEN / PARTIALLY RESOLVED | Canonical repo and architecture direction are resolved; complete current implementation inventory, Android S1b decisions, API/domain contracts, schema/rendering ownership, ops/release and reproducible verification still open. |
-| T5 / Issue #3 | NOT COMPLETE | Exact version + upstream identity + SPDX/asset/font/data + transitive/native + integrity/provenance + distribution/runtime obligations, and explicit owner decisions for restricted/ambiguous items. No dependency is approved for renderer use. |
-| T6 / Issue #4 | Phase A authored; Phase B blocked | The six JSON fixtures and manifest are inputs only. The current special narrow action requires the exact owner phrase `AUTHORIZE T6 STATIC JSON-SCHEMA VALIDATION` **and** T5 evidence for the selected validator. That phrase is not renderer/smoke/build/CI/cloud authorization. |
-| Governance / Issue #14 | OPEN; owner/admin action | Research branch protections, distinct approving review, required-check selection only after a real run, bypass actor review, CODEOWNERS/maintainer model and safe enforcement evidence. Connected action surface exposes no ruleset write. |
-| Dependency risk / Issue #17 | OPEN | `sqlparse 0.6.1` is a final, unmaintained Django transitive dependency. Existing version includes known 2026 fixes; no untrusted SQL parsing/formatting may be exposed. Reassess before production or features using SQL parsing. |
-| Production release | NOT AUTHORIZED | No host, credentials, production data, payment provider, deployment, backup/restore or release signoff. |
+| D-01 / Issue #5 | OPEN / partially resolved | Canonical repo and architecture direction approved; full implementation baseline, product decisions, client, data/schema and operations remain. |
+| T5 / Issue #3 | NOT COMPLETE | Exact package/transitive/native/asset/font/data versions, digests, provenance, licences and owner approvals incomplete. No renderer dependency approved. |
+| T6 / Issue #4 | Phase A authored; Phase B BLOCKED | Six JSON inputs and manifest are not execution evidence. Exact narrow authorization phrase `AUTHORIZE T6 STATIC JSON-SCHEMA VALIDATION` plus T5 evidence is prerequisite even for the narrow static check; not renderer/smoke/build/CI/cloud authorization. |
+| Governance / Issue #14 | OPEN | Research protection, independent review, observed checks and bypass assessment require owner/admin. Current GitHub tools expose no ruleset-write capability. |
+| sqlparse / Issue #17 | OPEN residual risk | Locked 0.6.1 includes known 2026 fixes but is final/unmaintained; no untrusted SQL parsing/formatting. Review before production or features parsing SQL. |
+| Production | NOT AUTHORIZED | No hosting, real learner data, payments, production credentials, deployment, backup/restore or release. |
 
-## 7. Backend technical audit — findings for next increment
+The repository-local skill validator is not a suitable required CI gate yet: it enforces local heading/word-count conventions beyond the core Agent Skills metadata contract, and its previous recorded evaluation had 2/32 failures. Do not make it mandatory until criteria are reviewed through SkillOps and current pinned structural/trigger/behavior evaluations are run with authorization. No validator or workflow was run/changed in this session.
 
-Observed in S1a source:
-- `DJANGO_DEBUG` defaults to `true` if unset; a development-only fallback secret is used while DEBUG is true.
-- When DEBUG is false and no `DJANGO_SECRET_KEY` is supplied, configuration fails closed with `ImproperlyConfigured`.
-- `ALLOWED_HOSTS` defaults to localhost/127.0.0.1/testserver.
-- `SESSION_COOKIE_SECURE` and `CSRF_COOKIE_SECURE` are enabled when DEBUG is false.
-- HSTS defaults to zero and SSL redirect defaults false; deployment proxy/TLS/host policy is explicitly deferred.
-- SQLite is the configured database; production database is not wired.
-- Language support lists English and Telugu, but locale middleware is deliberately disabled so language is not auto-selected from browser/device preferences.
+## 8. Next execution sequence
 
-Disposition:
-- These settings are **development-first**, not a production deployment profile.
-- Treat missing `DJANGO_DEBUG` in an operational environment as a configuration-risk finding. The safe production setting bundle must be developed alongside the deployment/proxy/host decision; do not enable HSTS/SSL redirect blindly without knowing TLS termination and health-check behavior.
-- A next code increment may add explicit settings contract tests and documented environment profiles, but must be small, isolated and reviewed against Django 6.1.4's exact behavior. It must not imply that a production settings module has been accepted.
-- Do not expose `sqlparse` to learner inputs; all application SQL uses Django ORM/parameterized queries.
+1. Owner reviews/records relevant rows in PR #25; partial decisions are acceptable and unresolved rows stay OPEN.
+2. Technical owner updates the attempt contract to a reviewed version and maps accepted policy to data model/API/invariants.
+3. Build independent synthetic fixtures/oracles for accepted question types and score rules.
+4. Implement one backend vertical slice at a time: synthetic published package/access → start/resume → answer save → submit/scoring/result, with concurrency/failure tests and exact-head CI.
+5. Build server-rendered web learner journey against the shared service contract.
+6. Confirm Android exact toolchain/minSdk/device evidence; implement native client against the same API.
+7. Complete accessibility/security/privacy and operations acceptance before limited pilot.
+8. Complete T5; obtain separate T6 authorization for only its approved scope. Renderer integration follows only after evidence.
+9. Owner/admin completes branch rules/review/governance policy; do not weaken checks.
+10. Public release only after artifact identity, support, backup/restore, rollback, observability and legal/commercial approval.
 
-## 8. Sequenced delivery plan
+## 9. Current PR-specific work records
 
-### Work package A — stabilize the current integration baseline (safe now)
-1. Refresh all branch refs and PRs before each write.
-2. Preserve #18–#21 as historic draft audit branches; prepare one superseding, current audit report rather than stacking more stale reports.
-3. Reconcile main/research ownership and decide a future PR flow with explicit base and merge policy; do not rewrite history.
-4. Correct only live-state text on a new branch; retain historical snapshots and mark old observations historical.
-5. Collect exact Actions artifacts/logs for S1a to retain verifiable evidence.
+### PR #24 — live-state handoff refresh
+- Working branch: `execution/round16-current-state-and-next-slice-2026-12-28`
+- Head: `dbc72551631b370cbe1eed49e966e0dd179c62f3`
+- Changed file: `docs/audits/UNIFIED_ENGINEERING_EXECUTION_HANDOFF_2026-12-28.md`
+- OPEN / DRAFT; no merge.
 
-### Work package B — backend foundation hardening (technical-owner review)
-1. Add settings behavior tests for DEBUG/SECRET_KEY/ALLOWED_HOSTS/security-cookie invariants.
-2. Make local development environment explicit without weakening fail-closed behavior outside development.
-3. Document environment variables, health routes, database scope and threat boundary.
-4. Verify exact diff with the existing backend workflow before PR review.
-5. Keep deployment-only TLS/HSTS/proxy settings unselected until the hosting topology is approved.
+### PR #25 — current MVP0 ratification pack
+- Working branch: `execution/round17-mvp0-ratification-pack-2026-12-28`
+- Head: `5c359fdc840026e4146fc307a73d51c6ad5aaf59`
+- Changed path: `docs/decisions/KVR_MVP0_PRODUCT_AND_ENGINEERING_RATIFICATION_PACK_v1.0.md`
+- Base: research @ `cf7340f8104793d95a13ec3db13aeb9c6382b879`
+- OPEN / DRAFT / mergeable in latest metadata.
+- Initial compare: 1 commit ahead / 0 behind; one new file.
+- Ratification document exact read-back blob SHA: `25d8313e7c9cdd3b3822d0854766deb199eb7dfa`.
+- No workflow run; no local lint/test/build/schema/renderer execution.
 
-### Work package C — product contract ratification (owner gate)
-1. Freeze first exam stream and v1 question types.
-2. Decide active-attempt/retake, timing/accommodation/expiry/result release.
-3. Decide marks/floor/precision/rounding/accuracy.
-4. Ratify privacy retention and accessibility/security acceptance targets.
+## 10. Verification summary
 
-### Work package D — backend vertical slice (after C + technical review)
-1. Create independent synthetic fixture/oracle and physical data model.
-2. Implement catalogue and synthetic access.
-3. Implement start/resume, immutable snapshots and concurrency-safe idempotency.
-4. Implement save/revision compare-and-swap.
-5. Implement submit/expiry/scoring/recovery and test AT-001…AT-042 as applicable.
-6. Only then build one responsive learner web journey; validate Android against same shared service.
+| Check | Result |
+|---|---|
+| Live GitHub repository/branch/PR/issue refresh | PASS — refs and metadata captured above |
+| Current skills read from main | PASS — SHAs listed above |
+| Ratification pack committed and read back | PASS — exact blob SHA recorded |
+| PR #25 base/head comparison | PASS — 1 commit ahead / 0 behind / one added file |
+| PR #25 state read back | PASS — OPEN / DRAFT / mergeable |
+| GitHub Actions for PR #25 | NOT RUN / no run returned |
+| Local Git/checkout/shell | UNAVAILABLE in this session |
+| Backend tests/build | NOT RUN |
+| Android build/device test | NOT RUN |
+| Skill validator | NOT RUN |
+| T6 validation/renderer/smoke | BLOCKED |
+| Production/deployment | NOT AUTHORIZED |
 
-### Work package E — renderer and client integration (T5/T6/owner gates)
-1. Complete T5 register and identify an exact approved P0 dependency set.
-2. Obtain the narrow T6 static-schema authorization for only the selected validator, or a separate explicit Phase B authorization for future rendering/smoke work.
-3. Maintain render-at-import/publication boundary, no question-open-time renderer.
-4. Integrate visual content into web/Android only after schema, font, renderer and output accessibility evidence.
+## 11. Continuation policy
 
-### Work package F — shipment readiness
-Security/privacy, accessibility, Telugu font/shape, browser/device, performance, observability, backup/restore, recovery, rollback, support and release evidence. Production rollout requires an explicit release decision.
+- Refresh live refs and PR/issue states before every write.
+- Start from the exact current branch SHA; preserve all unrelated work.
+- Read the smallest applicable skills from current `main/.agents/skills`.
+- Keep each increment isolated and independently reviewable.
+- Never write directly to main, merge/approve a PR, force-push or rewrite history without the explicit owner process.
+- Never infer product decisions, run gated T5/T6 tasks, install unapproved packages, alter CI/governance/secrets, deploy or use production data without their specific authority.
+- Report exact repository, working/base/audited branches, full SHAs, changed files, tests actually run and all NOT RUN/BLOCKED checks.
 
-## 9. Execution policy for the next agent session
-
-- Start from a refreshed branch snapshot and this current report.
-- Read the smallest relevant skills from `.agents/skills/`; the pack is procedural guidance, not a permission grant.
-- Use isolated working branches and draft PRs.
-- No direct main/research writes; no merge/approval; no force-push or history rewrite.
-- No T5/T6/renderer/dependency/production boundary crossing without the exact gate.
-- Every claim records source/ref/SHA and whether it's observed, inferred, recommended, not verified, PASS, FAIL, BLOCKED or NOT RUN.
-- A GitHub Actions green result must name exact commit SHA, workflow run, job and actual steps.
-- No local command/test/build result may be claimed because the local checkout is not available in this agent execution environment.
-
-## 10. Required report format
-
-```
-Repository:       googulthalli/ELMS
-Working branch:   execution/unified-engineering-handoff-2026-12-28
-Base branch:      research/learnyst-competitor-product-features-2026-12-27 (a284b51bcef48b1cc8f4af376029d3d23ee20054)
-Audited branches: main (743d48e23d3725dcc33f38c6cfd8a79208ab07f1)
-                  research (a284b51bcef48b1cc8f4af376029d3d23ee20054)
-Default branch:   main (743d48e23d3725dcc33f38c6cfd8a79208ab07f1)
-Shallow clone?:   NOT RUN — no local checkout available
-Changed files:    docs/audits/UNIFIED_ENGINEERING_EXECUTION_HANDOFF_2026-12-28.md
-Commands run:     GitHub tree/commit/compare/PR/issue/Actions API reads
-Verified:         exact refs and PR/Actions evidence listed above
-Not verified:     local git, tests, app builds, renderer, schema validator
-Contradictions:   historical builder checkpoint and audit PR metadata are stale; live states documented here
-GitHub actions:   branch created; no commit/PR yet
-Gate status:      D-01 PARTIALLY RESOLVED; T5 NOT COMPLETE; T6 Phase B BLOCKED
-```
-
-## 11. Revision history
+## 12. Revision history
 
 | Revision | Date | Summary |
 |---|---|---|
-| 1.0 | 2026-12-28 | First unified, branch-aware engineering execution handoff after owner merges of PR #1 and PR #16. |
+| 1.0 | 2026-12-28 | Original execution handoff after S1a. |
+| 2.0 | 2026-12-28 | Round-16 branch/PR and S1a settings-state reconciliation. |
+| 3.0 | 2026-12-28 | Added current PR #25 ratification artefact, current skill execution record, live gate ledger and next code/verification sequence. |

@@ -27,7 +27,7 @@ Recommended direction for owner/technical-owner review:
 6. Do not add microservices, Redis, Kafka, Kubernetes or a separate search service before measured need. Start with bounded in-process/background work or a database-backed outbox/job pattern if the approved hosting/runtime supports it.
 7. Keep exact versions, package manager, hosting provider, payment provider and deployment topology DEFERRED until compatibility, cost, operational ownership and T5 evidence are complete.
 
-These are recommendations, not accepted ADRs. Human approval is still required for consequential framework/runtime/database, hosting, payment and release decisions.
+These recommendations are recorded in [proposed ADR-0002](../adr/ADR-0002-proposed-kvr-studies-application-architecture.md); the ADR is not accepted. Human approval is still required for consequential framework/runtime/database, hosting, payment and release decisions.
 
 ## 2. Live repository and PR reconciliation
 

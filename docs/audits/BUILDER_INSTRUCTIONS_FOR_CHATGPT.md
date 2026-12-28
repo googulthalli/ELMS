@@ -1,11 +1,31 @@
 # Builder instructions — for ChatGPT (repository developer/builder)
 
+## Current owner-confirmed checkpoint — Round-10 / S0 (2026-12-28 UTC)
+
+This checkpoint supersedes conflicting repository-identity assumptions and task instructions in the historical Round-7/Round-8 material below. Preserve the historical text as an audit trail; do not apply superseded instructions as live tasks.
+
+- Repository: `googulthalli/ELMS`; product: KVR Studies web + Android.
+- **Owner-merged PR #9** confirms ELMS as the canonical engineering repository (merged `2026-12-28T00:36:23Z`; merge commit `f37035f65bb99df96fcf5224f7084278cc1cdb03`). Do not ask the owner to identify or create another application repository.
+- Current audited research branch: `research/learnyst-competitor-product-features-2026-12-27` @ `f37035f65bb99df96fcf5224f7084278cc1cdb03`.
+- Current default branch snapshot: `main` @ `7bc6daeea484d91a2ad0d8eb0d171aac1a7f08af`.
+- Issue #5 remains OPEN for the S0 technical implementation baseline (web/API/Android stack, schema/rendering boundaries, toolchain, builds, operations and decision owners). Repository identity is resolved; the technical baseline is not.
+- Current open audit proposals include PR #10 (Round-9) and PR #11 (Round-10). Refresh metadata before acting. PR #11 is OPEN / DRAFT / UNMERGED and has a non-approving `COMMENTED` review.
+- Builder may inspect and reconcile records and create isolated draft PRs into the research branch. Never merge PR #1 or change `main`.
+- Obtain explicit owner approval before changing CI/workflows, branch protection/rulesets, CODEOWNERS, skill-pack/validator content, dependencies or runtime/framework choices.
+- T5 remains NOT COMPLETE. T6 Phase A inputs are authored. T6 static JSON Schema validation requires exact owner phrase `AUTHORIZE T6 STATIC JSON-SCHEMA VALIDATION` and T5 evidence for the selected validator before installation/execution. That authorization does not include renderers, asset generation, smoke tests, CI, cloud or app builds.
+- Do not run app builds/tests/renderers or install packages unless the exact applicable owner gate is satisfied. Do not report tests/CI as passing without exact-SHA evidence.
+- Before calculating commit counts from any local clone, run `git rev-parse --is-shallow-repository`; if true, unshallow first. If no local clone exists, report the check as NOT RUN and use GitHub refs/compare rather than a local count.
+- Every report names the working branch, base branch, audited branch/HEAD and default branch, with full SHAs and exact changed paths.
+
+---
+
+
 **Repository:** `googulthalli/ELMS`
 **Audited research branch:** `research/learnyst-competitor-product-features-2026-12-27` (HEAD `39daede…`, PR #1 — OPEN, DRAFT, UNMERGED)
 **Base:** `main` (`7bc6dae…`) · **Date:** 2026-12-27 (UTC)
 **Read first:** `docs/audits/ROUND7_REPORT_VERIFICATION_2026-12-27.md` (what is verified, what is wrong, what is open).
 
-You are the builder for the KVR documentation and, later, the application. This file tells you what you may do, what you must not do, and what to do next. Where it conflicts with an older round report, **this file and the repository's own rules win**.
+You are the builder for the KVR documentation and, later, the application. This file tells you what you may do, what you must not do, and what to do next. Where older text conflicts with the current owner-confirmed checkpoint above, the checkpoint supersedes the historical instruction. Repository policy and explicit owner gates remain controlling.
 
 ---
 
@@ -35,7 +55,7 @@ When reporting later work, always state the working branch, base branch, audited
 2. `docs/adr/ADR-0001-research-branch-and-owner-review-boundary.md` — the boundary you work inside.
 3. `docs/audits/ROUND7_REPORT_VERIFICATION_2026-12-27.md` — the verified state and the findings listed in §3 of that file.
 4. The register: `IDEATION/AGENTS PROPOSED PRODUCT OVERALL FEATURES/KVR_RENDERER_DEPENDENCY_AND_MAP_DATA_LICENCE_REGISTER_v1.0.md`.
-5. Issues #3 (T5 — renderer/dependency evidence), #4 (T6 — fixtures), #5 (BLOCKER — application repo/runtime).
+5. Issues #3 (T5 — renderer/dependency evidence), #4 (T6 — fixtures), #5 (D-01/S0 technical implementation baseline; repository identity was resolved by PR #9).
 
 ---
 
@@ -122,12 +142,12 @@ The following were re-verified on 2026-12-27 and can be recorded as builder-veri
 - Ask the owner to add `CODEOWNERS` for `IDEATION/` and `docs/adr/`, and to require at least one approval on `main`.
 - Do not change these yourself.
 
-### T-6 — D-01 / Issue #5 (BLOCKER, owner decision)
+### T-6 — D-01 / Issue #5 (S0 technical baseline; repository identity resolved)
 
-- Ask the owner, in writing, to do one of the following:
-  (a) name the canonical KVR application repository and grant read access for discovery; or
-  (b) explicitly authorise creating a new application repository.
-- Until one of these happens, do not write runtime, build, or dependency-manifest files.
+- **Do not ask for a second application repository.** Owner-merged PR #9 confirms `googulthalli/ELMS` as the canonical KVR Studies web + Android engineering repository.
+- Issue #5 stays OPEN for the source-backed implementation baseline inside ELMS: web/API/Android runtime and package managers, data/schema ownership, renderer boundary, build/test commands, deployment/operations and named decision owners.
+- Complete read-only source/requirements discovery and prepare evidence-backed decision records. Mark each candidate APPROVED, PROPOSED, DEFERRED or NOT VERIFIED; a proposal file does not approve its technology.
+- Do not write app runtime/build/dependency manifests or install packages until the relevant technical decisions and owner gates have been accepted. D-01 closure does not authorize T5 closure, T6 Phase B or production release.
 
 ### T-7 — Blocked research (after D-01 only)
 
@@ -138,7 +158,8 @@ The following were re-verified on 2026-12-27 and can be recorded as builder-veri
 
 ### T-8 — T6 Phase B (owner authorisation required)
 
-- Do not run fixture renderers or smoke tests until the owner authorises Phase B in writing.
+- The currently requested narrow action is **static JSON Schema validation only**. It requires exact written approval: `AUTHORIZE T6 STATIC JSON-SCHEMA VALIDATION`, plus T5 provenance/integrity/licence evidence for the selected validator before installation.
+- Do not interpret that phrase as authorization for fixture renderers, output generation, smoke tests, CI, cloud provisioning or application builds; those remain separately gated.
 
 ---
 
@@ -149,9 +170,10 @@ Use this format in every repository report. Do not omit fields.
 ```
 Repository:       googulthalli/ELMS
 Working branch:   <branch you worked on>
-Base branch:      main (<SHA>)
-Audited HEAD:     <full SHA>   (parent: <full SHA>)
-Shallow clone?:   <true/false>  (git rev-parse --is-shallow-repository)
+Base branch:      <base branch> (<full SHA>)
+Audited branch:   <branch> (<full SHA>)
+Default branch:   main (<full SHA>)
+Shallow clone?:   <true/false/NOT RUN — no local clone> (git rev-parse --is-shallow-repository)
 Changed files:    <full paths>
 Commands run:     <list, with results>
 Verified:         <facts + command + UTC time>

@@ -3,7 +3,7 @@
 **Version:** 1.1  
 **Date:** date unverified  
 **Status:** DRAFT · PROPOSED · NOT APPROVED · NOTHING INSTALLED OR EXECUTED  
-**Blocker:** Issue #5 — canonical KVR application repository and target runtime not yet identified.  
+**Baseline tracker:** Issue #5 — owner-merged PR #9 confirms ELMS as the canonical KVR Studies web + Android repository; the S0 technical implementation/runtime baseline remains open.  
 **Authority:** Owner direction / MVP 0 controls the initial release. This document is a technical proposal only.
 
 ## 1. Decision posture
@@ -138,7 +138,7 @@ Do not invent pins in ELMS. The Python requirements files below are proposal art
 
 ## 10. Hard gates
 
-1. Issue #5 must identify the canonical application repository/default branch and actual target runtimes.
+1. ELMS is the owner-confirmed canonical application repository (PR #9). Issue #5 tracks the actual web/API/Android implementation baseline and owner-approved target runtimes; do not request another application repository.
 2. Owner approves product scope and stack candidates before they become implementation decisions.
 3. T5 release, licence, integrity and platform evidence is complete for each dependency before it is selected/pinned.
 4. T6 static schema validation needs the separate written owner authorization requested in issue #4.

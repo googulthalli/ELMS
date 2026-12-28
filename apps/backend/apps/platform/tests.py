@@ -13,9 +13,10 @@ from config import settings
 class SettingsSafetyTests(SimpleTestCase):
     def test_local_default_is_development_only(self):
         self.assertTrue(settings.DEBUG)
-        self.assertEqual(
+        self.assertNotEqual(
             settings.SECRET_KEY, "local-only-not-a-production-secret"
         )
+        self.assertTrue(settings.SECRET_KEY)
 
     def test_explicit_false_requires_secret_key(self):
         with patch.dict(os.environ, {"DJANGO_DEBUG": "false", "DJANGO_SECRET_KEY": ""}):

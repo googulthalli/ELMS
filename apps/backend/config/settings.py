@@ -10,8 +10,25 @@ from django.core.exceptions import ImproperlyConfigured
 BASE_DIR = Path(__file__).resolve().parent.parent
 _LOCAL_DEVELOPMENT_SECRET = "local-only-not-a-production-secret"
 
-DEBUG = os.environ.get("DJANGO_DEBUG", "true").strip().lower() in {"1", "true", "yes"}
-SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "")
+
+def _env_flag(name: str, default: bool) -> bool:
+    """Read an explicit boolean environment variable without truthy typos."""
+    value = os.environ.get(name)
+    if value is None:
+        return default
+
+    normalized = value.strip().lower()
+    if normalized in {"1", "true", "yes"}:
+        return True
+    if normalized in {"0", "false", "no"}:
+        return False
+    raise ImproperlyConfigured(f"{name} must be set to a boolean value.")
+
+
+# Safe for an ordinary local checkout; CI sets this explicitly. Production-like
+# environments must explicitly set DJANGO_DEBUG=false.
+DEBUG = _env_flag("DJANGO_DEBUG", default=True)
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "").strip()
 
 if not SECRET_KEY:
     if not DEBUG:
@@ -119,8 +136,14 @@ X_FRAME_OPTIONS = "DENY"
 
 # Deployment-specific proxy, HTTPS, HSTS, host, email and secret settings
 # must be finalized against the selected hosting/reverse-proxy architecture.
-SECURE_SSL_REDIRECT = (
-    os.environ.get("DJANGO_SECURE_SSL_REDIRECT", "false").strip().lower()
-    in {"1", "true", "yes"}
-)
-SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_SECURE_HSTS_SECONDS", "0"))
+SECURE_SSL_REDIRECT = _env_flag("DJANGO_SECURE_SSL_REDIRECT", default=False)
+try:
+    SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_SECURE_HSTS_SECONDS", "0"))
+except ValueError as exc:
+    raise ImproperlyConfigured(
+        "DJANGO_SECURE_HSTS_SECONDS must be a non-negative integer."
+    ) from exc
+if SECURE_HSTS_SECONDS < 0:
+    raise ImproperlyConfigured(
+        "DJANGO_SECURE_HSTS_SECONDS must be a non-negative integer."
+    )

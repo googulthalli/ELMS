@@ -1,129 +1,110 @@
-# D-01 — Application repository and runtime owner intake
+# D-01 — KVR Studies implementation baseline within ELMS
 
-**Status:** BLOCKED — owner decision required  
+**Status:** PARTIALLY RESOLVED — canonical repository confirmed; implementation baseline remains to be established  
 **Tracking issue:** [ELMS #5](https://github.com/googulthalli/ELMS/issues/5)  
-**Repository:** `googulthalli/ELMS` (specification, governance and skills repository)  
+**Engineering repository:** `googulthalli/ELMS`  
+**Product/application name:** **KVR Studies**  
+**Applications in scope:** KVR Studies web application and Android application  
 **Working branch:** `audit/d01-owner-intake-and-current-state-2026-12-28`  
 **Base branch:** `research/learnyst-competitor-product-features-2026-12-27`  
-**Base HEAD:** `e61a911fc5d2315ec1b666043341b72eaad8ae9f`  
-**Purpose:** Make the unresolved owner decision explicit and collect only the minimum information needed to start source-repository discovery. This document does not choose a stack or authorize app implementation.
+**Base HEAD:** `e61a911fc5d2315ec1b666043341b72eaad8ae9f`
 
----
+## 1. Owner-confirmed project identity
 
-## 1. What is established
+The owner confirms that ELMS was created to build, test and ship both the KVR Studies web application and Android application. ELMS is the canonical engineering repository for this product.
 
-The ELMS research branch contains KVR product specifications, contracts, candidate stack guidance, P0 JSON fixtures and skills. In the repository tree inspected for this packet, no KVR application implementation, application-owned package manifest/lockfile, backend project, Android project, deployment configuration or implemented renderer entry point was identified.
+This resolves the earlier question about whether a separate canonical application repository should be found or created. **Do not ask the owner to identify another repository, and do not create a second application repository.**
 
-The KVR proposal deliberately keeps framework, runtime, database, package manager, cloud provider and tooling choices open until the actual application source and target surfaces are discovered. For example, FastAPI/Django, React/Next.js, Kotlin/Compose, PostgreSQL major, Python toolchain and Node package manager are candidates, not decisions.
+This is an owner-provided project-direction fact. It does not, by itself, prove that application code or a configured build pipeline is already present.
 
-**Do not infer that the application does not exist.** It may live in another repository or organization. The canonical repository has not yet been identified in the ELMS project record.
+## 2. Current source-backed repository state
 
-## 2. Required owner decision — choose exactly one route
+The repository source audit found KVR product specifications, contracts, candidate stack documentation, fixture inputs and the Universal Agentic Engineering Skills Pack. It did not identify an implemented web application, backend/API project, Android project, application package manifests/lockfiles, deployment configuration or renderer entry point in the audited tree.
 
-### Route A — Existing application repository (preferred where one already exists)
+Therefore distinguish:
 
-Provide:
-- Canonical GitHub repository URL.
-- Default branch.
-- Confirmation that the connected GitHub identity can read it, or identify the account/person who can grant read access.
-- Whether the repository contains web, backend, Android, renderer, or more than one of these.
+- **Purpose/ownership:** confirmed — ELMS is the engineering repository for KVR Studies.
+- **Implementation state:** not yet demonstrated by the audited source tree.
+- **Technology decisions:** not yet frozen; candidate choices in product documents are proposals, not selected stack.
+- **Delivery capability:** not yet demonstrated by a reproducible app build, test and release path.
 
-No credential, PAT, SSH private key, password or secret should be pasted into an issue or chat. Grant access through GitHub's normal repository permission controls.
+The absence of an implementation in the audited tree is not a reason to move the product elsewhere. It is the starting point for a controlled implementation baseline inside ELMS.
 
-### Route B — New application repository
+## 3. Remaining implementation-baseline inventory
 
-Explicitly state that a new KVR application repository should be created, and identify:
-- Intended owner/account or organization.
-- Desired repository name and visibility.
-- Who will administer it.
-- Whether the repository should begin empty or from an existing approved template.
+Inspect existing files and owner requirements before adding scaffolding. Record each decision with source evidence, rationale, alternatives, constraints and approval status.
 
-Selecting Route B is a consequential repository/ownership decision. This intake packet does not itself create that repository.
-
-## 3. Minimum discovery inventory
-
-For the selected repository, discovery will record values from source evidence—not from memory or proposals.
-
-| Surface | Evidence to identify |
+| Domain | Required baseline |
 |---|---|
-| Web frontend | Framework, language, runtime version, package manager, manifest and lockfile |
-| Backend/API | Language/framework/runtime, package manager, manifest/lockfile, API entry point |
-| Android | Native/cross-platform technology, Gradle/build wrapper or equivalent, JDK/SDK/API levels, supported device matrix |
-| Content model | Canonical owner of KVR content schema, versioning/migrations, validation boundary and compatibility policy |
-| Rendering | Import/publication-time renderer entry point, adapters, exact package manifests and asset/font ownership |
-| Quality | Existing CI workflows, build/lint/type/test/schema/security commands and current status |
-| Delivery | Dev/staging/prod deployment targets, environments, release process and rollback owner |
-| Operations | Data stores, object storage, backups/restore, observability, incident/support ownership |
+| Web application | Framework, language, rendering/SSR model, runtime, package manager, manifest and lockfile |
+| Backend/API | Language/framework/runtime, API style, authentication boundary, package manager, manifest and lockfile |
+| Android | Native/cross-platform approach, Gradle/build wrapper, JDK/SDK, Kotlin/Compose or alternative, minimum/target API and device matrix |
+| Shared architecture | Monolith/module boundaries, web/API/mobile contracts and deployment topology |
+| Canonical content model | Schema owner, source representation, schema versioning, validation, migrations and compatibility policy |
+| Rendering | KaTeX/MathML handling, Matplotlib use, KVR SVG renderer entry point, import/publication-time boundary, generated asset ownership |
+| Data | Database choice/version, migrations, backup/restore, object storage and retention |
+| Quality | CI workflows, format/lint/type/test/schema/security checks, build commands and test data policy |
+| Delivery | Development/staging/production targets, release artifacts, signing, deployment, rollback and release owner |
+| Operations | Secrets, observability, incident/support ownership, SLOs, RPO/RTO and cost constraints |
+| Accessibility/localization | Web and Android accessibility acceptance, Telugu/English content, font and shaping strategy |
 
-For each item, record the file path, exact ref/commit, relevant line or manifest evidence and whether it is verified, absent, inferred or still unknown.
+Do not promote FastAPI/Django, React/Next.js, Kotlin/Compose, PostgreSQL majors, Node/Python releases or any package candidate to an approved decision solely because it appears in an ELMS proposal.
 
-## 4. Discovery acceptance gate
+## 4. Evidence rules
 
-D-01 can be marked resolved only when all are true:
+For every material finding, record:
+- repository path and exact branch/ref;
+- full commit SHA inspected;
+- manifest/configuration line or source location;
+- verified / absent / inferred / owner-confirmed / proposed / not decided status;
+- command and environment for any executed check, including exit code and artifact identity.
 
-1. The canonical application repository is named, or Route B is explicitly selected with owner/visibility/name.
-2. The required read access is confirmed.
-3. Discovery records the default branch and exact audited HEAD SHA.
-4. Actual web/backend/Android runtimes, package managers, manifests, lockfiles, CI commands and deployment targets are inventoried; genuinely absent surfaces are recorded as absent rather than guessed.
-5. Canonical schema, rendering and asset ownership boundaries are identified or explicitly left as named owner decisions.
-6. A concise source-backed implementation baseline is linked from Issue #5.
-7. No stack candidate is silently promoted to an approved decision.
+An owner statement establishes product intent and authority; source inspection establishes what is implemented. Do not conflate them.
 
-D-01 completion does not approve the product requirements, select dependencies, approve hosting, authorize production work or authorize T6 Phase B.
+## 5. Controlled implementation sequence
 
-## 5. Work sequence after the decision
+1. **Baseline inventory:** inspect the full ELMS tree, branches, instructions, manifests, lockfiles, workflows, tests, release assets and deployment configuration.
+2. **Requirements reconciliation:** map the KVR Studies web and Android user journeys and MVP 0 scope to concrete system capabilities.
+3. **Architecture decision:** compare the smallest maintainable web/backend/Android architecture against budget, owner capacity, Telugu content, accessibility and operational needs. Record proposed decisions in ADRs for owner acceptance where required.
+4. **Foundation slice:** after the required technology decisions are accepted, establish a reproducible development setup and the smallest vertical slice with real build/test evidence.
+5. **Web and Android increments:** implement independently verifiable features while freezing shared API/content contracts first.
+6. **Rendering and content pipeline:** implement authoring/import validation and publication-time rendering without placing expensive rendering on learner question-open paths.
+7. **Shipment readiness:** CI, security/privacy, accessibility, device/browser tests, signing, backups, observability, release/rollback and staged rollout evidence.
 
-1. Read-only repository discovery: repository identity, branch, worktree, instructions, manifests, lockfiles, source modules, CI and deploy configuration.
-2. Build a source-backed system map and dependency/runtime compatibility matrix.
-3. Compare the observed implementation against the KVR product/content contracts; report gaps without rewriting the app to fit a speculative architecture.
-4. Identify the smallest low-risk vertical shipment slice and define acceptance tests at its real entry point.
-5. Complete T5 against actual runtime/distribution targets, including exact artifacts, integrity, licences, transitive/native dependencies and asset rights.
-6. Prepare T6 Phase B plan against the real renderer entry point. Execution remains separately gated.
+Keep each increment reviewable and reversible. Do not build a broad platform scaffold before the stack and first vertical slice are grounded.
 
-## 6. Explicit non-goals and safety boundary
+## 6. D-01 acceptance gate
 
-This is a documentation/intake increment only. It does not:
-- create, rename, migrate or transfer an application repository;
-- write application source, runtime manifests, dependency locks or migrations;
-- install or download packages or execute package lifecycle scripts;
-- run renderers, builds, tests or smoke checks;
-- modify CI/workflows, branch protection, CODEOWNERS, secrets, environments or permissions;
-- provision cloud resources or deploy;
-- approve product scope, framework, database, package manager, provider or dependencies;
-- authorize T6 Phase B.
+D-01 may be closed when:
+1. ELMS is recorded as the canonical KVR Studies engineering repository (owner-confirmed — satisfied).
+2. The current implementation baseline is inventoried against an exact branch/HEAD.
+3. Web, backend and Android stack/runtime/package-manager decisions are recorded as approved or explicitly deferred with an owner and decision date.
+4. Canonical schema, renderer and asset boundaries are defined or assigned as explicit open decisions.
+5. Reproducible build/test entry points and delivery targets are identified or their creation is approved as the next implementation slice.
+6. The evidence-backed baseline and unresolved owner decisions are linked from Issue #5.
 
-## 7. Current related gate status (snapshot)
+Closing D-01 does not automatically approve dependencies, hosting costs, production deployment or T6 Phase B.
 
-- D-01 / Issue #5: OPEN — owner repository/runtime decision missing.
-- T5 / Issue #3: NOT COMPLETE — evidence gaps remain, and final dependency assessment depends on actual target runtime and distribution surfaces.
-- T6 / Issue #4: Phase A fixture authoring exists; Phase B remains separately authorization-gated.
-- Validator: source is present, but this session did not execute it; current result is NOT RUN, not pass or fail.
-- PR #1: remains owner-controlled; this packet does not change its state or merge authority.
+## 7. Separate gates that remain
 
----
+- **T5 / Issue #3:** NOT COMPLETE. Exact dependency, transitive/native, integrity, font and licence evidence must be completed against the selected implementation and distribution targets.
+- **T6 / Issue #4:** Phase A fixture authoring exists. Phase B execution remains separately authorization-gated.
+- **Skills validator:** current execution result remains NOT RUN in this audit; a pinned local checkout and exact run evidence are required.
+- **CI/governance:** do not claim checks exist or pass until verified from live workflows and runs. Any governance change must follow applicable repository authorization/review requirements.
 
-**Owner response template**
+## 8. Owner-confirmed direction and remaining decisions
 
-```text
-D-01 decision: ROUTE A / ROUTE B
+Confirmed:
+- Repository: `googulthalli/ELMS`.
+- Product: KVR Studies.
+- Targets: web application and Android application.
+- Purpose: build, test and ship.
 
-If ROUTE A:
-Repository URL:
-Default branch:
-Read access confirmed by:
-Contains: web / backend / Android / renderer / other:
-Known deployment target(s):
+Still to be established from requirements/source evidence and approved where required:
+- exact web/backend/Android frameworks and runtimes;
+- package managers and lock policies;
+- database and hosting/deployment targets;
+- canonical schema and renderer ownership;
+- first vertical shipment slice and acceptance criteria.
 
-If ROUTE B:
-Owner account/organization:
-Repository name:
-Visibility:
-Administrator:
-Empty repo or approved template:
-
-Known stack details (optional; source discovery will verify):
-Web:
-Backend:
-Android:
-Schema owner:
-```
+**This document supersedes the prior Route A / Route B framing.** No separate application-repository decision is outstanding.

@@ -23,14 +23,14 @@ class SettingsSafetyTests(SimpleTestCase):
                 ImproperlyConfigured,
                 "DJANGO_SECRET_KEY must be set when DJANGO_DEBUG is false.",
             ):
-                _load_settings_in_subprocess()
+                _load_settings_in_subprocess(os.environ)
 
     def test_explicit_false_accepts_secret_key(self):
         with patch.dict(
             os.environ,
             {"DJANGO_DEBUG": "false", "DJANGO_SECRET_KEY": "test-only-secret"},
         ):
-            loaded = _load_settings_in_subprocess()
+            loaded = _load_settings_in_subprocess(os.environ)
         self.assertFalse(loaded["DEBUG"])
         self.assertEqual(loaded["SECRET_KEY"], "test-only-secret")
         self.assertTrue(loaded["SESSION_COOKIE_SECURE"])
@@ -45,7 +45,7 @@ class SettingsSafetyTests(SimpleTestCase):
                 ImproperlyConfigured,
                 "DJANGO_SECRET_KEY must be set when DJANGO_DEBUG is false.",
             ):
-                _load_settings_in_subprocess()
+                _load_settings_in_subprocess(os.environ)
 
     def test_empty_allowed_hosts_fails_closed(self):
         with patch.dict(
@@ -56,7 +56,7 @@ class SettingsSafetyTests(SimpleTestCase):
                 ImproperlyConfigured,
                 "DJANGO_ALLOWED_HOSTS must contain at least one host.",
             ):
-                _load_settings_in_subprocess()
+                _load_settings_in_subprocess(os.environ)
 
     def test_invalid_debug_value_fails_closed(self):
         with patch.dict(
@@ -66,7 +66,7 @@ class SettingsSafetyTests(SimpleTestCase):
             with self.assertRaisesMessage(
                 ImproperlyConfigured, "DJANGO_DEBUG must be set to a boolean value."
             ):
-                _load_settings_in_subprocess()
+                _load_settings_in_subprocess(os.environ)
 
     def test_ssl_redirect_boolean_is_validated(self):
         with patch.dict(
@@ -80,7 +80,7 @@ class SettingsSafetyTests(SimpleTestCase):
                 ImproperlyConfigured,
                 "DJANGO_SECURE_SSL_REDIRECT must be set to a boolean value.",
             ):
-                _load_settings_in_subprocess()
+                _load_settings_in_subprocess(os.environ)
 
     def test_hsts_must_be_a_non_negative_integer(self):
         for value in ("abc", "-1"):
@@ -89,10 +89,10 @@ class SettingsSafetyTests(SimpleTestCase):
                 {"DJANGO_DEBUG": "true", "DJANGO_SECURE_HSTS_SECONDS": value},
             ):
                 with self.assertRaises(ImproperlyConfigured):
-                    _load_settings_in_subprocess()
+                    _load_settings_in_subprocess(os.environ)
 
 
-def _load_settings_in_subprocess():
+def _load_settings_in_subprocess(overrides):
     """Import settings in a fresh interpreter to avoid module-cache leakage."""
     script = (
         "import json; from config import settings; "
@@ -113,6 +113,11 @@ def _load_settings_in_subprocess():
         "DJANGO_SECURE_HSTS_SECONDS",
     ):
         env.pop(name, None)
+    env.update({
+        name: value
+        for name, value in overrides.items()
+        if name.startswith("DJANGO_")
+    })
     env["PYTHONPATH"] = str(Path(__file__).resolve().parents[2])
     result = subprocess.run(
         [sys.executable, "-c", script],

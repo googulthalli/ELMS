@@ -1,56 +1,83 @@
-# D-01 Live State Audit — 2026-12-28
+# D-01 Live State Audit — owner clarification incorporated
 
 **Repository:** `googulthalli/ELMS`  
+**Product:** KVR Studies (web + Android)  
 **Working branch:** `audit/d01-owner-intake-and-current-state-2026-12-28`  
 **Base branch:** `research/learnyst-competitor-product-features-2026-12-27`  
 **Base HEAD audited:** `e61a911fc5d2315ec1b666043341b72eaad8ae9f`  
-**Working commit:** `1d58b9a2cfbe785cc7ef1fa8ec1c4518b1390e32`  
-**Scope:** live GitHub metadata and repository source inspection; no local test/build execution.
+**Audit scope:** live GitHub metadata, repository source reads and owner-provided project clarification. No local build/test execution.
 
-## Findings
+## 1. Corrected project identity
 
-| Surface | Live observation | Disposition |
+**Owner-confirmed:** ELMS is the engineering repository created for building, testing and shipping the KVR Studies web application and Android application.
+
+This replaces the earlier assumption that ELMS was only a specification/governance repository and that a separate application repository still needed to be identified. Do not create or request a second repository as the default next step.
+
+Owner confirmation establishes repository purpose and project ownership intent. It does not prove the current codebase already contains web/backend/Android implementation or a build/release pipeline.
+
+## 2. Live repository and PR facts at audit time
+
+| Surface | Observation | Status |
 |---|---|---|
-| Repository identity | Public `googulthalli/ELMS`; default branch `main`; connector reports admin/push/maintain permissions for the connected identity | VERIFIED |
-| `main` | `7bc6daeea484d91a2ad0d8eb0d171aac1a7f08af` | VERIFIED |
-| Research branch | `e61a911fc5d2315ec1b666043341b72eaad8ae9f` at PR #8 base / latest compare | VERIFIED |
-| PR #8 | OPEN, DRAFT, MERGEABLE; `audit/round8-post-merge-state-correction-2026-12-28` → research; head `7462b12f85a203d92c3c82d0be1244a51f279aae`; 2 commits, 2 files | VERIFIED; left untouched |
-| PR #7 | MERGED; head `95e253287ef9650b573903f40a047ba00e60fa86`; merge commit `e61a911fc5d2315ec1b666043341b72eaad8ae9f` | VERIFIED |
-| PR #1 | OPEN, DRAFT, UNMERGED; research → main; head `e61a911fc5d2315ec1b666043341b72eaad8ae9f`; 105 commits, 25 files | VERIFIED; no merge/readiness mutation |
-| Research vs main | GitHub compare reports 105 ahead / 0 behind | VERIFIED |
-| D-01 / Issue #5 | OPEN; asks owner to identify existing app repository or explicitly choose new repository, plus stack/build/CI/deploy/schema/access facts | BLOCKED pending owner response |
-| Skills path | `.agents/skills/` exists on research branch; not at `main` root at the path previously attempted | VERIFIED path correction |
-| Skill validator source | `docs/agent-skills/scripts/validate_skills.py` exists on research; current contents implement structural checks and optional trigger-eval structure | SOURCE READ; EXECUTION NOT RUN |
-| CI workflows | Workflow-list endpoint was rejected by the GitHub fetch adapter; prior repository audit states none, but this session did not successfully retrieve the workflow listing | NOT REVERIFIED in this session |
-| Rulesets | Active repository ruleset metadata exists; administrative detail/branch protection was not fully retrieved in this session | PARTIAL; do not infer current protection details |
-| T5 / Issue #3 | OPEN; licence/integrity/native/transitive/font/runtime evidence remains incomplete | NOT COMPLETE |
-| T6 / Issue #4 | OPEN; Phase B explicitly requires separate owner authorization | BLOCKED |
+| Repository | Public `googulthalli/ELMS`; default branch `main` | VERIFIED |
+| Main HEAD | `7bc6daeea484d91a2ad0d8eb0d171aac1a7f08af` | VERIFIED |
+| Research HEAD / PR #8 base | `e61a911fc5d2315ec1b666043341b72eaad8ae9f` | VERIFIED |
+| PR #8 | OPEN / DRAFT; branch `audit/round8-post-merge-state-correction-2026-12-28` → research; head `7462b12f85a203d92c3c82d0be1244a51f279aae`; 2 files | VERIFIED; untouched |
+| PR #7 | MERGED; head `95e253287ef9650b573903f40a047ba00e60fa86`; merge `e61a911fc5d2315ec1b666043341b72eaad8ae9f` | VERIFIED |
+| PR #1 | OPEN / DRAFT / UNMERGED; research → main; head `e61a911fc5d2315ec1b666043341b72eaad8ae9f`; 105 commits / 25 files | VERIFIED; untouched |
+| Research vs main | 105 ahead / 0 behind | VERIFIED |
+| PR #9 | OPEN / DRAFT; this D-01 documentation PR | VERIFIED at initial creation; refresh metadata after this amendment |
 
-## Why D-01 is still a genuine blocker
+## 3. Implementation inventory finding
 
-The repository contains product contracts and candidate technology guidance, but candidates are not evidence of actual implementation choices. The checked-in proposal explicitly says the app repository, actual package managers, lockfiles, runtimes and deployment targets must be inspected before final selection. Selecting FastAPI vs Django, React/Next.js vs server-rendered web, Kotlin/Compose vs an existing Android project, Python/Node versions, database major, or lock strategy from these candidates alone would convert a proposal into an unsupported architecture decision.
+The audited ELMS tree contains product requirements/specifications, architecture candidates, schemas/contracts, fixture inputs and engineering skills. The inspection did not identify an implemented KVR web frontend, backend/API source project, Android application project, application package manifest/lockfile, deployment configuration or renderer entry point.
 
-Issue #5's only owner comment (ID `8131160351`) records corrected candidate-stack research and reinforces that owner decisions remain in sequence: app repo/runtime identification, requirements review, stack approval, then separate Phase B authorization. It does not name a canonical app repository or select creation of a new one. Thus D-01 remains open.
+Disposition:
+- Repository purpose: **OWNER-CONFIRMED**.
+- Application code presence: **NOT FOUND IN AUDITED TREE**.
+- Framework/runtime/package manager: **NOT SELECTED / NOT VERIFIED**.
+- Deployment and release pipeline: **NOT VERIFIED**.
+- Canonical content schema and renderer implementation: contract material exists; implementation ownership/entry points are **NOT VERIFIED**.
 
-## Validator analysis
+This means the next engineering work is a source-backed implementation baseline and architecture decision within ELMS—not finding or creating another repository.
 
-The current validator is Python-standard-library-only source. It:
-- defaults to `.agents/skills`;
-- checks each non-hidden skill directory's `SKILL.md`, frontmatter/name/metadata, required headings and minimum body length;
-- rejects symlinks within skill directories;
-- optionally validates positive and negative trigger-evaluation cases if `--evals` is passed.
+## 4. Validator
 
-The source alone cannot establish current results. The container used for this audit has no ELMS checkout, and the GitHub connector cannot execute a remote script. Therefore the only honest current status is **NOT RUN**. The previously reported 2/32 failures are a historical observation, not a fresh result. A successful rerun should be recorded against a pinned branch/head and exact Python version/command, with full stdout and exit code.
+The validator source is present at `docs/agent-skills/scripts/validate_skills.py` on the research branch. Its structural checks cover skill frontmatter/name/metadata, required headings, minimum body length and symlink rejection; optional evaluation-file checks validate trigger case structure and positive/negative coverage.
 
-## Scope and safety disposition
+The script was read but not run in this session. The container has no ELMS checkout and the GitHub connector does not execute a remote repository script. Current status: **NOT RUN**. Prior reports of 2 failing skills out of 32 are historical and must not be represented as current.
 
-No changes were made to `main`, the research branch, PR #1, PR #8, issues #3/#4/#5, branch protections, CI, CODEOWNERS, permissions, secrets, environments, dependencies or application code. No package was installed/downloaded; no build, renderer, tests, schema validation or smoke test was executed.
+## 5. CI, governance and evidence limitations
 
-The companion D-01 owner-intake packet at `docs/decisions/D-01_APPLICATION_REPOSITORY_AND_RUNTIME_OWNER_INTAKE.md` is a decision aid only. It does not create or authorize a new app repository.
+- The workflow-list endpoint was rejected by the GitHub fetch adapter in the preceding audit. Prior audit notes state there were no workflows, but this session did not successfully re-fetch the full workflow list; do not claim fresh CI absence/presence without a supported read.
+- Ruleset collection metadata was returned, but detailed current branch-protection enforcement was not fully inspected here.
+- PR #9's initial head had no workflow runs and no commit statuses when queried. Recheck after this amended head; empty statuses mean no reported check result, not pass.
 
-## Next actions
+## 6. Remaining D-01 decisions
 
-1. Owner supplies Route A (existing canonical repo URL/default branch/read access) or Route B (explicit new-repository decision with owner/name/visibility/admin/template).
-2. Once D-01 is resolved, run source-backed repository discovery and record exact stack, lockfiles, CI, deployment, schema and renderer ownership.
-3. Complete T5 against actual runtime and distribution targets.
-4. T6 Phase B remains a separate authorization gate; this document does not satisfy it.
+The repository-selection question is now resolved by owner confirmation. Remaining D-01 work is to record the actual implementation baseline and explicit technology decisions:
+1. Web frontend framework/runtime/package manager.
+2. Backend/API framework/runtime/package manager.
+3. Android technology, build tooling, JDK/SDK and device/API targets.
+4. Database, storage and hosting/deployment targets.
+5. Canonical KVR content schema, validation, versioning and migration ownership.
+6. Renderer implementation boundary, exact P0 dependencies and asset/font ownership.
+7. CI/build/test/security/accessibility commands and release/rollback process.
+8. First smallest independently verifiable shipment slice.
+
+Do not invent stack choices from candidate documents. Propose an evidence-backed architecture and record any decision requiring owner acceptance.
+
+## 7. T5 / T6 disposition
+
+- T5 / Issue #3: **NOT COMPLETE**. Final dependency compatibility and distribution assessment requires the actual selected runtime and platform targets.
+- T6 / Issue #4: **Phase B BLOCKED** by its separate explicit owner-authorization requirement. This clarification does not satisfy that gate.
+- No dependencies were installed or downloaded; no renderer, schema validator, test, build, smoke test, CI change, cloud provisioning or deployment was executed in this audit.
+
+## 8. Changed scope of D-01
+
+D-01 is now **PARTIALLY RESOLVED**:
+- Canonical engineering repository ELMS: owner-confirmed.
+- Product KVR Studies and web/Android targets: owner-confirmed.
+- Actual implementation baseline and technology/delivery decisions: still open.
+
+The former Route A / Route B separate-repository intake is withdrawn. The companion D-01 intake document has been revised to focus on implementation baseline discovery and architecture decisions inside ELMS.

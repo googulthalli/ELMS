@@ -1,3 +1,62 @@
+# CURRENT LIVE STATE — ROUND 20 (2026-12-28 UTC)
+
+> This checkpoint supersedes earlier round snapshots for current branch, PR, backend and S2 status. Historical records below are retained for provenance.
+
+- **Repository:** `googulthalli/ELMS` — canonical KVR Studies web + Android application repository.
+- **Working branch:** `audit/round20-live-s2-readiness-learnyst-delta-2026-12-28`
+- **Base / audited branch:** `research/learnyst-competitor-product-features-2026-12-27`
+- **Base SHA:** `0faed0a0c2b00473f82085bd60467172faee5574`
+- **Working head after Round-20 doc commits:** use PR #28 head metadata; do not treat this checkpoint as self-referential commit identity.
+- **Main:** `743d48e23d3725dcc33f38c6cfd8a79208ab07f1` (unchanged).
+- **Research HEAD at audit:** `0faed0a0c2b00473f82085bd60467172faee5574`; compare main...research: 50 ahead / 1 behind; merge base `9f6be54bdeb803cec3a6b59dff63e53e2fbe0dc8`.
+- **Current S2 branch finding:** `implementation/s2a-versioned-question-bank-foundation-2026-12-28` points to the same SHA as research; it has no independent S2 implementation commit.
+- **Current S2 tracker:** Issue #26 OPEN / BLOCKED on owner and technical contracts.
+
+## Round-20 outcome
+
+New report: `docs/audits/ROUND20_LIVE_S2_READINESS_AND_LEARNYST_DOCUMENTATION_DELTA_2026-12-28.md`.
+
+It refreshes the current backend/branch/PR baseline; documents the selected main-branch skills and the actual tool/runtime capability boundary; and deepens official Learnyst research on test resume and save edge cases, question-pool reuse, editorial import workflows, inconsistent import limits, grouped questions, review roles/audit, result metrics, bookmarks, timer/attempt policies, payment webhooks, public API/SSO evidence gaps and current pricing snapshot.
+
+Key correction: current official Learnyst maximum-limits page says 550 questions per mock test, 1,000 per Excel pool import and 1,000 per Word pool import, while its task-specific Word-to-pool guide says keep the document under 550 questions. Preserve this discrepancy; do not copy vendor limits into KVR.
+
+## Current backend and verification boundary
+
+PR #16 is CLOSED / MERGED to research at `a284b51bcef48b1cc8f4af376029d3d23ee20054`. Its tested code head was `35bfeea85270eee5dcb2e666fa55ba2e01fd6280`; latest recorded successful run for PR #23 was Actions `52230582488`, job `161517253803`, 12 tests, on exact S1a settings-safety head `ad6deebc6eb0d511bfec13d5f038a5a68f5a3e33`. This evidence does not cover learner features.
+
+The current recursive research tree has only `apps/backend/apps/platform` (health probes/tests) under the backend app directory. No question/content/catalogue app, question models, learner identity/API, attempt or scoring endpoints exist yet.
+
+The connected environment here has GitHub read/write and public web research, but no mounted ELMS checkout, terminal/shell or repository test runner. Therefore no Django tests, migrations, build, Android build or application runtime check can be performed in this session. GitHub's file-contents API is not an acceptable substitute for executing and testing schema/application code.
+
+## Applied repository skills
+
+Round-20 explicitly read and applied the following `main/.agents/skills` procedures; see the report's skill SHA table: repository discovery, engineering orchestration, runtime discovery, product discovery, specification contracts, domain modelling, task planning, TDD, incremental implementation, verification, code review, security/privacy, source-control governance, dependency evaluation, research-source verification and migration safety. Skill files are guidance, not automatic host-loader or execution evidence.
+
+## Current gate disposition
+
+- S2 / Issue #26: OPEN / BLOCKED; first exam and question types, attempt/retake, timer/expiry/pause, scoring, result release, identity, editorial/language, privacy/minor and accessibility decisions remain open.
+- D-01 / Issue #5: OPEN.
+- T5 / Issue #3: NOT COMPLETE.
+- T6 / Issue #4 Phase B: BLOCKED by its exact authorization phrase and T5 prerequisites.
+- Governance / Issue #14: OPEN; owner/admin ruleset action required.
+- sqlparse / Issue #17: OPEN residual maintenance risk.
+- PostgreSQL/hosting/backup/restore, Android toolchain/minSdk/device matrix: OPEN.
+- Real learner data, production payments, deployment and public release: NOT AUTHORIZED.
+
+## Round-20 branch/provenance and review
+
+- Repository: `googulthalli/ELMS`
+- Working branch: `audit/round20-live-s2-readiness-learnyst-delta-2026-12-28`
+- Base/audited branch: `research/learnyst-competitor-product-features-2026-12-27` @ `0faed0a0c2b00473f82085bd60467172faee5574`
+- Changed paths:
+  1. `docs/audits/ROUND20_LIVE_S2_READINESS_AND_LEARNYST_DOCUMENTATION_DELTA_2026-12-28.md`
+  2. `docs/audits/UNIFIED_ENGINEERING_EXECUTION_HANDOFF_2026-12-28.md` (this checkpoint)
+- Documentation-only draft PR. No code/dependency/CI/governance/deployment changes.
+- No local linter or app checks were run; the handoff report states limitations explicitly.
+- No direct main write, no PR #1 merge, no old-base PR retarget/rebase or merge.
+
+---
+
 # CURRENT LIVE STATE — ROUND 18 (2026-12-28 UTC)
 
 > This top-of-file checkpoint supersedes the historical Round-16/Round-17 PR and branch state below. Historical records are retained for provenance; do not treat them as current without rechecking live GitHub.

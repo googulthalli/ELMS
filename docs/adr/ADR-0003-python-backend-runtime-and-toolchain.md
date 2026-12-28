@@ -27,11 +27,19 @@ Django 5.2 LTS has extended support through April 2028, but mainstream support e
 
 ## Dependency and security posture
 
+### Resolved S1a dependency graph
+
+The CI-generated lock resolves these packages only: Django 6.1.4, djangorestframework 3.18.3, asgiref 3.14.0, sqlparse 0.6.1 and tzdata 2026.6. All distributions in uv.lock have SHA-256 hashes. The CI artifact ZIP SHA-256 was 7b436cff5944689c8746e255d4f4d8b4331e778b0603aff28745cea78e3c8a27; the extracted uv.lock SHA-256 is d2a17dbce8579d8f37b653c5cafc487b67316fc4c90af215f302e5a02c0ed440.
+
+**Accepted dependency risk — sqlparse:** Django requires sqlparse. The locked 0.6.1 release is the final release and its maintainer has ended active maintenance. It fixes the known 2026 advisories affecting versions through 0.6.0, including CVE-2026-112307; however, no future fixes are planned. S1a does not expose SQL parsing/formatting to user-controlled input and application SQL must use Django ORM/parameterized queries. Reassess this transitive dependency at each Django upgrade and before any feature that parses or formats untrusted SQL. This is a documented residual risk, not a claim that the dependency is actively maintained.
+
+
 - Django and DRF are BSD-3-Clause; uv is MIT OR Apache-2.0.
 - Exact direct package identities are Django and djangorestframework from PyPI.
 - Django 6.1.4 is the patched December 2026 security release. S1a does not enable django.contrib.gis, RasterField, user uploads or GIS drivers.
 - DRF 3.18.3 has PyPI provenance metadata. Django publisher/licence metadata and upstream security notes are linked below.
 - uv 0.13.12 distribution checksums are verified by the pinned setup-uv action's known-checksum manifest. The action itself is pinned to a full commit SHA.
+- asgiref 3.14.0 is published under the Django Software Foundation PyPI project owner; PyPI shows no Trusted Publishing provenance for this release. sqlparse 0.6.1 has no PyPI provenance. tzdata 2026.6 has PyPI-verified GitHub Actions provenance. The lock hashes protect integrity but do not replace publisher/provenance review.
 - CI has contents: read, uses pull_request (not pull_request_target), disables checkout credential persistence and receives no application secrets.
 - Transitive licence/vulnerability review remains part of the release gate. Bootstrap CI does not approve the full production dependency supply chain.
 
@@ -69,6 +77,8 @@ No learner identity, catalogue, question bank, entitlement, attempt, answer, sco
 - Django package metadata: https://pypi.org/project/Django/6.1.4/
 - DRF compatibility and provenance: https://www.django-rest-framework.org/ and https://pypi.org/project/djangorestframework/3.18.3/
 - uv releases and pinned checksum manifest: https://github.com/astral-sh/uv/releases and https://github.com/astral-sh/setup-uv/blob/36300bab3f61b84e19f32b6bd26b7897f3c7e951/src/download/checksum/known-checksums.json
+- Resolved transitive package metadata: https://pypi.org/project/asgiref/3.14.0/, https://pypi.org/project/sqlparse/0.6.1/, https://pypi.org/project/tzdata/2026.6/
+- sqlparse maintenance notice and 0.6.1 security fixes: https://sqlparse.readthedocs.io/en/stable/changes.html; https://osv.dev/vulnerability/GHSA-xmww-55xg-h3vc; https://osv.dev/vulnerability/GHSA-f2ff-p2ww-7p4p
 - uv lockfile behavior: https://docs.astral.sh/uv/concepts/projects/sync/
 - PostgreSQL support policy: https://www.postgresql.org/support/versioning/
 - GitHub Actions security: https://docs.github.com/en/actions/security-for-github-actions/security-guides/automatic-token-authentication and https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions

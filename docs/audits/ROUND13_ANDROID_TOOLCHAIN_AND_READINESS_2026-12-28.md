@@ -28,80 +28,92 @@ As of the live repository inspection on 2026-12-28:
 
 ## 3. Official Android toolchain evidence
 
-Evidence was retrieved from official Android Developers pages on 2026-12-28 UTC. These are compatibility observations, not an approved final project pin set.
+Evidence was retrieved from official Android Developers, Kotlin and Gradle documentation on 2026-12-28 UTC. Compatibility is version-specific; this table is a candidate, not a claim that a real Android project has compiled.
 
 ### 3.1 Android Gradle Plugin 9.4.0
 
 Official release notes: https://developer.android.com/build/releases/agp-9-4-0-release-notes
 
-The AGP 9.4.0 release notes state:
+AGP 9.4.0 compatibility table:
 
-| Component | Minimum / default listed by AGP 9.4.0 | Meaning |
-|---|---:|---|
-| Gradle | 9.6.0 | Wrapper must use a compatible Gradle release |
-| JDK | 17 | AGP build execution requires JDK 17 |
-| SDK Build Tools | 36.0.0 | Build-tools baseline |
-| NDK | Not required by default; documented default 28.2.13676358 | Do not add NDK unless a native dependency requires it |
-| Maximum supported Android API level | 37 | This is not the app's minSdk |
+| Component | Version |
+|---|---:|
+| AGP | 9.4.0 |
+| Gradle minimum/default | 9.6.0 |
+| JDK | 17 |
+| SDK Build Tools | 36.0.0 |
+| NDK | Not required by default; documented default 28.2.13676358 |
+| Maximum supported Android API | 37 |
+| Kotlin Gradle Plugin default listed by AGP notes | 2.2.10 |
 
-Official compatibility table: https://developer.android.com/build/releases/about-agp
+Official AGP compatibility source: https://developer.android.com/build/releases/about-agp
 
-AGP 9.4 is therefore a reasonable candidate for a new project as of this observation, but not selected solely because it is the newest listed release. Confirm Kotlin/Compose plugin compatibility and IDE support at implementation time. Consider whether a slightly older stable AGP offers a lower-risk compatibility surface if required plugins lag.
+Android Studio compatibility table lists Quail 4 (2026.1.4) and Rabbit 1 (2026.2.1) as supporting AGP through 9.4. This is IDE compatibility, not a requirement to select either IDE for CI.
 
-### 3.2 Gradle wrapper and JDK
+### 3.2 Kotlin version choice — do not select the latest language line without the matching Gradle/AGP pair
 
-Candidate baseline if AGP 9.4.0 is selected:
+Official Kotlin release process: https://kotlinlang.org/docs/releases.html
 
-- Gradle Wrapper 9.6.0.
-- JDK 17 for Gradle/AGP execution.
-- Pin exact distribution and checksum verification in `gradle-wrapper.properties` / wrapper validation policy.
-- Do not rely on a developer's globally installed Gradle.
-- Record the exact Gradle distribution SHA-256 using official Gradle distribution checksum sources.
-- CI must use the wrapper committed to the repository.
+- Kotlin 2.5.0 was released 2026-12-02 and is the latest stable language release at this observation.
+- Kotlin 2.5.20-Beta1, released 2026-12-22, is an Early Access Preview and is not a stable production selection.
+- Kotlin 2.4.10 is a bug-fix release from 2026-07-14.
 
-The AGP compatibility table is the authority for AGP-to-Gradle pairing; avoid substituting an independently latest Gradle version.
+The official Android AGP 9.4 compatibility page shows an example using:
+```kotlin
+plugins {
+    id("com.android.application") version "9.4.0" apply false
+    id("org.jetbrains.kotlin.android") version "2.4.10" apply false
+}
+```
 
-### 3.3 Kotlin and Compose compatibility
+The current Gradle compatibility matrix lists Kotlin 2.5.0 as requiring Gradle 9.9.0 (and Kotlin 2.4.21 as requiring Gradle 9.9.0). AGP 9.4.0 requires Gradle 9.6.0. Therefore, do **not** combine Kotlin 2.5.0 with AGP 9.4.0 / Gradle 9.6.0 and claim the tuple is verified.
 
-Do not guess Kotlin, Compose compiler plugin, Compose BOM or AndroidX library versions from a version number mentioned in a previous report.
+Official Gradle compatibility matrix: https://docs.gradle.org/current/userguide/compatibility.html
 
-Before creating the project, retrieve the current official:
-- Kotlin Gradle plugin release notes and compatibility table.
-- Compose Compiler Gradle plugin requirements for the exact Kotlin line.
-- Compose BOM release mapping.
-- AndroidX Activity, Lifecycle, Navigation and test library compatibility as actually required by the selected architecture.
-- Android Studio stable channel compatibility for the selected AGP and Kotlin.
+**Conservative candidate tuple for an initial AGP 9.4 project:**
+- AGP 9.4.0
+- Gradle 9.6.0
+- JDK 17
+- Kotlin Gradle Plugin 2.4.10 (the Android AGP 9.4 official example)
+- Compose compiler Gradle plugin at the **same Kotlin version** (2.4.10), as the official Compose setup says the compiler plugin is available from Kotlin 2.0+ and is versioned with the Kotlin Gradle plugin.
 
-The Compose compiler plugin must follow the official Kotlin/Compose compatibility model for the exact selected Kotlin version. The Compose BOM aligns supported Compose library versions; it does not version the Kotlin compiler, AGP, Gradle, Android Gradle plugin, or every AndroidX library. Keep those pins explicit.
+This tuple is source-supported for planning but still needs a real clean Gradle sync/build and exact plugin compatibility verification before accepted ADR pins. Alternative: use a Gradle 9.9.0-compatible AGP version only after the Android compatibility table confirms that pairing. Do not independently upgrade Gradle beyond an AGP's tested minimum and assume it works.
 
-Primary sources:
-- https://developer.android.com/develop/ui/compose/bom
-- https://developer.android.com/develop/ui/compose/compiler
-- https://kotlinlang.org/docs/gradle-configure-project.html
-- https://developer.android.com/studio/releases
+Compose compiler plugin official setup: https://developer.android.com/develop/ui/compose/setup-compose-dependencies-and-compiler
 
-**Status:** Kotlin/Compose exact pins NOT SELECTED in this addendum. A fresh check at the point of implementation is mandatory.
+### 3.3 Compose BOM remains unresolved
 
-### 3.4 Google Play target API policy is not minSdk
+Official Compose BOM: https://developer.android.com/develop/ui/compose/bom
 
-Google Play policy source: https://support.google.com/googleplay/android-developer/answer/16561298
+The BOM controls aligned Compose library versions; it does not pin the Kotlin compiler, AGP, Gradle, JDK or every AndroidX library. This audit did not independently verify a specific Compose BOM release against the candidate AGP 9.4 / KGP 2.4.10 / Gradle 9.6 tuple. **Do not insert a guessed BOM number into a version catalog.** Recheck the official BOM release mapping at S1b implementation and build-test the candidate.
 
-The current official policy page accessed 2026-12-28 states that new apps and app updates must target an Android API level within one year of the latest major Android release. The Play Console Help policy page surfaced Android 16 / API 36 as the current target for new apps and updates.
+### 3.4 Android Studio
 
-Important distinction:
+Official compatibility page: https://developer.android.com/build/releases/about-agp
 
-- `targetSdk` is a Play/platform behavior and submission-policy setting.
-- `minSdk` is the lowest Android API level the app supports.
-- The AGP maximum tested API level is yet another independent build-tool compatibility property.
+The current table identifies:
+- Quail 4 (2026.1.4): AGP 7.1–9.4.
+- Rabbit 1 (2026.2.1): AGP 7.1–9.4.
 
-Do not derive minSdk from Play target policy, AGP's maximum API, the current device in a developer's hand or an arbitrary common value.
+This indicates a compatible stable IDE line exists. The project must still document a concrete Android Studio version for developer setup; CI should use the Gradle wrapper and explicit JDK/SDK, not a GUI IDE.
 
-Before setting minSdk, the product owner must approve a supported-device matrix based on the actual KVR learner audience, Android distribution/device telemetry or credible audience research, device memory/storage constraints, browser/web parity requirements, and the support cost of old OS versions. This audience evidence is currently NOT VERIFIED in the repository.
+### 3.5 Play targetSdk is not minSdk
 
-### 3.5 Native dependency posture
+Official policy: https://support.google.com/googleplay/android-developer/answer/16561298
 
-Start with no NDK/native dependency. Add native components only where an evidenced feature requires them. For each native dependency, check ABI coverage, device compatibility, memory use, provenance, licence, security advisories, update cadence and Play packaging implications. Any PDF/math/image/GIS rendering library requires a separate T5 review; do not transitively pull renderer dependencies into the learner app by accident.
+Google Play's policy states that new apps and updates must target an API level within one year of the latest major Android release. The exact target API and submission deadline must be rechecked at submission time; the policy page's current rule does not itself make minSdk decision.
 
+Keep separate:
+- `compileSdk`: API surface used to compile.
+- `targetSdk`: runtime behavior/Play submission policy.
+- `minSdk`: oldest supported Android OS.
+- AGP maximum supported API: build-tool compatibility ceiling.
+
+The minSdk and device coverage for KVR are **NOT SELECTED** because the repository does not contain validated audience device telemetry or owner-approved supported-device scope. Do not invent it.
+
+### 3.6 Native dependency posture
+
+Begin without the NDK/native dependency. Add only when an evidenced capability requires it. Native dependencies require ABI, provenance, licence, security, memory, performance and redistribution review. Any PDF/math/image/GIS renderer dependency must remain outside the learner app unless separately justified and cleared through T5.
 ## 4. Recommended candidate baseline (not yet owner-ratified as exact pins)
 
 | Component | Candidate | Status | Gate before implementation |

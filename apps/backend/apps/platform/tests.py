@@ -36,6 +36,28 @@ class SettingsSafetyTests(SimpleTestCase):
         self.assertTrue(loaded["SESSION_COOKIE_SECURE"])
         self.assertTrue(loaded["CSRF_COOKIE_SECURE"])
 
+    def test_whitespace_only_secret_key_is_rejected_outside_development(self):
+        with patch.dict(
+            os.environ,
+            {"DJANGO_DEBUG": "false", "DJANGO_SECRET_KEY": "   "},
+        ):
+            with self.assertRaisesMessage(
+                ImproperlyConfigured,
+                "DJANGO_SECRET_KEY must be set when DJANGO_DEBUG is false.",
+            ):
+                _load_settings_in_subprocess()
+
+    def test_empty_allowed_hosts_fails_closed(self):
+        with patch.dict(
+            os.environ,
+            {"DJANGO_DEBUG": "true", "DJANGO_ALLOWED_HOSTS": ", ,"},
+        ):
+            with self.assertRaisesMessage(
+                ImproperlyConfigured,
+                "DJANGO_ALLOWED_HOSTS must contain at least one host.",
+            ):
+                _load_settings_in_subprocess()
+
     def test_invalid_debug_value_fails_closed(self):
         with patch.dict(
             os.environ,
@@ -82,6 +104,15 @@ def _load_settings_in_subprocess():
         "}))"
     )
     env = os.environ.copy()
+    for name in (
+        "DJANGO_DEBUG",
+        "DJANGO_SECRET_KEY",
+        "DJANGO_ALLOWED_HOSTS",
+        "DJANGO_CSRF_TRUSTED_ORIGINS",
+        "DJANGO_SECURE_SSL_REDIRECT",
+        "DJANGO_SECURE_HSTS_SECONDS",
+    ):
+        env.pop(name, None)
     env["PYTHONPATH"] = str(Path(__file__).resolve().parents[2])
     result = subprocess.run(
         [sys.executable, "-c", script],

@@ -6,7 +6,7 @@
 **Base / audited branch:** `research/learnyst-competitor-product-features-2026-12-27`  
 **Base / audited SHA:** `8950221ce6678e612112261c69ebd0e9aa5404ca`  
 **Default branch:** `main` @ `7bc6daeea484d91a2ad0d8eb0d171aac1a7f08af`  
-**Final working HEAD:** `e7ab9506cf62fb8e6a05d5cdf0a5da276735935c` (7 commits ahead / 0 behind base; 4 changed paths).
+**Initial PR head:** `c0a11412b10725a6e29f1c3fc529492db13cae5f`. Subsequent documentation-only commits were added on this same working branch; the current full HEAD and compare counts are authoritative in live [PR #15](https://github.com/googulthalli/ELMS/pull/15).
 
 ## What changed
 

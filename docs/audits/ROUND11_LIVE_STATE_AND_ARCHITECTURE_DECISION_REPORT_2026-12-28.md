@@ -37,7 +37,7 @@ These recommendations are recorded in [proposed ADR-0002](../adr/ADR-0002-propos
 |---|---|---|---|
 | Default | `main` | `7bc6daeea484d91a2ad0d8eb0d171aac1a7f08af` | Unchanged |
 | Product/spec integration | `research/learnyst-competitor-product-features-2026-12-27` | `8950221ce6678e612112261c69ebd0e9aa5404ca` | Current audited HEAD |
-| This report's working branch | `audit/round11-live-state-and-architecture-2026-12-28` | `e7ab9506cf62fb8e6a05d5cdf0a5da276735935c` | 7 commits ahead / 0 behind; 4 documentation paths |
+| This report's working branch | `audit/round11-live-state-and-architecture-2026-12-28` | Initial PR head `c0a11412b10725a6e29f1c3fc529492db13cae5f`; subsequent documentation commits are recorded in live PR #15 metadata | Isolated documentation proposal; compare counts are in PR #15 |
 
 GitHub compare `main...research` reports **135 commits ahead / 0 behind**, with 34 changed paths. The recursive tree response is not truncated and contains 151 entries: 104 blobs, 47 tree entries, zero submodules.
 

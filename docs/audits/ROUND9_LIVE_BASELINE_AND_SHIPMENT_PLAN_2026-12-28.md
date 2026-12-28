@@ -7,7 +7,7 @@
 **Working branch:** `audit/round9-live-baseline-and-shipment-plan-2026-12-28`
 **Base branch:** `research/learnyst-competitor-product-features-2026-12-27`
 **Base HEAD inspected:** `f37035f65bb99df96fcf5224f7084278cc1cdb03`
-**Protected integration branch:** `main` at `7bc6daeea484d91a2ad0d8eb0d171aac1a7f08af` at the latest repository metadata read.
+**Default branch:** `main` at `7bc6daeea484d91a2ad0d8eb0d171aac1a7f08af` at the latest branch read. The branch endpoint reports `protected: true`, while classic protection is disabled and a repository ruleset is active. Exact rule details are not fully retrieved in this round.
 **Scope of this change:** Read-only evidence snapshot and delivery planning only. No runtime, dependency, CI, cloud, permission, branch-rule or application source changes.
 
 > This report is a new timestamped snapshot. It does not rewrite prior audit history. Values are tied to the exact branch/commit above, not treated as timeless repository facts.
@@ -29,7 +29,7 @@ No package installs, renderer execution, app builds, smoke tests, accessibility 
 | Default/integration baseline | `main` | `7bc6daeea484d91a2ad0d8eb0d171aac1a7f08af` |
 | Audited product-spec branch | `research/learnyst-competitor-product-features-2026-12-27` | `f37035f65bb99df96fcf5224f7084278cc1cdb03` |
 | This audit working branch | `audit/round9-live-baseline-and-shipment-plan-2026-12-28` | branched directly from the audited research HEAD above; resulting branch head to be read from GitHub after commit |
-| Existing historical audit branch | `audit/round8-post-merge-state-correction-2026-12-28` | `7462b12f85a203d92c3c82d0be1244a51f279aae` at branch listing |
+| Existing Round-8 audit correction PR | PR #8; branch `audit/round8-post-merge-state-correction-2026-12-28` | `7462b12f85a203d92c3c82d0be1244a51f279aae`; PR #8 remains OPEN / DRAFT / UNMERGED |
 | Existing Round-7 branch | `arena/8a269268-elms` | `00acfda68cdf9a139abceba73a5940d12f343f68` at branch listing |
 | Existing date-provenance branch | `arena/round8-date-provenance-2026-12-27` | `95e253287ef9650b573903f40a047ba00e60fa86` at branch listing |
 
@@ -46,8 +46,8 @@ No package installs, renderer execution, app builds, smoke tests, accessibility 
 
 ### Existing pull requests
 - **PR #1** — OPEN, DRAFT, UNMERGED; base `main`, head `research/learnyst-competitor-product-features-2026-12-27`; head SHA `f37035f65bb99df96fcf5224f7084278cc1cdb03`. This is the large KVR documentation/specification proposal. Do not merge it as part of this audit.
-- **PR #8** — OPEN, DRAFT, UNMERGED; base research branch, head `audit/round8-post-merge-state-correction-2026-12-28`. This is the post-merge audit correction. Keep separate.
-- PR #7 was merged by the owner; the audit branch `arena/round8-date-provenance-2026-12-27` now exists as historical branch state. Do not confuse PR #7’s merged state with the distinct current PR #8 or the working branch in this report.
+- **PR #8** — OPEN, DRAFT, UNMERGED; base `research/learnyst-competitor-product-features-2026-12-27` at `e61a911fc5d2315ec1b666043341b72eaad8ae9f`, head `audit/round8-post-merge-state-correction-2026-12-28` at `7462b12f85a203d92c3c82d0be1244a51f279aae`. This is the post-merge audit correction. Keep separate.
+- **PR #7** — CLOSED / MERGED by the owner at `2026-12-27T23:59:08Z`; merge commit `e61a911fc5d2315ec1b666043341b72eaad8ae9f`; head `95e253287ef9650b573903f40a047ba00e60fa86`. Its branch `arena/round8-date-provenance-2026-12-27` is retained as historical state. Do not confuse this with the separate open PR #8.
 
 PR metadata and branch heads are time-sensitive; always reread live before any integration action.
 
@@ -95,7 +95,7 @@ No skills were modified in this PR because this report's task is the live produc
 
 ## 6. CI and source-control governance
 
-The previous Round-7 report documented no CI workflows and a weak required-check posture at its observation point. That statement is historical. For this round, workflow/ruleset endpoints did not return a usable response through the current GitHub connector call, so their exact current state is **NOT VERIFIED** here.
+The active repository ruleset list endpoint returned one active branch ruleset (`01`, id `30651503`). The `main` branch endpoint reports `protected: true`, but classic branch protection is disabled and required status checks are off/empty in that response. The exact ruleset body (rules, bypass actors and required approvals) was not fetched successfully, so detailed enforcement is **NOT VERIFIED**. The workflow-list endpoint did not return a usable response; CI status is **NOT VERIFIED** in this round. Do not claim checks passed or assume checks are required.
 
 Proposal for the repository owner:
 - Add a read-only documentation validation workflow after confirming that the current ruleset and review policy support the chosen required-check model.
@@ -152,7 +152,7 @@ This audit does not need a decision about a second repository. ELMS is the canon
 | PR #1 state | GitHub PR fetch | PASS — open/draft/unmerged, base main, head research | Exact current metadata should be refreshed before integration |
 | Six Phase-A fixtures and manifest | File tree and fixture README/manifest inspection | PASS — authored inputs exist, declared NOT EXECUTED | No schema validation or renderer execution |
 | Skill validator logic | Read validator and two source skills | FINDING — two structural failures inferred | Validator not executed in a local checkout in this session |
-| Workflows/rulesets | Connector API fetch attempted | NOT VERIFIED — response unavailable | Do not claim current CI or ruleset state |
+| Repository rulesets | Ruleset list endpoint | PARTIAL — one active ruleset id `30651503`; exact rules not fetched | Do not infer required approvals/checks without ruleset detail |\n| Workflows | Workflow-list endpoint | NOT VERIFIED — response unavailable | Do not claim CI is configured or checks pass |
 | Runtime/build/tests/deploy | No source/runtime evidence and intentionally not executed | NOT RUN / NOT VERIFIED | No implementation readiness claim |
 | Full repo tree, submodules and LFS | Not fully enumerated in this report | NOT VERIFIED | Required in S0 |
 
